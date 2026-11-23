@@ -3,7 +3,7 @@
 Read the root `AGENTS.md` first.
 Rules for reading a raw document and transcribing it page by page. `pages/` is a package by
 step (`document`, `cache`, `render`, `transcribe`, `office_pages`, `images`, `seams`; its
-`__init__.py` is the map) and re-exports every name; a test patches a name in the module that
+`__init__.py` is the map) and re-exports only the public names (`__all__`); a test patches a name in the module that
 LOOKS IT UP, which for `page_images`, `page_count` and `_transcribe_page` is `pages.document`.
 The server's side is `server/documents/documents.py` and `server/documents/originals.py`
 (`server/documents/AGENTS.md`); the reader is `web/src/features/raw/AGENTS.md`.

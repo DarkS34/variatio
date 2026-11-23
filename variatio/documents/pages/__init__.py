@@ -23,7 +23,8 @@ The package, by what each module does:
     images.py        the per-picture transcription cache
     seams.py         joining pages and reviewing the seams between them
 
-Every name is re-exported here, so no importer changed with the split. A test that patches a
+Only the public names (`__all__`) are re-exported here; a private name, and what a step
+imports from outside the package, is reached through its own module. A test that patches a
 name patches the module that looks it up (`document` calls `page_images`, `page_count` and
 `_transcribe_page`; `render` holds `_PDFIUM_LOCK`).
 """
@@ -122,7 +123,7 @@ __all__ = [
     "encode_page",
     "failed_pages",
     "fence_is_open",
-    "fingerprint_for",
+    "fingerprint_for", 
     "fingerprint_of",
     "join_pages",
     "looped_pages",

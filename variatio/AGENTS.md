@@ -326,7 +326,7 @@ never auto-trigger heavier phases, and never import the engine. `_artifacts.py`,
 `transcribe.py`, `build.py` (profile before bank), `initialize.py` (loads artifacts, builds
 embedder, tags only pending items when `tag=True` — tagging BEFORE enrichment is the warm
 start; initialize once per process), `descriptions.py`, `taggability.py`, `generate.py`,
-`rates.py` (D-241: a step's seconds per unit from `rates/<engine>.json`, only while the
+`rates/` (D-241: a step's seconds per unit from its own `<engine>.json`, only while the
 step's phases name the model it was measured with; `STEP_PHASES` says which phases a step
 calls). A step whose units span loops of their own — the slot's pages, the bank's batches —
 is a `progress.counter`, advanced by `progress.count()` from the nested work.

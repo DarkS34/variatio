@@ -279,8 +279,8 @@ the same commit as the code; git keeps the history. A number cited elsewhere (co
   instance), `logs/`, `/.maintenance.json`, `/.invite_link_key` (a secret; back it up
   beside `.env`).
 - `config.json` at the root is versioned and holds no secrets; deleting it falls back to
-  registry defaults. `rates/<engine>.json` beside it holds the measured seconds per unit of
-  the construction steps; an engine with no file shows no time left (D-241).
+  registry defaults. The measured seconds per unit of the construction steps live in
+  `variatio/api/rates/<engine>.json`; an engine with no file shows no time left (D-241).
 - The working language with the user is Spanish, written as *Writing to the user* says;
   code, identifiers, comments and `variatio/` logs are English.
 
