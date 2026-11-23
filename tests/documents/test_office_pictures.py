@@ -75,7 +75,7 @@ def source(tmp_path: Path) -> Path:
 @pytest.fixture
 def model(monkeypatch) -> _Model:
     stub = _Model()
-    monkeypatch.setattr(pages.inference, "generate", stub.generate)
+    monkeypatch.setattr(inference, "generate", stub.generate)
     return stub
 
 
@@ -123,7 +123,7 @@ def test_a_reading_is_cached_by_content_and_by_what_read_it(source, model, tmp_p
 
 def test_a_logo_leaves_nothing_behind_and_is_remembered(source, tmp_path, monkeypatch):
     stub = _Model(answer=f"`{EMPTY_IMAGE_MARK}`.")
-    monkeypatch.setattr(pages.inference, "generate", stub.generate)
+    monkeypatch.setattr(inference, "generate", stub.generate)
 
     text, _ = _read(source, images_dir=tmp_path / "images")
     assert _blocks(text) == ["antes", "entre", ES_WORDING.UNREADABLE_IMAGE_MARK, "después"]
@@ -135,7 +135,7 @@ def test_a_logo_leaves_nothing_behind_and_is_remembered(source, tmp_path, monkey
 
 def test_a_failed_reading_leaves_the_mark_and_is_not_cached(source, tmp_path, monkeypatch):
     stub = _Model(failing=True)
-    monkeypatch.setattr(pages.inference, "generate", stub.generate)
+    monkeypatch.setattr(inference, "generate", stub.generate)
     monkeypatch.setattr(config, "TRANSCRIBE_MAX_RETRIES", 0)
 
     text, tally = _read(source, images_dir=tmp_path / "images")
@@ -149,7 +149,7 @@ def test_the_converter_escape_undo_never_touches_what_the_model_wrote(source, tm
     # Docling escapes `_` and `>` in its own text and `tidy_markdown(converted=True)` undoes
     # exactly that; a reading carrying the same sequences is the model's and stays as it is.
     stub = _Model(answer="`a\\_b &gt; c`")
-    monkeypatch.setattr(pages.inference, "generate", stub.generate)
+    monkeypatch.setattr(inference, "generate", stub.generate)
     doc = docling.DoclingDocument(name="t")
     doc.add_text(label=docling.DocItemLabel.PARAGRAPH, text="x_y")
     doc.add_picture(image=_picture("red"))
@@ -200,7 +200,7 @@ def test_a_small_picture_is_upscaled_on_white_before_the_call():
     from PIL import Image
 
     tiny = Image.new("RGBA", (188, 30), (0, 0, 0, 0))
-    encoded = Image.open(__import__("io").BytesIO(pages._encode_image(tiny)))
+    encoded = Image.open(__import__("io").BytesIO(pages.images._encode_image(tiny)))
 
     assert encoded.mode == "RGB"
     assert max(encoded.size) >= config.TRANSCRIBE_IMAGE_MIN_LONG_SIDE

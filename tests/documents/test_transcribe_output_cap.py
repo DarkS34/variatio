@@ -10,7 +10,7 @@ was read before the loop under `FAILED_PAGE_PREFIX`: counted in `failed_pages`, 
 "Apuntes y ejercicios", never handed downstream as a page with content.
 """
 
-from variatio import config
+from variatio import config, inference
 from variatio.inference import GenerationResponse
 from variatio.documents import pages
 from variatio.prompts import of as prompts_of
@@ -34,19 +34,19 @@ class _Engine:
 
 def _page(monkeypatch, *responses: GenerationResponse) -> tuple[str, _Engine]:
     engine = _Engine(*responses)
-    monkeypatch.setattr(pages.inference, "generate", engine)
+    monkeypatch.setattr(inference, "generate", engine)
     monkeypatch.setattr(config, "TRANSCRIBE_MAX_RETRIES", 2)
     monkeypatch.setattr(config, "TRANSCRIBE_MAX_OUTPUT_TOKENS", 4096)
-    page = pages._transcribe_page("AAAA", 3, 7, "m", "[t] ", prompts_of("es"))
+    page = pages.transcribe._transcribe_page("AAAA", 3, 7, "m", "[t] ", prompts_of("es"))
     return page, engine
 
 
 def _picture(monkeypatch, *responses: GenerationResponse) -> tuple[str | None, _Engine]:
     engine = _Engine(*responses)
-    monkeypatch.setattr(pages.inference, "generate", engine)
+    monkeypatch.setattr(inference, "generate", engine)
     monkeypatch.setattr(config, "TRANSCRIBE_MAX_RETRIES", 2)
     monkeypatch.setattr(config, "TRANSCRIBE_MAX_OUTPUT_TOKENS", 4096)
-    reading = pages._transcribe_image("AAAA", 1, 1, "m", "[t] ", prompts_of("es"))
+    reading = pages.images._transcribe_image("AAAA", 1, 1, "m", "[t] ", prompts_of("es"))
     return reading, engine
 
 

@@ -1,18 +1,18 @@
 """How long one unit of a construction step takes, per engine and model (D-241).
 
-The seconds are measured, not modelled: `rates/<engine>.json` at the project root, versioned
-beside `config.json`, one file per inference engine. A step's rate is published only when
+The seconds are measured, not modelled: `<engine>.json` beside this module, versioned with
+the code, one file per inference engine. A step's rate is published only when
 every phase whose model the step calls names the model it was measured with, so a model
 changed in the panel (the case D-156 was about) or an engine with no file shows no time.
 """
 
 import json
+from pathlib import Path
 
-from ..settings import engine_profile
-from ..settings.derived import PHASES
-from ..utils.paths import PROJECT_ROOT
+from ...settings import engine_profile
+from ...settings.derived import PHASES
 
-RATES_DIR = PROJECT_ROOT / "rates"
+RATES_DIR = Path(__file__).parent
 
 # The phases whose model each measured step calls: the step's time is theirs.
 STEP_PHASES = {

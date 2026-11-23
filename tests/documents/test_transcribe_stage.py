@@ -1,6 +1,6 @@
 import pytest
 
-from variatio import config
+from variatio import config, inference
 from variatio.utils.workspace import Workspace
 from variatio.documents import pages
 from variatio.api import transcribe
@@ -113,7 +113,7 @@ def test_the_status_reads_no_model_and_survives_an_engine_that_is_not_there(ws, 
     def boom(**_kwargs):
         raise AssertionError("el estado no puede llamar a ningún modelo")
 
-    monkeypatch.setattr(pages.inference, "generate", boom)
+    monkeypatch.setattr(inference, "generate", boom)
     transcribed(ws, "exemplars", "examen.md")
     assert transcribe.transcription_status(ws, "exemplars")["done"] == 1
 

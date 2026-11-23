@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import pytest
 
 from variatio import inference
-from variatio.documents import office, pages
+from variatio.documents import markdown, office, pages
 from variatio.prompts.en import wording as EN_WORDING
 from variatio.prompts.es import wording as ES_WORDING
 
@@ -104,7 +104,7 @@ def test_a_deck_without_notes_reads_slide_by_slide_exactly_as_docling_writes_it(
     source = _deck(tmp_path / "raw" / "raw_corpus" / "tema.pptx", {})
     document = _document()
 
-    whole = pages.tidy_markdown(pages.export_markdown(document, {}), converted=True)
+    whole = markdown.tidy_markdown(markdown.export_markdown(document, {}), converted=True)
     assert "\n".join(_pages(source, document=document)) == whole
     assert office.speaker_notes(source) == {}
 
@@ -127,7 +127,7 @@ def test_two_slides_are_never_joined_as_one_sentence(tmp_path):
     assert pages.seam(slides[0], slides[1]) == (pages.SPACE, False)
     assert seams == [{"page": 2, "separator": pages.PARAGRAPH, "drop_head_lines": 0}]
     assert pages.join_pages(slides, seams) == (
-        f"texto que sigue\n\n{pages.page_mark(2)}\n\ny continúa aquí"
+        f"texto que sigue\n\n{markdown.page_mark(2)}\n\ny continúa aquí"
     )
     assert pages.seams_merged(seams) == 0 and pages.seams_failed(seams) == []
 
@@ -205,7 +205,7 @@ def test_the_deck_version_is_in_the_fingerprint_of_a_deck_only(tmp_path):
 
 def test_the_notes_count_travels_in_the_meta_and_never_in_the_fingerprint(tmp_path, monkeypatch):
     monkeypatch.setattr(
-        pages.inference,
+        inference,
         "generate",
         lambda *a, **k: inference.GenerationResponse(response="", thinking=""),
     )

@@ -92,14 +92,14 @@ def test_a_typeset_page_whose_png_is_too_heavy_falls_back_to_jpeg(monkeypatch):
 def test_a_picture_of_a_document_too_big_for_the_request_is_shrunk_and_sent_as_jpeg(monkeypatch):
     monkeypatch.setattr(config, "TRANSCRIBE_IMAGE_MAX_PIXELS", 100_000)
     monkeypatch.setattr(config, "TRANSCRIBE_PAGE_PNG_MAX_BYTES", 50_000)
-    raw = pages._encode_image(_scan((1200, 900)))
+    raw = pages.images._encode_image(_scan((1200, 900)))
     image = Image.open(io.BytesIO(raw))
     assert raw.startswith(JPEG_MAGIC)
     assert image.width * image.height <= 100_000 * 1.01
 
 
 def test_a_small_picture_is_still_the_png_its_cached_reading_is_keyed_by():
-    raw = pages._encode_image(Image.new("RGB", (1200, 900), "white"))
+    raw = pages.images._encode_image(Image.new("RGB", (1200, 900), "white"))
     assert raw.startswith(PNG_MAGIC)
 
 

@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from variatio import inference
 from variatio.documents import pages
 from variatio.knowledge_graph.build import extraction
 from variatio.inference import GenerationResponse
@@ -46,7 +47,7 @@ def transcribes(monkeypatch, texts: list[str], seam: str = "space"):
             )
         )
 
-    monkeypatch.setattr(pages.inference, "generate", fake_generate)
+    monkeypatch.setattr(inference, "generate", fake_generate)
     return seen
 
 
@@ -98,7 +99,7 @@ def test_a_second_build_reuses_the_pages_and_calls_no_model(corpus, monkeypatch)
     def boom(**_kwargs):
         raise AssertionError("una caché válida no puede volver a llamar al modelo")
 
-    monkeypatch.setattr(pages.inference, "generate", boom)
+    monkeypatch.setattr(inference, "generate", boom)
     monkeypatch.setattr(pages.document, "page_images", boom)
     documents = extraction.convert_corpus(
         corpus.raw_corpus_dir,

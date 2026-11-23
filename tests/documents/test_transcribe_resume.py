@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from variatio import inference
 from variatio.utils import progress
 from variatio.documents import pages
 
@@ -46,7 +47,7 @@ def _model(monkeypatch, stop_at: int | None = None) -> list[int]:
 
     monkeypatch.setattr(pages.document, "_transcribe_page", transcribe_page)
     monkeypatch.setattr(
-        pages.inference,
+        inference,
         "generate",
         lambda **kwargs: SimpleNamespace(
             response=json.dumps(

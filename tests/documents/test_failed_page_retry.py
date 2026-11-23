@@ -13,6 +13,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from variatio import inference
 from variatio.prompts import wording
 from variatio.utils.workspace import Workspace
 from variatio.documents import pages
@@ -67,7 +68,7 @@ def _model(monkeypatch, failing=()) -> tuple[list[int], list[dict]]:
         )
 
     monkeypatch.setattr(pages.document, "_transcribe_page", transcribe_page)
-    monkeypatch.setattr(pages.inference, "generate", generate)
+    monkeypatch.setattr(inference, "generate", generate)
     return asked, seams
 
 

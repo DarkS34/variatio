@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import pytest
 
 from variatio import inference
+from variatio.utils import progress
 from variatio.documents import chunking, markdown, pages
 from variatio.prompts import SEAM_SEPARATORS
 
@@ -74,7 +75,7 @@ def test_every_page_says_where_it_starts_in_the_joined_document():
     assert len(starts) == len(listed) and starts == sorted(starts)
     assert starts[1] == starts[2], "an empty page starts where the next one does"
     assert joined[starts[2] :].lstrip().startswith(markdown.page_mark(3))
-    assert joined[starts[4] :].strip() == pages._trim(SENTENCE_REST).strip()
+    assert joined[starts[4] :].strip() == pages.seams._trim(SENTENCE_REST).strip()
 
 
 # THE PAGE MARK -----------------------------------------------------------------------------------
@@ -111,7 +112,7 @@ def answer(monkeypatch, response: str) -> list[str]:
         prompts.append(prompt)
         return SimpleNamespace(response=response)
 
-    monkeypatch.setattr(pages.inference, "generate", fake_generate)
+    monkeypatch.setattr(inference, "generate", fake_generate)
     return prompts
 
 
@@ -165,7 +166,7 @@ def test_an_engine_failure_falls_back_to_the_rule(monkeypatch):
     def boom(**_kwargs):
         raise inference.InferenceError("el motor no responde")
 
-    monkeypatch.setattr(pages.inference, "generate", boom)
+    monkeypatch.setattr(inference, "generate", boom)
     records = pages.review_seams([SENTENCE_OPEN, SENTENCE_REST], ES, model="m")
     assert records == [{"page": 2, "failed": True}]
     assert "con el siguiente," in pages.join_pages([SENTENCE_OPEN, SENTENCE_REST], records)
@@ -198,8 +199,8 @@ def test_a_cancellation_between_seams_is_honoured(monkeypatch):
         def should_cancel(self):
             return True
 
-    with pages.progress.emitting(Stop()):
-        with pytest.raises(pages.progress.Cancelled):
+    with progress.emitting(Stop()):
+        with pytest.raises(progress.Cancelled):
             pages.review_seams(["Uno.", "Dos."], ES, model="m")
 
 
