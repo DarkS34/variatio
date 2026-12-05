@@ -1,3 +1,4 @@
+.claude
 .vscode/
 
 __pycache__
@@ -5,8 +6,6 @@ __pycache__
 .env
 /raw*
 /logs/
-
-/plans/
 
 web/node_modules
 web/dist

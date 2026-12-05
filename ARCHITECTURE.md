@@ -241,7 +241,8 @@ One line per folder: what it holds, and the file to open first.
 | `migrations/` | Alembic migrations; the ORM models must match them |
 | `tests/` | one folder per subsystem (`utils`, `inference`, `settings`, `prompts`, `documents`, `knowledge_graph`, `exemplars_bank`, `retrieval`, `functionalities/generation`, `functionalities/shared/screening`, `functionalities/<function>`, `server/<area>`); `conftest.py` and `fixtures/` at the root |
 | `workspaces/` | the instances, one folder per slug (git-ignored) |
-| `plans/` | private work plans (git-ignored) |
+| `specs/` | the SDD flow: one folder per feature (spec, plan, tasks, verification), the registry `specs_list.json` and `_template/` (`AGENTS.md`, *Flujo SDD*) |
+| `.claude/` | the SDD subagents (`agents/`), commands (`skills/`) and their write guard (`hooks/sdd_guard.py`); git-ignored, local to each clone |
 
 ## 6. Area map
 

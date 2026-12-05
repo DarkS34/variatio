@@ -6,8 +6,10 @@ Guidance for coding agents working in this repository.
 of its own has an `AGENTS.md` beside its code (the index is under *Where the rules live*).
 `ARCHITECTURE.md` is the map. The *Closed decisions* are authoritative: if a request would
 reverse one, push back and ask before implementing; each carries its reason. Numbers
-quoted are measurements; re-measure before changing what they justify. Do not create a
-`CLAUDE.md`: Claude Code reads `AGENTS.md` only when there is none.
+quoted are measurements; re-measure before changing what they justify. Specs and their plans go
+in `specs/`, registered in `specs/specs_list.json` (*Flujo SDD*); there is no `plans/`
+and no `docs/`. Do not create a `CLAUDE.md`: Claude Code reads `AGENTS.md` only when
+there is none.
 
 ## Writing to the user
 
@@ -66,6 +68,56 @@ at the diff. A change the user cannot explain is not finished, even when the tes
 
 The numbers (150 lines, two hours) are a starting point, adjusted after a month of
 use, not before (adopted 2026-11-05).
+
+## Flujo SDD
+
+Features are built with a light Spec-Driven Development flow (adopted 2026-12-05). **`specs/`
+is the source of truth**: what a feature must do is its spec, how it is built is its approved
+plan, and the code follows them, not the reverse.
+
+- `specs/specs_list.json` registers every spec, pending or done: `id`, `spec` (the folder
+  name), `description` (concise but detailed), `priority` (`low|medium|high`), `status`,
+  `sdd` (`false` for work registered outside the flow), `needs_answers`, `created`, `updated`.
+  Only the main session writes it; every command validates it with `python3 -m json.tool`.
+- `needs_answers` is `true` while the spec or its plan holds questions only the user can
+  answer: a `[BLOQUEANTE]` open question when `/sdd-spec` closes, a non-empty «Preguntas
+  bloqueantes» when `/sdd-plan` ends. It returns to `false` once the answers are written into
+  the spec; `/sdd-approve` refuses while it is `true`.
+- `specs/<name>/` holds `raw_spec.md` (from `specs/_template/spec.md`), `plan.md`, `tasks.md`
+  and `verification.md`.
+
+| Phase | Command | Who | Output | `status` |
+|---|---|---|---|---|
+| 1. Spec | `/sdd-spec <name>` | the main session interviews the user | `raw_spec.md` | `draft` → `pending` |
+| 2. Plan | `/sdd-plan <name>` | subagent `sdd-planner`, then **stop** | `plan.md` (`Estado: PENDIENTE DE APROBACIÓN`), `tasks.md` | `planned` |
+| 3. Approval | `/sdd-approve <name>` | **the user only** | `Estado: APROBADO` | `approved` |
+| 4. Build | `/sdd-build <name>` | `sdd-implementer` → `sdd-verifier`, at most 3 rounds | code, tests, `verification.md` | `done` or `blocked` |
+
+- **The main session is the orchestrator.** Subagents cannot start subagents, so the commands
+  (`.claude/skills/sdd-*`) tell the main session how to chain them. The subagents live in
+  `.claude/agents/`; a PreToolUse hook (`.claude/hooks/sdd_guard.py`) limits where each one
+  writes: the planner only `plan.md` and `tasks.md`, the verifier only `verification.md`, the
+  implementer never the spec, the plan, the registry or `.claude/`.
+- **Nothing is implemented without an approved plan.** `/sdd-build` refuses unless `plan.md`
+  holds the line `Estado: APROBADO`, and only the user runs `/sdd-approve`; no agent changes
+  that line on its own. A plan with blocking questions cannot be approved.
+- The plan's review is the user's one review point; then the build runs alone. A verifier
+  `RECHAZADO` sends its list of failures back to the implementer, which fixes only those;
+  after three rejections, or when the implementer stops, the build halts and reports.
+
+How the flow meets *Working with agents*:
+
+- **The manual zone.** An approved `plan.md` is the explicit instruction that names each file
+  and its change; the implementer touches no file outside the plan's file table.
+- **Small commits.** The planner splits the work into parts of at most 150 lines (tests
+  excluded) and puts new tests in tasks of their own. `/sdd-build` does not stop between parts,
+  because the plan's approval covers them all. Nobody commits: the commits, one per part with
+  the tests apart, and the `version` bump are the user's.
+- **Existing tests** are never changed to pass: the implementer stops and explains.
+- **Self-review is not approval.** `sdd-verifier` runs on a different model (`sonnet`) from the
+  implementer, and it marks FAIL every criterion without evidence.
+- The verifier always runs `uv run pytest` and `uv run lint-imports`; when the plan touches
+  `web/`, also `pnpm test`, `pnpm exec tsc --noEmit` and `pnpm check:color|ui|i18n|layers`.
 
 ## Project
 
@@ -274,7 +326,7 @@ the same commit as the code; git keeps the history. A number cited elsewhere (co
 
 ## Notes for working in this repo
 
-- Gitignored: `/raw*`, `/plans/` (private work plans; there is no `docs/`), `web/node_modules`,
+- Gitignored: `/raw*`, `.claude/`, `web/node_modules`,
   `web/dist`, `/workspaces/` in full (the repo ships no
   instance), `logs/`, `/.maintenance.json`, `/.invite_link_key` (a secret; back it up
   beside `.env`).
