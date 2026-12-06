@@ -273,6 +273,34 @@ same on a first build and on the next; the consolidation reads it. The consolida
 calls (D-238): the modalities and their fields, then each settled modality's difficulty
 criterion and rules (`criteria_and_rules_prompt`), which the builder writes in.
 
+## The catalogue of fields
+
+The profile builder no longer invents fields (plan of 2026-11-23). The first consolidation
+call answers with the modalities, the catalogue fields each one carries with their
+`extraction` guides, and `embed_fields`; `exemplars_profile/catalog.assemble` writes the
+profile from that answer. The answer's shape is fixed; the artifact's shape is unchanged, so
+every reader reads the profile as before.
+
+- **Seven roles** (`catalog.FIELDS`): `statement` and `solution` always, then `base_material`,
+  `options`, `explanation`, `examples`, `variant`. The roles have no language; each prompt set
+  gives them names, labels and descriptions (`FIELD_NAMES`, `FIELD_LABELS`,
+  `FIELD_DESCRIPTIONS`). A description is also the sentence the model chooses the field by.
+- **What the catalogue writes**: each field's `schema`, `label`, `description`, `omittable`
+  (on the solution and the explanation) and `decided_by` (`user` on the variant), the
+  `primary_field` (always the statement) and the order of the fields. The model writes
+  `guidance.extraction`, and `embed_fields`, which the catalogue filters to embeddable fields
+  with the statement first. A missing solution is added with `SOLUTION_FALLBACK_EXTRACTION`.
+- **The variant** is the one field whose `label`, enum values and description the model
+  writes: they come from the material. Fewer than two distinct values or no label is a problem.
+- **Type templates** (`TYPE_TEMPLATES`): seven neutral keys, each with one sentence. The model
+  uses one when its sentence fits, else a key of its own. A template fixes no field.
+- A field outside the catalogue is left out and reported; the problems go back to the
+  consolidation model with `repair_exemplars_profile_prompt`, which repairs the ANSWER. The
+  difficulty field is not in the catalogue: `guarantee_difficulty` adds it, as before.
+- The scan lists the catalogue's names but its keys stay free; the consolidation groups them.
+- Only the builder obeys the catalogue: a person may add any field by hand, and profiles
+  approved before it are not migrated.
+
 ## Difficulty
 
 Every modality carries a difficulty field; **the ladder is shared, only the criterion is the
@@ -296,8 +324,9 @@ exemplars split along a discrete form of the deliverable.
 ## Fields a commission may leave out
 
 A field marked `omittable: true` is one whoever commissions chooses to have or not (user's
-request, 2026-10-05). The mark is set by hand in the types of exercise («Se elige al generar»); no builder
-writes it, and absent means the field is always written. The validator refuses it on the
+request, 2026-10-05). The mark is set by hand in the types of exercise («Se elige al generar»), and the
+profile builder sets it on the catalogue's solution and explanation; absent means the field
+is always written. The validator refuses it on the
 primary field and on the difficulty. A commission names what it leaves out (`omit`, a job
 parameter and `--omit` on the CLI); `ItemType.without(names)` returns a second reading of
 the same modality without those fields, and the generator reads that one everywhere: the

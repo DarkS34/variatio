@@ -4036,7 +4036,7 @@ wheels = [
 
 [[package]]
 name = "variatio"
-version = "1.188.1"
+version = "1.189.0"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },

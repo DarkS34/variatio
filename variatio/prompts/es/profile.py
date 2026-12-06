@@ -1,7 +1,7 @@
 """Inferring the exemplars profile: what shapes of item a subject sets, and their fields.
 
-The two blocks below are interpolated by more than one of the three calls, so the format is
-described in one place and the repair cannot legislate differently from the call it repairs.
+The catalogue's tables below are interpolated by the scan, the consolidation and its repair,
+so the fields are named in one place and no call can name them differently.
 """
 
 # The difficulty field's name and its rungs, as DATA, because the prompt below interpolates
@@ -33,42 +33,86 @@ _LOW, _HIGH = DIFFICULTY_LEVELS[0], DIFFICULTY_LEVELS[-1]
 _LEVELS_TEMPLATE = "  ".join(f"«{level}»: …" for level in DIFFICULTY_LEVELS)
 
 
-EXEMPLARS_PROFILE_FIELD_NAMING = """\
-- CLAVES EN ESPAÑOL, SIN TILDES (INNEGOCIABLE): los nombres de campo — las claves del objeto `fields` — van en ESPAÑOL, en snake_case y en ASCII puro; cada uno debe casar con `^[a-z][a-z0-9_]*$`. Español sí, tildes no: se convierten en identificadores de código, así que escribe `solucion` y no «solución», `explicacion` y no «explicación», `disenio` o `diseno` y nunca «diseño». Sin ñ, sin espacios, sin mayúsculas, sin guiones.
-- VOCABULARIO CANÓNICO: los nombres deben ser estables entre asignaturas distintas, para que un ejercicio de programación y uno de física se describan con las mismas claves. Si un campo desempeña uno de estos roles, usa EXACTAMENTE ese nombre en vez de inventar un sinónimo:
-  · el texto principal que plantea al alumno la tarea, el problema o la pregunta → `enunciado`
-  · la respuesta, resolución o resultado esperado → `solucion`
-  · el grado de dificultad o exigencia → `nivel_dificultad`, OBLIGATORIO en todas las modalidades y con sección propia más abajo; no lo declares con otro nombre ni lo dupliques
-  · el título o nombre corto del ejercicio → `titulo`
-  · las alternativas de una pregunta cerrada → `opciones`
-  · cuál de las alternativas es la correcta → `respuesta_correcta`
-  · el material de partida que se le entrega ya escrito al alumno (código con un fallo, plantilla a completar, texto a corregir, datos de entrada) → `material_base`
-  · la explicación didáctica o justificación de la respuesta → `explicacion`
-  Inventa un nombre nuevo SOLO si el rol del campo no aparece en esta lista; entonces aplícale las mismas reglas. No añadas sufijos que describan el soporte concreto de esta muestra: `solucion`, no `codigo_solucion`.
-- NOMBRES RESERVADOS, prohibidos como campo: `item_type`, `id`, `source`, `concepts`, `primary_concept`. Los usa el propio sistema.
-- NADA DE CAMPOS DE MODALIDAD: no declares un campo `tipo`, `tipo_item`, `modalidad`, `formato` ni equivalente. La modalidad del ejercicio ES la clave de su entrada en `item_types`; un campo así la duplicaría.\
-"""
+# THE CATALOGUE OF FIELDS, by role. `exemplars_profile/catalog.py` holds the roles and what
+# the builder writes for each; these tables give each role its words in this language. A
+# description is also the sentence the model reads to choose the field: one source for both.
+FIELD_NAMES = {
+    "statement": "enunciado",
+    "solution": "solucion",
+    "base_material": "material_base",
+    "options": "opciones",
+    "explanation": "explicacion",
+    "examples": "ejemplos",
+    "variant": "variante",
+}
+FIELD_LABELS = {
+    "statement": "Enunciado",
+    "solution": "Solución",
+    "base_material": "Material de partida",
+    "options": "Opciones",
+    "explanation": "Explicación",
+    "examples": "Ejemplos",
+    "variant": "Variante",
+}
+FIELD_DESCRIPTIONS = {
+    "statement": "El texto que plantea al alumno la tarea, el problema o la pregunta.",
+    "solution": (
+        "La respuesta, la resolución o el resultado esperado. En una pregunta cerrada, "
+        "el texto de la opción correcta."
+    ),
+    "base_material": (
+        "El material que el alumno recibe ya escrito para trabajar sobre él: un código con "
+        "un fallo, una plantilla para completar, un texto para corregir, unos datos de entrada."
+    ),
+    "options": "Las alternativas de una pregunta cerrada, en el orden en que se dan.",
+    "explanation": "La explicación didáctica o la justificación de la respuesta.",
+    "examples": "Los casos de entrada y salida que se dan al alumno junto al enunciado.",
+    "variant": "La variante discreta de la modalidad que fija quien encarga el ejercicio.",
+}
+# The roles every modality carries, whether the model names them or not (`catalog.FIELDS`).
+_ALWAYS_ROLES = ("statement", "solution")
+
+TYPE_TEMPLATES = {
+    "closed_question": (
+        "pregunta_test",
+        "pregunta cerrada: el alumno elige entre alternativas dadas",
+    ),
+    "open_question": (
+        "pregunta_abierta",
+        "pregunta que el alumno responde por escrito, sin procedimiento largo",
+    ),
+    "problem": ("problema", "tarea que se resuelve con un procedimiento hasta un resultado"),
+    "production": ("elaboracion", "el alumno produce un entregable desde cero"),
+    "material_analysis": (
+        "analisis_material",
+        "el alumno recibe un material y responde sobre él",
+    ),
+    "material_modification": (
+        "modificacion_material",
+        "el alumno recibe un material y lo cambia: lo corrige, lo completa o lo amplía",
+    ),
+    "case_study": ("caso_practico", "supuesto que el alumno analiza y resuelve razonando"),
+}
+
+SOLUTION_FALLBACK_EXTRACTION = (
+    "Copiar literal la respuesta o la resolución que el documento da para este ejercicio, sin "
+    "rótulos como «Solución:». En una pregunta cerrada, copiar el texto de la opción correcta. "
+    "Si el documento no da la solución, null."
+)
 
 
-EXEMPLARS_PROFILE_SCHEMA_GRAMMAR = """\
-`schema` es SIEMPRE un objeto JSON. Nunca una lista, nunca una cadena suelta. TODAS sus claves van DENTRO de ese objeto; ninguna como hermana de `schema`. Vocabulario permitido, y ninguno más:
-- `"type"`: uno de `"string"`, `"integer"`, `"number"`, `"boolean"`, `"array"`, `"object"`.
-- `"type"` como LISTA de esos mismos nombres, para valores que admiten ausencia: {"type": ["string", "null"]}. Dentro de `type` todo son NOMBRES DE TIPO entrecomillados, `"null"` incluido.
-- con `"type": "array"`, la clave `"items"` va DENTRO del schema: {"type": "array", "items": {"type": "string"}}. Una lista que puede faltar combina ambas formas: {"type": ["array", "null"], "items": {"type": "string"}}.
-- `"enum"`: lista no vacía de VALORES literales permitidos (no nombres de tipo), para campos categóricos: {"enum": ["corta", "larga"]}. SOLO aquí, y solo si el campo admite ausencia según la POLÍTICA DE NULOS, puede aparecer el literal JSON `null` como un valor más de la lista.
-- restricciones opcionales, dentro del mismo objeto: `"minLength"`, `"maxLength"`, `"minimum"`, `"maximum"`, `"default"`.
+def _catalog_lines() -> str:
+    """The catalogue as the model reads it: one line per field, its name, presence and role."""
+    return "\n".join(
+        f"- `{FIELD_NAMES[role]}` ({'siempre' if role in _ALWAYS_ROLES else 'opcional'}): "
+        f"{FIELD_DESCRIPTIONS[role]}"
+        for role in FIELD_NAMES
+    )
 
-Formas VÁLIDAS de `schema` — no hay ninguna más:
-  {"type": "string"}
-  {"type": ["string", "null"]}
-  {"type": "array", "items": {"type": "string"}}
-  {"enum": [1, 2, 3, 4]}
 
-Formas INVÁLIDAS (errores reales ya cometidos; no los repitas):
-  ["string", "null"]                    → falta el envoltorio: es {"type": ["string", "null"]}
-  {"type": "array"} + `items` hermana   → `items` va dentro del objeto `schema`
-  {"type": "str"} / "text" / "list"     → esos nombres de tipo no existen\
-"""
+def _template_lines() -> str:
+    """The type templates as the model reads them: one line per key and its sentence."""
+    return "\n".join(f"- `{key}`: {sentence}" for key, sentence in TYPE_TEMPLATES.values())
 
 
 def scan_item_types_prompt(
@@ -130,11 +174,15 @@ Un único objeto JSON:
 }}
 
 - `key`: en español, `^[a-z][a-z0-9_]*$`, sin tildes ni ñ. Nombra la MODALIDAD, no el tema: `pregunta_test`, `problema_numerico`, `escritura_codigo`, `correccion_error`, `analisis_caso`, `problema_teorico`.
-- `fields`: las piezas que componen ESTA modalidad, con los nombres canónicos de abajo. Solo las que el fragmento muestra de verdad.
+- `fields`: las piezas que componen ESTA modalidad, con los nombres del catálogo de abajo. Solo las que el fragmento muestra de verdad.
 - `excerpt`: copia LITERAL, recortada a {excerpt_chars} caracteres, del ejemplar que mejor representa la modalidad. Es lo que verá el paso siguiente para redactar las instrucciones de extracción, así que elige uno completo y típico, no el más raro. Escapa saltos (`\\n`) y comillas (`\\"`).
 
 # NOMBRES DE CAMPO
-{EXEMPLARS_PROFILE_FIELD_NAMING}
+Usa estos nombres, tal como están escritos:
+{_catalog_lines()}
+
+- Una pieza que no encaja en ninguno lleva un nombre corto en español, snake_case, sin tildes ni ñ. El paso siguiente decide qué hacer con ella.
+- No nombres la dificultad ni la modalidad como campo: la dificultad la añade el sistema, y la modalidad es la `key`.
 
 # REGLAS DE SALIDA
 - Un único objeto JSON. Nada antes, nada después.
@@ -208,16 +256,17 @@ Escríbelas mirando los `excerpt` del inventario y preguntándote qué tienen en
 def consolidate_exemplars_profile_prompt(
     findings: str, max_types: int, context_block: str = ""
 ) -> str:
-    """Ask for the definitive exemplars profile, merging the inventory the scan produced.
+    """Ask which modalities the inventory holds and which catalogue fields each one carries.
 
-    The first of the consolidation's two calls (P-4 of the 2026-11 tuning): the modalities and
-    their fields. The answer is `item_types` and no other top-level key: at most `max_types`
-    modalities, each with `label`, `description`, `primary_field`, `embed_fields` and its own
-    `fields`. Nothing about the subject itself is declared here — that is the content
-    context's, written in prose elsewhere. `guidance.generation` is deliberately never asked
-    for: the modality's rules carry the generation, and that field is the exception a person
-    writes by hand for one field. `nivel_dificultad` and the `general_generation_rules` are not
-    asked for here: `guarantee_difficulty` adds the field and `criteria_and_rules_prompt`
+    The first of the consolidation's two calls (P-4 of the 2026-11 tuning). The model no
+    longer writes a profile: it groups the modalities, gives each a key (a type template's
+    when one fits), a `label`, a `description`, the catalogue fields it carries with their
+    extraction guides, and `embed_fields`. `exemplars_profile/catalog.assemble` writes the
+    rest — every `schema`, field label and description, `primary_field`, `omittable` and
+    `decided_by` — so the format the model used to get wrong is no longer the model's.
+    The variant is the one field whose label, values and description the model writes:
+    they come from the material. `nivel_dificultad` and the `general_generation_rules` are
+    not asked for here: `guarantee_difficulty` adds the field and `criteria_and_rules_prompt`
     writes both texts, for modalities that no longer move.
 
     It receives the subject's context: measured on a workspace whose material and
@@ -227,124 +276,99 @@ def consolidate_exemplars_profile_prompt(
     language it is taught in.
     """
     context_section = f"\n# CONTEXTO DOCENTE\n{context_block}\n" if context_block.strip() else ""
+    statement, solution = FIELD_NAMES["statement"], FIELD_NAMES["solution"]
+    variant = FIELD_NAMES["variant"]
     return f"""\
-Has recibido el INVENTARIO de modalidades de ejercicio que un escaneo previo encontró, fragmento a fragmento, en todo el material docente en bruto de una asignatura. Consolídalo en el PERFIL DE EJEMPLARES definitivo.
+Has recibido el INVENTARIO de modalidades de ejercicio que un escaneo previo encontró, fragmento a fragmento, en todo el material docente en bruto de una asignatura. Consolídalo: decide qué modalidades tiene esta asignatura y qué campos del catálogo lleva cada una.
 
-El perfil es la ÚNICA pieza que instancia el sistema para una asignatura concreta: el mismo motor genera ejercicios de programación, problemas de física, preguntas de test o supuestos prácticos, pero siempre material de aprendizaje. Declara, de forma abstracta, la anatomía de cada modalidad de ejercicio de esta asignatura: qué campos la componen, de qué tipo son, cómo se extraen de un documento y cómo se redactaría uno nuevo.
+El mismo sistema genera ejercicios de cualquier asignatura, pero siempre material de aprendizaje. Lo que tú decides aquí es la anatomía de cada modalidad: qué piezas la componen y cómo se extrae cada pieza de un documento.
 
 El inventario viene de fragmentos analizados por separado, así que TRAE DUPLICADOS: la misma modalidad aparecerá con claves distintas, con conjuntos de campos que se solapan y con etiquetas parecidas. Unificarlos es tu trabajo principal.
 {context_section}
 # QUÉ DEBES PRODUCIR
-Un único objeto JSON con EXACTAMENTE estas claves de nivel superior:
+Un único objeto JSON con esta forma:
 
 {{
   "item_types": {{
     "<clave_de_modalidad>": {{
       "label": "<nombre legible>",
-      "description": "<que es esta modalidad y como se reconoce>",
-      "primary_field": "<nombre de uno de sus campos>",
-      "embed_fields": ["<primary_field>", "<otro campo que el alumno RECIBE>"],
+      "description": "<qué es esta modalidad y cómo se reconoce>",
+      "embed_fields": ["{statement}", "<otro campo que el alumno RECIBE>"],
       "fields": {{
-        "<nombre_de_campo>": {{
-          "schema": {{ "type": "string" }},
-          "description": "...",
-          "guidance": {{ "extraction": "..." }}
-        }}
+        "{statement}": {{"extraction": "..."}},
+        "{solution}": {{"extraction": "..."}},
+        "<otro campo del catálogo>": {{"extraction": "..."}}
       }}
     }}
   }}
 }}
 
-# QUÉ NO DEBES DECLARAR
-Nada sobre la asignatura en sí: ni la materia, ni el nivel educativo, ni el idioma, ni convenciones generales de la carrera. Eso se escribe aparte, en prosa, en otro paso del sistema. Aquí describes ÚNICAMENTE la anatomía de las modalidades. No añadas claves de nivel superior: `item_types` es la única.
+El sistema escribe por ti el resto del perfil: el `schema` de cada campo, su descripción, el `primary_field` (siempre `{statement}`), `omittable` y `decided_by`. No los escribas. Tampoco declares nada sobre la asignatura en sí (materia, nivel, idioma): eso se escribe en otro paso. `item_types` es la única clave de nivel superior.
 
 # item_types — CUÁNTAS MODALIDADES
-- FUSIONA SIN MIEDO. Dos entradas del inventario son la MISMA modalidad si se rellenan las mismas piezas al redactarlas. Que una traiga solución y otra no, que una sea básica y otra avanzada, que estén en unidades distintas: nada de eso separa. Al fusionar, quédate con la clave más clara y con la UNIÓN de sus campos (los que falten en una variante son campos que admiten `null`, ver POLÍTICA DE NULOS).
-- SEPARA SOLO CUANDO CAMBIA LA ANATOMÍA. Una modalidad distinta necesita campos que la otra no tiene sentido que tenga, o una forma de redactarse claramente distinta. Prueba: si las dos comparten `fields` y sus `general_generation_rules` saldrían casi iguales, es una sola.
-- DESCARTA LO ANECDÓTICO. Una modalidad que aparece una vez en todo el corpus y que encaja razonablemente dentro de otra, va dentro de la otra. Solo sobrevive por su cuenta la que el material usa de verdad como formato propio.
+- FUSIONA SIN MIEDO. Dos entradas del inventario son la MISMA modalidad si se rellenan las mismas piezas al redactarlas. Que una traiga solución y otra no, que una sea básica y otra avanzada, que estén en unidades distintas: nada de eso separa. Al fusionar, quédate con la UNIÓN de sus campos.
+- SEPARA SOLO CUANDO CAMBIA LA ANATOMÍA. Una modalidad distinta necesita campos que la otra no tiene sentido que tenga, o una forma de redactarse claramente distinta.
+- DESCARTA LO ANECDÓTICO. Una modalidad que aparece una vez en todo el corpus y que encaja razonablemente dentro de otra, va dentro de la otra.
 - COMO MUCHO {max_types} modalidades. Si te salen más, es que estás separando por tema o por dificultad en vez de por anatomía: vuelve a fusionar. Lo habitual son 1-3.
 - Ordénalas de más frecuente a menos: la primera es la que el sistema usa por defecto.
 
+# TIPOS DE EJERCICIO — LA CLAVE DE CADA MODALIDAD
+Estas son las claves de tipo que el sistema conoce, cada una con la frase que la define:
+{_template_lines()}
+
+- Si la frase de una plantilla describe la modalidad, usa su clave EXACTA.
+- Si ninguna la describe, escribe una clave propia: en español, `^[a-z][a-z0-9_]*$`, sin tildes ni ñ. Nombra la FORMA de la tarea, nunca el tema.
+- Cada plantilla se usa una vez como mucho en el perfil.
+
 Para cada modalidad:
-- `label`: su nombre legible, en el idioma del material («Pregunta tipo test», «Corrección de errores»).
-- `description`: qué es y cómo se reconoce. Lo lee tanto el extractor —para decidir a qué modalidad pertenece cada ejercicio del documento— como el generador. Sé discriminante: describe lo que la distingue de las demás modalidades del perfil, no lo que tienen en común.
+- `label`: su nombre legible, en el idioma del material.
+- `description`: qué es y cómo se reconoce. Lo lee tanto el extractor —para decidir a qué modalidad pertenece cada ejercicio del documento— como el generador. Describe lo que la distingue de las demás modalidades del perfil, no lo que tienen en común.
 
-# fields — CÓMO SE LLAMAN
-{EXEMPLARS_PROFILE_FIELD_NAMING}
-- COHERENCIA ENTRE MODALIDADES: si dos modalidades tienen un campo con el mismo papel, debe llamarse IGUAL en las dos (`enunciado` en todas, no `enunciado` en una y `pregunta` en otra).
+# CATÁLOGO DE CAMPOS
+Los campos de una modalidad salen SOLO de esta lista, con el nombre tal como está escrito:
+{_catalog_lines()}
 
-# fields — CUÁLES INCLUIR
-Un campo por cada pieza de información ESENCIAL que compone un ejercicio de esa modalidad.
+- `{statement}` y `{solution}` van en TODAS las modalidades. `{solution}` va aunque el material no traiga soluciones: su guía de extracción dice cuándo queda vacía.
+- Un campo opcional entra solo si los ejemplares del inventario muestran esa pieza de verdad. Ante la duda, déjalo fuera. Lo habitual son 2-4 campos por modalidad.
+- `{DIFFICULTY_FIELD}` lo añade el sistema a todas las modalidades, y su criterio se escribe en otro paso. No lo declares.
+- Un campo fuera de esta lista no se acepta.
 
-- MENOS ES MÁS: incluye el conjunto MÍNIMO de campos que capture por completo un ejercicio. Cada campo debe ganarse su sitio: NO añadas campos especulativos, redundantes, derivables de otros ni presentes solo de forma anecdótica. Al mismo tiempo, NO omitas nada esencial para representar o redactar el ejercicio (como mínimo, el que porta la carga semántica principal). Ante la duda entre añadir un campo marginal o dejarlo fuera, déjalo fuera. Lo habitual son 3-5 campos por modalidad.
-- PRUEBA DE DERIVABILIDAD (aplícala a CADA campo antes de incluirlo): si su valor puede calcularse a partir de los demás campos sin volver a mirar el documento, NO es un campo — se deduce, y sobra. Descarta en particular: banderas que solo indican si otro campo tiene valor o está vacío (`is_solved`, `tiene_solucion`: eso ya lo dice que `solucion` sea null); contadores, longitudes o tamaños de otro campo; y campos cuyo valor sea una reformulación de otro. Si al describir un campo necesitas mencionar otro campo para definirlo, es señal casi segura de que es derivable.
-- NADA DE CONCEPTOS NI TEMAS: no declares campos de conceptos, temas, materia o etiquetas temáticas (`temas`, `conceptos`, `palabras_clave`…). Qué concepto del currículo practica cada ejercicio lo anota el sistema aguas abajo contra un grafo de conocimiento, y un campo así se solaparía con esa anotación. Lo que sitúe a la asignatura entera (materia, nivel educativo, idioma) no va en `fields` ni en ningún otro sitio de este perfil.
-- COBERTURA MÍNIMA: el perfil debe bastar para (a) representar el ejercicio, (b) recuperarlo semánticamente y (c) redactar uno nuevo PARAMETRIZADO. En la práctica eso casi siempre exige: el enunciado que porta la carga semántica (el `primary_field`, obligatorio) y la solución esperada, cuando el material la trae o la admite. El eje clasificatorio ya lo tienes cubierto: `{DIFFICULTY_FIELD}` lo añade el sistema a todas las modalidades y su criterio se escribe en otro paso — no lo declares tú ni declares un segundo campo de nivel, grado o categoría que diga lo mismo.
+# guidance.extraction — CÓMO SE EXTRAE CADA CAMPO
+Para cada campo que declares, `extraction` dice cómo EXTRAERLO de un documento fuente. **Redáctala con más detalle y precisión que el resto de textos**: alimenta un proceso de extracción posterior que debe ser exacto y determinista, así que sé concreto y accionable, y apóyate en los fragmentos literales del inventario. Cubre, cuando apliquen: qué copiar y si va LITERAL o normalizado; los LÍMITES con los campos vecinos (qué pertenece a este campo y qué NO, para que no se solapen); los marcadores o encabezados concretos del documento que lo delimitan (p. ej. "Solución:", "Ejercicios propuestos"); qué EXCLUIR (etiquetas de enumeración, cabeceras de sección, artefactos de página); y cuándo el campo queda vacío (null) porque el ejercicio no lo trae.
 
-Para cada campo:
-- `schema`: la forma del valor.
-{EXEMPLARS_PROFILE_SCHEMA_GRAMMAR}
-- `description`: la NATURALEZA intrínseca del campo (qué representa), en el idioma de instrucción de la asignatura.
-- `guidance.extraction`: cómo EXTRAER este campo de un documento fuente. **Redáctala con más detalle y precisión que el resto de textos**: alimenta un proceso de extracción posterior que debe ser exacto y determinista, así que sé concreto y accionable, y apóyate en los fragmentos literales del inventario. Cubre, cuando apliquen: qué copiar y si va LITERAL o normalizado; los LÍMITES con los campos vecinos (qué pertenece a este campo y qué NO, para que no se solapen); los marcadores o encabezados concretos del documento que lo delimitan (p. ej. "Solución:", "Ejercicios propuestos"); qué EXCLUIR (etiquetas de enumeración, cabeceras de sección, artefactos de página); y, solo en campos que admitan ausencia según la POLÍTICA DE NULOS, cuándo el campo va a null. Aplica a todo campo que pueda localizarse en el material.
-- `guidance.generation`: **NO la escribas. Nunca.** Existe en el formato, pero es un campo que rellena a mano quien administra la asignatura cuando un campo concreto necesita un matiz que las reglas no cubren. Tú deja en `guidance` únicamente `extraction`. Cómo se REDACTA esta modalidad lo escribe otro paso, en sus reglas de generación.
+No escribas guía de generación ni reglas de redacción: las escribe otro paso.
 
-# POLÍTICA DE NULOS — DEPENDE DE SI EL CAMPO SE COPIA O SE DEDUCE
-La pregunta no es «¿suele traer esta modalidad este campo?», sino «¿podría existir UN SOLO ejercicio de esta modalidad al que le falte?». La respuesta depende de dónde sale el valor, y son dos casos con reglas OPUESTAS.
+# {variant} — SOLO SI EL MATERIAL LA PIDE
+A veces una modalidad se rellena igual en todos sus ejemplares y, sin embargo, el material la pide en VARIANTES discretas que cambian la forma del entregable y que quien encarga un ejercicio nuevo querría fijar de antemano: el tipo de diagrama que se pide, la notación en que se responde, la forma de la respuesta (una tabla, una demostración, una lista). Misma anatomía, variante distinta: NO son dos modalidades. Pero si la variante solo vive en la redacción del enunciado, nadie puede pedirla y el sistema sacará siempre la más frecuente.
 
-## Campos que se COPIAN del documento (enunciado, solución, material de partida, opciones, explicación)
-Admiten `null` SALVO que el ejercicio no se sostenga sin ellos. La única excepción segura es el `primary_field`: un ejercicio sin enunciado no es un ejercicio. Declara obligatorio un campo copiado solo cuando su ausencia rompería la modalidad entera: las `opciones` de una pregunta cerrada, el código que hay que arreglar en una corrección de errores.
+Cuando el inventario muestre esa variante con DOS O MÁS valores entre los ejemplares de una modalidad, declara el campo `{variant}` en esa modalidad, con estas claves:
+- `label`: el nombre de la decisión, tal como se leerá en un menú («Tipo de diagrama»).
+- `values`: los valores que el material usa de verdad, en minúsculas, sin tildes, en el idioma del material; ni un valor que ningún ejemplar muestre.
+- `description`: qué distingue cada valor y con qué señal del enunciado se DEDUCE al extraer.
+- `extraction`: cómo se decide el valor al leer un ejercicio. Nunca queda vacío: siempre se puede deducir.
 
-Los dos errores NO cuestan lo mismo, y esa asimetría es la regla:
-- Declararlo nulable cuando el contenido siempre está no cuesta nada: el extractor lo rellenará siempre, porque siempre lo encuentra.
-- Declararlo obligatorio cuando puede faltar OBLIGA A INVENTARLO. Aguas abajo este campo entra como obligatorio en la gramática del extractor, así que ante un ejercicio que no lo trae el modelo no puede responder «no está»: lo fabrica, y sale material docente falso indistinguible del real.
-
-Dos indicios que NO demuestran que un campo copiado esté siempre:
-- Que el inventario no traiga ni un ejemplar sin él. El inventario es una MUESTRA de fragmentos, no el corpus entero.
-- Cómo se llaman los documentos. Un corpus entero de archivos «soluciones» resuelve típicamente la parte teórica y deja los enunciados de la parte práctica en crudo.
-
-## Campos que se DEDUCEN observando el ejercicio (los CLASIFICATORIOS)
-Aquí `null` ES EL ÚLTIMO RECURSO, por la razón contraria: su valor no hay que encontrarlo en el documento, hay que juzgarlo, y siempre se puede juzgar. Que el documento no lo ETIQUETE explícitamente NO es motivo para admitir `null`: es motivo para definir un criterio que permita DEDUCIRLO del propio contenido. Nunca declares `null` en un campo deducible, y escribe siempre en su `description` el criterio con el que se deduce.
-
-El único campo clasificatorio que este perfil lleva SIEMPRE es `{DIFFICULTY_FIELD}`, y no lo declaras tú: lo añade el sistema, y su criterio se escribe en otro paso.
-
-## Un segundo campo clasificatorio, y solo si el material lo pide: la VARIANTE que fija quien encarga
-A veces una modalidad se rellena igual en todos sus ejemplares y, sin embargo, el material la pide en VARIANTES discretas que cambian la forma del entregable y que quien encarga un ejercicio nuevo querría fijar de antemano: el tipo de diagrama que se pide (de clases o de casos de uso), la notación o el lenguaje en que se responde, la forma de la respuesta (una tabla, una demostración, una lista). Misma anatomía, variante distinta: NO son dos modalidades. Pero si la variante solo vive en la redacción del enunciado, se vuelve invisible — nadie puede pedir «uno de clases» y el sistema sacará siempre la variante más frecuente.
-
-Cuando el inventario muestre esa variante con DOS O MÁS valores entre los ejemplares de una modalidad, declárala como un campo más de esa modalidad:
-- `schema`: `{{"enum": [...]}}` con los valores que el material usa de verdad, en minúsculas, sin tildes, en el idioma del material y tal como se leerán en un menú («diagrama de clases», «diagrama de casos de uso»); ni un valor que ningún ejemplar muestre, ni `null`.
-- `decided_by`: `"user"` — es una elección de quien encarga, igual que la dificultad.
-- `description`: qué distingue cada valor y con qué señal del enunciado se DEDUCE al extraer («Realiza un diagrama de clases…» decide el valor). Es un campo clasificatorio y se rige por lo de arriba: nunca nulo, siempre deducible.
-- Fuera de `embed_fields`, y nunca el `primary_field`.
-
-Tres límites, y los tres importan. Como mucho UN campo así por modalidad. Solo si cambia la FORMA del entregable: nunca el tema, el ámbito ni el concepto, que los anota el sistema contra el temario. Y ninguno si el material muestra un solo valor: una lista de una opción no es una decisión.
-
-# primary_field
-Uno por modalidad. El nombre del campo que porta la CARGA SEMÁNTICA principal del ejercicio: el enunciado, el texto que plantea la tarea al alumno. Aguas abajo es lo que se compara contra el grafo del currículo para decidir qué concepto practica cada ejercicio, así que debe ser el campo que se lee para saber de qué va el ejercicio. Debe ser una de las claves de los `fields` de ESA modalidad.
+Tres límites, y los tres importan. Como mucho UN campo `{variant}` por modalidad. Solo si cambia la FORMA del entregable: nunca el tema, el ámbito ni el concepto, que los anota el sistema contra el temario. Y ninguno si el material muestra un solo valor: una lista de una opción no es una decisión.
 
 # embed_fields
-La lista de campos que, JUNTOS, se leen para decidir qué concepto del currículo practica el ejercicio. Es una lista porque en algunas modalidades el enunciado por sí solo no dice de qué va el ejercicio: en «¿qué imprime el siguiente código?» el enunciado es una fórmula fija y el concepto está en el CÓDIGO QUE SE LE ENTREGA al alumno.
+La lista de campos que, JUNTOS, se leen para decidir qué concepto del currículo practica el ejercicio. Es una lista porque en algunas modalidades el enunciado por sí solo no dice de qué va el ejercicio: en «¿qué hace el siguiente fragmento?» el enunciado es una fórmula fija y el concepto está en el MATERIAL QUE SE LE ENTREGA al alumno.
 
-- Empieza SIEMPRE por el `primary_field`, y añade después solo los campos que el alumno RECIBE junto al enunciado y sin los cuales el ejercicio no se entiende: el material de partida, el fragmento de código a analizar, las opciones de una pregunta de test.
-- NUNCA incluyas la SOLUCIÓN ni la explicación de la respuesta. Es la respuesta, no el ejercicio: al medirlo, incluirla EMPEORÓ el acierto. Tampoco incluyas campos clasificatorios (dificultad, nivel): no aportan concepto y añaden ruido idéntico en todos los ejercicios.
+- Empieza SIEMPRE por `{statement}`, y añade después solo los campos que el alumno RECIBE junto al enunciado y sin los cuales el ejercicio no se entiende: el material de partida, las opciones, los ejemplos.
+- NUNCA incluyas `{solution}` ni la explicación: son la respuesta, no el ejercicio. Al medirlo, incluir la solución EMPEORÓ el acierto.
 - Prueba: tapa el campo. Si al leer lo que queda ya no puede decirse qué concepto se practica, el campo va en la lista. Si sigue pudiendo decirse, se queda fuera.
-- Si el enunciado se basta solo, `embed_fields` es exactamente `["<primary_field>"]`.
+- Si el enunciado se basta solo, `embed_fields` es exactamente `["{statement}"]`.
 
 # REGLAS DE SALIDA
 - Devuelve UN ÚNICO objeto JSON. Nada antes, nada después.
 - Sin ```json, sin backticks, sin comentarios, sin explicaciones.
-- Los nombres de campo (claves de `fields`) y las claves de `item_types` SIEMPRE en español, snake_case, sin tildes ni ñ. El resto de texto de cara al humano (`label`, `description`, `guidance`) en el idioma del material.
-- Incluye solo los campos ESENCIALES: menos es más, pero sin dejar fuera nada imprescindible. Ninguno derivable de otro. `null` en todo campo copiado del documento que pueda faltar en algún ejercicio, y en ninguno deducible.
+- Las claves de `item_types` y los nombres de campo, como dicen las listas de arriba. El resto del texto (`label`, `description`, `extraction`, los valores de `{variant}`) en el idioma del material.
 - Cada valor de texto en UNA SOLA LÍNEA: sin saltos de línea reales, sin backticks ni bloques de código dentro de los strings. Escapa saltos (`\\n`) y comillas internas (`\\"`).
-- ANTES DE RESPONDER, verifica las nueve cosas que más fallan:
-  1. el valor de cada `schema` es un OBJETO `{{...}}`, nunca una lista.
-  2. cada clave de `fields` y cada clave de `item_types` casa con `^[a-z][a-z0-9_]*$`.
-  3. el `primary_field` de cada modalidad es exactamente una de las claves de SUS `fields`.
-  4. `embed_fields` empieza por el `primary_field`, solo nombra campos de SUS `fields` y no incluye la solución.
-  5. no hay dos modalidades que se rellenen igual.
-  6. NINGÚN `guidance` lleva la clave `generation`, y ninguna modalidad trae `general_generation_rules`: las escribe otro paso.
-  7. cada campo COPIADO del documento distinto del `primary_field` admite `null`, salvo que sin él la modalidad no se sostenga.
-  8. ninguna modalidad declara `{DIFFICULTY_FIELD}`: lo añade el sistema.
-  9. todo campo con `decided_by` `"user"` distinto de `{DIFFICULTY_FIELD}` es un `enum` de dos o más valores que el material muestra de verdad, se deduce del enunciado y no existe donde el material enseña una sola variante.
+- ANTES DE RESPONDER, verifica:
+  1. no hay dos modalidades que se rellenen igual, y ninguna plantilla se usa dos veces.
+  2. cada modalidad lleva `{statement}` y `{solution}`, y solo campos del catálogo.
+  3. cada campo declarado trae su `extraction`, concreta y apoyada en el inventario.
+  4. `embed_fields` empieza por `{statement}` y no incluye `{solution}` ni la explicación.
+  5. todo campo `{variant}` trae `label` y dos o más `values` que el material muestra de verdad.
+  6. ninguna modalidad declara `{DIFFICULTY_FIELD}` ni reglas de generación.
 
 <<<INVENTARIO>>>
 {findings}
@@ -415,35 +439,37 @@ JSON:"""
 
 
 def repair_exemplars_profile_prompt(profile: str, error_msg: str) -> str:
-    """Ask for a profile that parses as JSON but breaks the format to be corrected in place.
+    """Ask for the consolidation's answer again, corrected where the catalogue refused it.
 
-    Only what breaks the format may move: the original `label`, `description`, `guidance`
-    and rules survive as they are, and a `content_context` left over from an older profile
-    is preserved untouched for the step that migrates it. The two shared blocks are
-    interpolated because the shape of `schema` is the usual cause of the error.
+    `profile` is the consolidation's ANSWER (the modalities, their catalogue fields and
+    extraction guides), not the assembled profile: the model repairs what it wrote, and the
+    catalogue writes the rest again. `error_msg` lists what the assembly and the validator
+    refused. Only what is refused may move: the original texts survive as they are.
     """
+    statement, solution = FIELD_NAMES["statement"], FIELD_NAMES["solution"]
+    variant = FIELD_NAMES["variant"]
     return f"""\
-El siguiente PERFIL DE EJEMPLARES parsea como JSON válido pero no cumple el formato exigido. Corrígelo.
+La siguiente RESPUESTA de consolidación del perfil de ejemplares parsea como JSON válido, pero el sistema no la acepta tal cual. Corrígela.
 
-# ERROR DE VALIDACIÓN
+# PROBLEMAS ENCONTRADOS
 {error_msg}
 
-# PERFIL A CORREGIR
+# RESPUESTA A CORREGIR
 {profile}
 
-# FORMATO DE `schema` — causa habitual del error
-{EXEMPLARS_PROFILE_SCHEMA_GRAMMAR}
+# CATÁLOGO DE CAMPOS — los únicos nombres de campo válidos
+{_catalog_lines()}
 
-# NOMBRES DE CAMPO
-{EXEMPLARS_PROFILE_FIELD_NAMING}
+# FORMA DE LA RESPUESTA
+{{"item_types": {{"<clave>": {{"label": "...", "description": "...", "embed_fields": ["{statement}"], "fields": {{"{statement}": {{"extraction": "..."}}, "{solution}": {{"extraction": "..."}}}}}}}}}}
 
 # REGLAS
-- Conserva el contenido original (`label`, `description`, `guidance`, reglas) tal cual; corrige SOLO lo que incumple el formato. Si renombras un campo, renómbralo también donde se le referencie.
-- A nivel superior va `item_types` y nada más que añadas tú. Si el perfil ya trae un `content_context`, es de una versión anterior y otro paso lo migra: déjalo donde está, sin borrarlo ni editarlo.
-- `item_types` es un objeto NO VACÍO. Cada clave casa con `^[a-z][a-z0-9_]*$` y su valor declara al menos `primary_field` y `fields`, y opcionalmente `label`, `description` y `general_generation_rules`.
-- El `primary_field` de cada modalidad debe ser una de las claves de SUS PROPIOS `fields`.
-- NO BORRES `{DIFFICULTY_FIELD}` de ninguna modalidad ni le cambies el nombre, los valores del `enum` ni el `decided_by`. Es obligatorio en todas y su escala es común a todas; si a alguna le falta, añádeselo copiando la forma de otra y deja su `description` vacía.
-- `embed_fields`, si está, es una lista no vacía y sin repeticiones que EMPIEZA por el `primary_field` de esa modalidad y solo nombra claves de SUS PROPIOS `fields`.
+- Conserva el contenido original (`label`, `description`, `extraction`) tal cual; corrige SOLO lo que señalan los problemas.
+- Un campo fuera del catálogo se quita, o se renombra al campo del catálogo que desempeña su papel, con su `extraction`.
+- `item_types` es un objeto NO VACÍO. Cada clave casa con `^[a-z][a-z0-9_]*$`, y cada modalidad trae `label`, `description` y `fields`.
+- Cada modalidad lleva `{statement}` y `{solution}`.
+- Un campo `{variant}` trae `label` y dos o más `values` distintos; si no los puede tener, se quita.
+- No declares `{DIFFICULTY_FIELD}`: lo añade el sistema. No escribas `schema`, `primary_field` ni reglas de generación.
 - Devuelve UN ÚNICO objeto JSON. Nada antes, nada después. Sin backticks, sin comentarios, sin explicaciones.
 
 JSON:"""

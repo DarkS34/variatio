@@ -21,6 +21,7 @@ from ...utils.json_io import write_json
 from ...inference.repair import parse_with_repair
 from ...utils.workspace import Workspace
 from ...knowledge_graph import context as content_context
+from . import catalog
 from .profile import DIFFICULTY_FIELDS, ExemplarsProfile
 from ... import prompts as prompts_pkg
 from ...prompts import wording as wording_sets
@@ -36,11 +37,10 @@ BUILD_PHASES = (
     ("context", "Writing down what subject this is", 1),
 )
 
-# The scan's shape is fixed, so it is stated as a schema. The CONSOLIDATION's is not: what it
-# returns is a profile, and a profile CONTAINS JSON Schemas the model writes itself, one per
-# field of each modality it invents. There is no schema for "an object whose values are
-# arbitrary schemas" that would constrain anything worth constraining, so that call gets
-# `"json"` — the syntax guaranteed, the shape left to `_validate`, which already knows it.
+# The scan's shape is fixed, so it is stated as a schema. The consolidation's answer has a
+# fixed shape too since the catalogue (modalities, catalogue fields, extraction guides), but
+# it still gets `"json"` with no grammar: giving it one is not measured yet. The shape is
+# checked by `catalog.assemble` and `_validate`.
 SCAN_SCHEMA = {
     "type": "object",
     "properties": {
@@ -479,10 +479,12 @@ class ExemplarsProfileBuilder:
         return entries, None
 
     def _infer(self, findings: str) -> dict:
-        """Ask for the profile and repair it until it validates, or give up and keep it.
+        """Ask for the modalities and their fields, assemble the profile and repair the answer.
 
-        Two repair routes: unreadable JSON goes to the repair model, while a profile that
-        parses but does not validate goes back to the model that wrote it, with the error.
+        The model chooses; `catalog.assemble` writes the profile from its choices. Two repair
+        routes: unreadable JSON goes to the repair model, while an answer that parses but
+        that the catalogue or the validator refuses goes back to the model that wrote it,
+        with the problems. The profile is returned even when problems remain.
         """
         prompt = self.prompts.consolidate_exemplars_profile_prompt(
             findings, self.max_item_types, context_block=self._context_block()
@@ -498,14 +500,14 @@ class ExemplarsProfileBuilder:
             prompt=prompt,
             sampling=inference.sampling("ep_consolidate", think),
         ).response
-        profile = self._parse(response)
-        err = self._validate(profile)
+        answer = self._parse(response)
+        profile, err = self._assemble(answer)
 
         for attempt in range(1, self.max_repair_attempts + 1):
             if err is None:
                 break
             logger.warning(f"Repair {attempt}/{self.max_repair_attempts}: {err}")
-            if profile is None:
+            if answer is None:
                 repair_model = engine_profile().REPAIR_LLM
                 repair_prompt = self.prompts.json_repair_prompt(
                     broken_output=response, error_msg=err, shape="object", grammar=False
@@ -513,7 +515,7 @@ class ExemplarsProfileBuilder:
             else:
                 repair_model = self.consolidate_model
                 repair_prompt = self.prompts.repair_exemplars_profile_prompt(
-                    profile=json.dumps(profile, ensure_ascii=False, indent=2), error_msg=err
+                    profile=json.dumps(answer, ensure_ascii=False, indent=2), error_msg=err
                 )
             response = inference.generate(
                 model=repair_model,
@@ -524,14 +526,23 @@ class ExemplarsProfileBuilder:
             ).response
             candidate = self._parse(response)
             if candidate is not None:
-                profile = candidate
-            err = self._validate(profile)
+                answer = candidate
+            profile, err = self._assemble(answer)
 
-        if profile is None:
+        if answer is None:
             return {}
         if err is not None:
-            logger.warning(f"The profile still does not validate after the repairs; saving it anyway: {err}")
+            logger.warning(f"The profile still has problems after the repairs; saving it anyway: {err}")
         return profile
+
+    def _assemble(self, answer: dict | None) -> tuple[dict, str | None]:
+        """The profile the catalogue writes from an answer, and every problem found, or `None`."""
+        if answer is None:
+            return {}, "top-level JSON is not an object"
+        profile, problems = catalog.assemble(answer, self.prompts)
+        invalid = self._validate(profile)
+        errors = [*problems, *([invalid] if invalid else [])]
+        return profile, "\n".join(f"- {e}" for e in errors) if errors else None
 
     @classmethod
     def _parse(cls, response: str) -> dict | None:
