@@ -4,12 +4,12 @@ Guidance for coding agents working in this repository.
 
 **How to read the rules.** This file holds what is true everywhere; each folder with rules
 of its own has an `AGENTS.md` beside its code (the index is under *Where the rules live*).
-`ARCHITECTURE.md` is the map. The *Closed decisions* are authoritative: if a request would
-reverse one, push back and ask before implementing; each carries its reason. Numbers
-quoted are measurements; re-measure before changing what they justify. Specs and their plans go
-in `specs/`, registered in `specs/specs_list.json` (*Flujo SDD*); there is no `plans/`
-and no `docs/`. Do not create a `CLAUDE.md`: Claude Code reads `AGENTS.md` only when
-there is none.
+`ARCHITECTURE.md` is the map. The *Rules that do not change without asking* are the user's:
+if a request would reverse one, say so and ask before implementing. Numbers quoted are
+measurements; re-measure before changing what they justify. Specs and their plans go in
+`specs/`, registered in `specs/specs_list.json` (*Flujo SDD*); there is no `plans/` and no
+`docs/`. Do not create a `CLAUDE.md`: Claude Code reads
+`AGENTS.md` only when there is none.
 
 ## Writing to the user
 
@@ -35,7 +35,7 @@ rule and precision conflict, precision wins. The rule covers what is said to the
 conversation (answers, summaries, plans, questions). It does not change code, commit
 messages, UI copy or this file, which keep their own conventions.
 
-## Working with agents (D-247)
+## Working with agents
 
 The principle: every line of the repo has a human author who can explain it without looking
 at the diff. A change the user cannot explain is not finished, even when the tests pass.
@@ -48,8 +48,6 @@ at the diff. A change the user cannot explain is not finished, even when the tes
 - **Small commits.** One conceptual change per commit, a diff of at most 150 lines excluding
   tests and generated files. A task that does not fit is split, and the agent stops after
   each part.
-- **Never commit.** Leave the working tree ready, the `version` bump of `pyproject.toml` (and
-  `uv lock`) included; the user runs `git commit`.
 - **Close with a summary** of 3–5 lines: what was decided, why, what was left out, what the
   user should check. A task without one is not closed.
 - **Existing tests are not changed to make them pass.** When a test contradicts the change,
@@ -145,7 +143,7 @@ Dependency management is **`uv`** (`pyproject.toml` + `uv.lock` + `.python-versi
 
 - `uv sync` — install (package editable).
 - `uv run variatio <transcribe|build|init|generate|all> --workspace SLUG` — the library CLI
-  ([cli.py](variatio/cli.py)). `--workspace` is **required**; there is no default instance.
+  ([cli.py](variatio/cli.py)). `--workspace` is **required**.
   `transcribe` reads raw documents into pages (`--slot corpus|exemplars|all`) and is never
   chained by anything; `build` creates missing artifacts; `init` loads, tags, warms indices;
   `generate` (`-n`, `--concepts`, `--item-type`, `--fixed FIELD=VALUE`, `--omit FIELD`,
@@ -230,81 +228,36 @@ around user text, `'…'` around models/paths. Nothing inside a per-element loop
 use `progress.step(...).tick(detail=…)` or `debug`. A fact is logged by one layer. Only
 `docling` is silenced.
 
-## Closed decisions (do not revert without explicit user request)
+## Rules that do not change without asking
 
-These are the only closed decisions. To change one, ask the user, then edit its line here in
-the same commit as the code; git keeps the history. A number cited elsewhere (code, a folder's
-`AGENTS.md`) names an entry of the old register: `git show 6698e16:DECISIONS.md`.
+These rules are the user's. To change one, ask the user, then edit its line here in the same
+commit as the code. A rule has a name, not a number: do not write a new `D-…` anywhere, and
+give a reason in words. The numbers still cited in the code and in a folder's `AGENTS.md`
+name entries of a retired register (`git show 6698e16:DECISIONS.md`); they bind nothing.
 
-- **D-001, D-003 — Licence.** The code is PolyForm Noncommercial 1.0.0 (from 1.171.0); the
-  history is not rewritten, and copies taken while it was MIT keep MIT. *Why:* free for any
-  noncommercial use, never sold; a rewrite would not take MIT back from existing copies.
-- **D-004, D-007 — Functions.** Each function has a library half in `variatio/functionalities/`
-  and a server half in `server/functionalities/` (until 2026-11-08 both lived in `consumers/`);
-  no function imports another, and what several use is `functionalities/shared/` on each side;
-  the evaluation is not made removable. What the tutor and the chat share is
-  `server/functionalities/shared/conversations/`, and the blocks of their system prompts are
-  `variatio/prompts/<language>/conversation.py`. *Why:* they consume what the construction
-  builds.
-- **D-008 — Layout by artifact.** `variatio/` is being reorganised by artifact
-  (`plans/plan-reestructura.md`; each part updates this entry). Today: `api/` is the public
-  door; `inference/` is the engine boundary (`inference/__init__.py`) with the interface every
-  engine implements (`interface.py`), the engines of a process (`engines.py`), one package per
-  engine (`ollama/`, `cerebras_ollama/`), usage, vectors and repair, a layer between `prompts`
-  and `utils : settings : config`;
-  `prompts/<language>/` holds each prompt set with its `wording.py` and `conversation.py`;
-  `utils/` holds what knows nothing about the subject (paths, `Workspace`, progress, JSON I/O,
-  the workspace's language in `locale.py`);
-  `knowledge_graph/` holds the graph (`graph.py`), the subject's context (`context.py`), the
-  relation vocabulary (`relations.py`), their build (`build/`), the concept descriptions and
-  the taggability review, a layer between `retrieval` and `documents`;
-  `exemplars_bank/` holds the bank's build (`build.py`), its tagging (`tagging.py`) and the
-  profile (`exemplars_profile/`: `profile.py` and its `build.py`), a layer between
-  `functionalities` and `retrieval`; `retrieval/` holds the two vector indices (`Embedder`);
-  `functionalities/` holds one package per function (`generation/`, `tutor/`, `chat/`,
-  `evaluation/`) and what several share
-  (`shared/screening/`), the top layer below `api`; `documents/` and `settings/` keep their
-  roles. The three builds take a `Workspace` only for
-  their own paths; the package root holds
-  `config.py`, `cli.py` and `__init__.py`. *Why:* a person new to the code finds a thing by name.
-- **D-009 — Renames.** Setting keys, on-disk names, URLs and job kinds do not follow module
+- **Licence.** For now the code is PolyForm Noncommercial 1.0.0. The licence may change and
+  the repository may become private; until then a new dependency must allow it
+  (*Dependencies*).
+- **Models.** Local, open-weight models are the preference, not a prohibition: an engine
+  over a commercial API may be added when the user asks for it. The embedder stays
+  `qwen3-embedding:4b` until the user says otherwise. *Why:* a new embedder rebuilds every
+  index, and the thresholds are calibrated on this one.
+- **Privacy.** Every route checks a membership row (viewer/editor/owner). A generated
+  exercise and a tutor conversation are private to their author: anyone else gets the 404 of
+  a missing one; the installation administrator reads conversations read-only. *Why:* a
+  filter is not privacy, and a 403 confirms the id exists.
+- **Languages.** For now two prompt sets, `es/` and `en/`, with the same modules and
+  signatures (pinned by test); the JSON keys a model emits are never translated. The
+  interface language is the account's, the prompt language the workspace's, the language of
+  instruction the corpus's. *Why:* the keys are the parsers' grammar.
+- **Persisted names.** Setting keys, on-disk names, URLs and job kinds do not follow module
   renames; renames go per importer, never with a global `sed`. *Why:* a renamed key silently
-  resets an installation's choice, and several module names name a second live module.
-- **D-010 — No default workspace.** No reserved slug; a path is never a defaulted argument.
-  *Why:* a component built without paths once wrote into another instance.
-- **D-011 — Artifacts on disk.** A workspace's artifacts live in `artifacts/`; an old tree is
-  renamed the first time it is opened. *Why:* «instance» named three different things.
-- **D-015 — One JSON writer.** Every persisted JSON goes through `json_io.write_json`.
-  *Why:* approval hashes are hashes of these bytes.
-- **D-036, D-037 — Languages.** Two interchangeable prompt sets, `es/` and `en/`, with the
-  same modules and signatures (pinned by test); the JSON keys a model emits are never
-  translated. The interface language is the account's, the prompt language the workspace's,
-  the language of instruction the corpus's. *Why:* the keys are the parsers' grammar, and what
-  a person reads differs from what the model is told.
-- **D-057, D-067 — Models.** Only open-weight models; the optional `cerebras+ollama` engine is
-  the one hosted exception, and no other hosted provider is added without asking. The embedder
-  is fixed at `qwen3-embedding:4b`. *Why:* the user's choice; a new embedder rebuilds every
-  index, and the thresholds are calibrated on this one (top-1 18/18 against 15/18).
-- **D-092, D-117, D-198 — Access and privacy.** Every route checks a membership row
-  (viewer/editor/owner). A generated exercise and a tutor conversation are private to their
-  author: anyone else gets the 404 of a missing one; the installation administrator reads
-  conversations read-only. *Why:* a filter is not privacy, and a 403 confirms the id exists.
-- **D-230 — Who calls the engine.** Inside `variatio/`, only `cli.py`, `functionalities/`, `retrieval/`,
-  `documents/`, `exemplars_bank/` (its builds and tagging) and `knowledge_graph/` (its build,
-  descriptions and taggability review) import `inference/`. *Why:* `api/`, `prompts/`,
-  `settings/`, the profile reader (`exemplars_bank/exemplars_profile/profile.py`) and the graph's
-  three readers (`knowledge_graph/graph.py`, `context.py`, `relations.py`) stay cheap to import and never call a model.
-- **D-220, D-223 — Documentation.** This section is the only register of closed decisions. One
-  `AGENTS.md` per folder holds that folder's rules and their why; this file holds what holds
-  everywhere, at most 200 lines. *Why:* the old register (1 295 lines) read as a history, and
-  `AGENTS.md` once grew to 192 KB in 14 days.
-- **D-222, D-225 — No docs.** Work plans go in `plans/` (git-ignored); there is no `docs/`,
-  no guide and no tutorial (their text is in git history). *Why:* `docs/` only held plans.
-- **D-226 — Import boundaries.** Python import boundaries are import-linter contracts; the
-  client's direction is `pnpm check:layers`. An exception is named in the contract, never added
-  in silence. *Why:* nothing else checks the layers.
-- **D-247 — Agents.** The agent implements; the user designs and commits (*Working with
-  agents*). *Why:* every line has a human author who can explain it without the diff.
+  resets an installation's choice.
+- **Layers.** `server` imports `variatio`, never the reverse. Each function has a library
+  half and a server half; no function imports another, and what several use is
+  `functionalities/shared/` on each side. The boundaries are import-linter contracts
+  (`uv run lint-imports`) and `pnpm check:layers`; an exception is named in the contract,
+  never added in silence. *Why:* nothing else checks the layers.
 
 ## Code conventions
 
@@ -316,7 +269,7 @@ the same commit as the code; git keeps the history. A number cited elsewhere (co
   phrase), then prose only for invariants, constraints and measured reasons. No
   `Args:`/`Returns:` sections.
 - Comments are rare, English, and about one statement; narrative belongs in the folder's
-  `AGENTS.md` (D-223).
+  `AGENTS.md`.
 - Spanish survives only in string literals (UI copy, registry `doc=`, server/evaluation logs,
   error messages).
 - Built-in generics (`list[str]`, `str | None`), `Callable` from `collections.abc`; no
@@ -332,7 +285,7 @@ the same commit as the code; git keeps the history. A number cited elsewhere (co
   beside `.env`).
 - `config.json` at the root is versioned and holds no secrets; deleting it falls back to
   registry defaults. The measured seconds per unit of the construction steps live in
-  `variatio/api/rates/<engine>.json`; an engine with no file shows no time left (D-241).
+  `variatio/api/rates/<engine>.json`; an engine with no file shows no time left.
 - The working language with the user is Spanish, written as *Writing to the user* says;
   code, identifiers, comments and `variatio/` logs are English.
 

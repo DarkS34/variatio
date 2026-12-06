@@ -466,9 +466,9 @@ One line per rule of this folder. A number names an entry of the old register:
   concept; a profile may declare one variant decision field per modality.
 
 **Models and inference**
-- D-057, D-058 — Open weights only; `cerebras+ollama` is the one hosted exception, per
-  installation. No other hosted providers without asking. No fallback to Ollama when the
-  Cerebras budget runs out.
+- D-057, D-058 — Local open-weight models are preferred; `cerebras+ollama` is today's one
+  hosted engine, per installation. Another hosted engine is added when the user asks. No
+  fallback to Ollama when the Cerebras budget runs out.
 - D-059 — Nothing is warmed; `ensure_models` only checks and pulls.
 - D-060 — No main model; every phase names its own.
 - D-061…D-064 — Judging/generating default `qwen3.8:27b-q8_0`, reasoning default `low`; `max`

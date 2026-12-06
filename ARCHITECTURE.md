@@ -344,7 +344,7 @@ Each rule holds everywhere. The check after it is what fails when the rule break
 
 ## 9. Where to go next
 
-- `AGENTS.md`: the rules that hold everywhere, the closed decisions, and the index of the `AGENTS.md` beside each
+- `AGENTS.md`: the rules that hold everywhere, the rules that do not change without asking, and the index of the `AGENTS.md` beside each
   folder with rules of its own (`variatio/`, `server/`, `variatio/functionalities/<function>/`, `web/`, …).
 - `web/DESIGN.md`: the rulebook for every element of the interface.
 - The docstring of each package's `__init__.py`: what it holds and its modules.
