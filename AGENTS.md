@@ -135,7 +135,7 @@ education is out of scope; hardcoding a subject is equally a regression.
 - **`main`** is the complete system and the only branch (2026-10-16: `variatio-vanilla`, the
   library alone, was retired with no tag; ask before bringing a branch back). `uv sync --no-dev`
   without the extras installs the library alone. Production serves a separate worktree,
-  `/home/deploy/variatio-prod`; deploying is the user's.
+  `/home/variatio/variatio/prod`; deploying is the user's.
 
 ## Commands
 
