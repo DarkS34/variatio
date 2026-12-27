@@ -41,7 +41,7 @@ Read `web/AGENTS.md` and `web/DESIGN.md` first. The tutor's server side is
   the box to answer in — a step larger in the heading's weight, with the tutor's mark beside
   it: the coral dot on the one question open (the last reply's, and only while no newer
   message waits for its own), settled grey on every question already answered. The cut
-  is read off the prose by the client (`reply.splitReply`: the trailing blocks ending in a
+  is read off the prose by the client (`splitReply.splitReply`: the trailing blocks ending in a
   question mark, the first cut again by sentence so its lead-in stays with the explanation;
   never inside code, a formula or an emphasis) and never asked of the model. `TopicPicker` is the
   third concept picker of the app and the only single-pick one: a panel over the box with the
