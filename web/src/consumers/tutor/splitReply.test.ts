@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { splitReply } from "./reply";
+import { splitReply } from "./splitReply";
 
 describe("splitReply", () => {
   it("takes the closing paragraph that asks, and leaves an earlier question in the body", () => {

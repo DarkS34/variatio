@@ -1,6 +1,6 @@
 import type { Job, JobStatus } from "@/lib/types";
 
-import type { ConceptMapData } from "./conceptMap";
+import type { ConceptMapData } from "./conceptMapLayout";
 
 /** What `/api/tutor` answers before anything else: whether the tutor can answer here at all. */
 export interface TutorStatus {

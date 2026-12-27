@@ -3,9 +3,9 @@ import { useMemo } from "react";
 import { Markdown } from "@/components/Markdown";
 
 import { ConceptMap } from "./ConceptMap";
-import type { ConceptMapData } from "./conceptMap";
+import type { ConceptMapData } from "./conceptMapLayout";
 import { QuestionMark } from "./QuestionMark";
-import { splitReply } from "./reply";
+import { splitReply } from "./splitReply";
 
 /**
  * What the tutor wrote, in its two registers, with the concept map between them.

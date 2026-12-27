@@ -19,7 +19,7 @@ Read `web/AGENTS.md` and `web/DESIGN.md` first. The tutor's server side is
   from — into the concept on the left, «Caso base se engloba en», the rest on the right,
   «se engloba en Abstracción». The lines are an SVG traced from the chips' boxes as laid
   out (`trace`, again on every resize and once the type loads; the geometry is
-  `conceptMap.ts`'s, tested). Below the container's `@xl` the figure stands up — known
+  `conceptMapLayout.ts`'s, tested). Below the container's `@xl` the figure stands up — known
   above, later below, one arrow each — and the other relations go last, reached by a dotted
   rail down its left. No Mermaid, every colour a token), and nothing else under it (no
   places, no reader: 2026-10-08); a new turn scrolls the panel to its START, since a reply

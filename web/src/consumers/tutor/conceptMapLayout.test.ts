@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { curve, isDrawable, pointsIn, rail, reviewOf, sideOf, type ConceptMapData } from "./conceptMap";
+import { curve, isDrawable, pointsIn, rail, reviewOf, sideOf, type ConceptMapData } from "./conceptMapLayout";
 
 const MAP: ConceptMapData = {
   concept: "Recursividad",

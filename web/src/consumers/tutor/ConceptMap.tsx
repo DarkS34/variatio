@@ -15,7 +15,7 @@ import {
   type Box,
   type ConceptMapData,
   type ConceptMapLink,
-} from "./conceptMap";
+} from "./conceptMapLayout";
 
 // How a chip is drawn, in the palette's grammar of position: what is behind the student is
 // settled, what is ahead is dashed and dimmed, and the one thing to act on — the
