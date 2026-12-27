@@ -70,10 +70,10 @@ def handle_digest(job: Job, control: JobControl) -> dict:
             unit_of = kg_edit.load_graph(ws).concept_domain
         except KGError:
             unit_of = {}
-        groups = _groups(ws, week, [s.id for s in students])
+        by_concept = _groups(ws, week, [s.id for s in students])
         concepts = []
-        with progress.step("activity_digest", "Summing up the week", len(groups)) as handle:
-            for index, (concept, asked) in enumerate(groups, 1):
+        with progress.step("activity_digest", "Summing up the week", len(by_concept)) as handle:
+            for index, (concept, asked) in enumerate(by_concept, 1):
                 progress.checkpoint()
                 handle.start(index)
                 themes = summarise(
@@ -98,7 +98,7 @@ def handle_digest(job: Job, control: JobControl) -> dict:
             "format": FORMAT,
             "week": week,
             "written_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
-            "messages_seen": sum(len(asked) for _, asked in groups),
+            "messages_seen": sum(len(asked) for _, asked in by_concept),
             "concepts": concepts,
         },
     )
