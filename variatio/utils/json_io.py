@@ -56,8 +56,9 @@ def write_json(path: str | Path, data, sort_keys: bool = False) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(f"{path.suffix}.tmp")
     tmp.unlink(missing_ok=True)
-    fd = os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o666)
-    with os.fdopen(fd, "w", encoding="utf-8") as f:
+    nofollow = getattr(os, "O_NOFOLLOW", 0)
+    fd = os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY | nofollow, 0o666)
+    with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     tmp.replace(path)
     return path
