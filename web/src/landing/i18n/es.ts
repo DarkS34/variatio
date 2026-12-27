@@ -112,6 +112,14 @@ export const es = {
     "Variatio funciona por invitación. Abre el enlace que te enviaron y crea tu cuenta en un paso.",
   "landing.join.account": "¿Ya tienes cuenta?",
 
+  // THE FALLBACK SITE ----------------------------------------------------------------------
+  "landing.offline.strip": "La aplicación no está disponible ahora. Puedes probar la demo.",
+  "landing.offline.title": "La aplicación no está disponible ahora",
+  "landing.offline.body":
+    "El servidor no responde. Tus asignaturas y ejercicios siguen guardados. Vuelve a intentarlo en unos minutos.",
+  "landing.offline.retry": "Volver a intentarlo",
+  "landing.offline.home": "Ir a la portada",
+
   // FOOTER ---------------------------------------------------------------------------------
   "landing.footer.licence": "Licencia PolyForm Noncommercial 1.0.0",
 } as const;

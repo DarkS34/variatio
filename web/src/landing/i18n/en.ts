@@ -102,6 +102,14 @@ export const en: Catalogue = {
   "landing.join.body": "Variatio works by invitation. Open the link you were sent and create your account in one step.",
   "landing.join.account": "Already have an account?",
 
+  // THE FALLBACK SITE ----------------------------------------------------------------------
+  "landing.offline.strip": "The application is not available right now. You can try the demo.",
+  "landing.offline.title": "The application is not available right now",
+  "landing.offline.body":
+    "The server is not answering. Your subjects and exercises are still saved. Try again in a few minutes.",
+  "landing.offline.retry": "Try again",
+  "landing.offline.home": "Go to the home page",
+
   // FOOTER ---------------------------------------------------------------------------------
   "landing.footer.licence": "PolyForm Noncommercial 1.0.0 licence",
 };
