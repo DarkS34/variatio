@@ -1,7 +1,6 @@
 """What one process holds: no engine before it is asked for, one Ollama per host, none unused."""
 
 import contextvars
-import fcntl
 import threading
 from concurrent.futures import ThreadPoolExecutor
 
@@ -122,6 +121,7 @@ def test_a_pool_thread_sees_the_engine_only_with_the_context_copied(engines):
 
 
 def test_two_ledgers_over_one_file_exclude_each_other_in_one_process(tmp_path):
+    fcntl = pytest.importorskip("fcntl", reason="the ledger's file lock is POSIX only")
     first = Budget(tmp_path / "ledger.json")
     second = Budget(tmp_path / "ledger.json")
     with first._flock():
