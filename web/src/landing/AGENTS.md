@@ -73,6 +73,16 @@ English. The names the application already has (steps, door, phases) are the cor
   landed on the login form (the user's report, 2026-10-13). The landing's «Demo»
   section only presents it: three lines, the two ways in, and a glimpse of the bar drawn
   with the application's own `StepCounter` (`components/StepCounter.tsx`).
+- **The landing and the demo outlive the installation** (the user's request, 2026-12-27). A
+  Cloudflare Worker (`web/worker/index.ts`, `web/wrangler.jsonc`) stands in front of
+  `variatio.app`: it passes every request to the installation and, only when a PAGE gets no
+  answer, serves the fallback site. An error the application itself writes (a 500, a 503) and
+  the maintenance screen pass as they are. The site is `pnpm build:fallback`
+  (`vite.fallback.config.ts` → `dist-fallback/`, entry `landing/standalone.tsx`): the landing
+  under a strip that says the application is not available, the demo, and that notice alone
+  for every other address (`landing/FallbackSite`). Its files live under `/fallback/`, which
+  never reaches the installation. The Worker writes the page's security headers, which repeat
+  `server/core/middleware.py`: change both together.
 - **The demo draws the REAL screens over a server in memory** (the user's requirement,
   2026-10-12: faithful to the real design, never a drawing of it). `landing/demo/DemoFrame`,
   sized by the page that holds it,

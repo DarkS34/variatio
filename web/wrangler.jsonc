@@ -1,0 +1,12 @@
+// The Worker in front of variatio.app and the fallback site it serves (`pnpm build:fallback`).
+// `/api/*` and `/ws*` have routes of their own with no Worker, made in Cloudflare's panel:
+// Wrangler cannot write them, and they win over this one because they are more specific.
+{
+  "name": "variatio-fallback",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-27",
+  "assets": { "directory": "./dist-fallback", "binding": "ASSETS" },
+  "routes": [{ "pattern": "variatio.app/*", "zone_name": "variatio.app" }],
+  "workers_dev": false,
+  "preview_urls": false
+}
