@@ -55,7 +55,8 @@ class PrivateRotatingFileHandler(RotatingFileHandler):
     def _open(self):
         """Open the stream and lock it down to 0600."""
         stream = super()._open()
-        os.fchmod(stream.fileno(), 0o600)
+        if os.name != "nt":
+            os.fchmod(stream.fileno(), 0o600)
         return stream
 
 
