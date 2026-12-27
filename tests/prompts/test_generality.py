@@ -54,7 +54,7 @@ def _literals(tree: ast.AST) -> list[tuple[int, str]]:
 def test_no_generic_prompt_names_a_subject(path):
     hits = [
         f"{path.name}:{line}: {match.group(0)}"
-        for line, text in _literals(ast.parse(path.read_text()))
+        for line, text in _literals(ast.parse(path.read_text(encoding="utf-8")))
         for match in SUBJECT_WORDS.finditer(text)
     ]
     assert not hits, hits

@@ -23,7 +23,9 @@ def _export(slug: str, to_workspace: str | None = None):
 
 def test_the_escapes_would_leave_the_workspaces_directory():
     assert not paths.workspace("../etc").root.resolve().is_relative_to(paths.WORKSPACES_DIR)
-    assert str(paths.workspace("/etc").root) == "/etc"
+    # On Windows an absolute path keeps the drive of the directory it is joined to.
+    root = paths.workspace("/etc").root.as_posix()
+    assert root.removeprefix(paths.WORKSPACES_DIR.drive) == "/etc"
 
 
 @pytest.mark.parametrize("slug", ESCAPES + MALFORMED)

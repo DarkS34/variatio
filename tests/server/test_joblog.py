@@ -49,22 +49,30 @@ def test_a_thread_that_never_attached_writes_nowhere():
 def test_two_jobs_of_one_workspace_share_the_sink_and_the_last_one_closes_it():
     """The second job must not open a second sink over the same file, and the first one
     leaving must not close it under the second."""
+    attached, leave = threading.Event(), threading.Event()
+
+    def second_job() -> None:
+        # One thread attaches and detaches, as a job does: the module knows it by its ident.
+        joblog.attach("tres")
+        attached.set()
+        leave.wait(timeout=30)
+        joblog.detach("tres")
+
     joblog.attach("tres")
     sink = joblog._open["tres"].sink_id
 
-    second = threading.Thread(target=lambda: joblog.attach("tres"))
+    second = threading.Thread(target=second_job)
     second.start()
-    second.join()
+    try:
+        assert attached.wait(timeout=30)
+        assert joblog._open["tres"].sink_id == sink
+        assert len(joblog._open["tres"].threads) == 2
 
-    assert joblog._open["tres"].sink_id == sink
-    assert len(joblog._open["tres"].threads) == 2
-
-    joblog.detach("tres")
-    assert "tres" in joblog._open
-
-    closing = threading.Thread(target=lambda: joblog.detach("tres"))
-    closing.start()
-    closing.join()
+        joblog.detach("tres")
+        assert "tres" in joblog._open
+    finally:
+        leave.set()
+        second.join()
     assert "tres" not in joblog._open
 
 

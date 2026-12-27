@@ -43,7 +43,7 @@ def test_every_caller_passes_an_english_noun_phrase(relative):
 
 def test_the_three_builders_are_the_only_callers():
     calling = [
-        str(path.relative_to(ROOT))
+        path.relative_to(ROOT).as_posix()
         for path in ROOT.rglob("*.py")
         if "ensure_models(" in path.read_text(encoding="utf-8")
         and path != ROOT / "inference" / "__init__.py"
