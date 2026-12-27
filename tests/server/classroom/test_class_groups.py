@@ -6,6 +6,7 @@ student is in one group at most, for now; a teacher is in none; pausing keeps th
 """
 
 import json
+from contextlib import nullcontext
 from datetime import datetime
 from types import SimpleNamespace
 
@@ -34,9 +35,11 @@ from server.classroom.routes.uses import UsesBody
 from server.core import process
 from server.db import repository
 from server.db.models import EDITOR, OWNER, VIEWER, Base
+from server.functionalities.tutor import digest as digest_job
 from server.jobs.bus import EventBus
 from server.jobs.runner import JobRunner
 from server.knowledge_graph.routes import kg as kg_routes
+from variatio.functionalities.tutor.digest import Asked
 from variatio.utils.workspace import Workspace
 
 from ...conftest import CHAIN_GRAPH
@@ -229,6 +232,38 @@ def test_a_groups_digest_is_its_own_file_or_the_class_cut(db, aula, tmp_path):
     (folder / "2026-W41.group-7.json").write_text("{}", encoding="utf-8")
     assert activity.digested_weeks(aula.ws) == {"2026-W40"}
     assert activity.digested_weeks(aula.ws, 7) == {"2026-W40", "2026-W41"}
+
+
+def test_the_job_of_a_groups_digest_reads_its_students_alone(db, aula, monkeypatch):
+    group = _group(db, aula, "A")
+    groups.place(db, aula.workspace, aula.sara, group)
+    read, names = [], []
+
+    def messages_of(ws, week, user_ids):
+        read.extend(user_ids)
+        return [("Función", [Asked("¿Qué devuelve?", (aula.sara.id, "c1", 0))])]
+
+    def summarise(concept, unit, asked, **kwargs):
+        names.extend(kwargs["names"])
+        return [{"text": "Dudan de lo que devuelve", "refs": [list(item.ref) for item in asked]}]
+
+    monkeypatch.setattr(digest_job, "session_scope", lambda: nullcontext(db))
+    monkeypatch.setattr(digest_job.installation, "workspace_for", lambda slug: aula.ws)
+    monkeypatch.setattr(digest_job.contexts, "require_inference", lambda: None)
+    monkeypatch.setattr(digest_job, "_groups", messages_of)
+    monkeypatch.setattr(digest_job, "summarise", summarise)
+    job = SimpleNamespace(workspace="aula", params={"week": "2026-W41", "group": group.id})
+    control = SimpleNamespace(emit=lambda kind, payload: None, should_cancel=lambda: False)
+
+    result = digest_job.handle_digest(job, control)
+
+    assert result == {"week": "2026-W41", "concepts": 1, "themes": 1}
+    assert read == [aula.sara.id]
+    # The names it must not write are still the whole class's.
+    assert {"sara", "diego", "noa"} <= set(names)
+    stored = json.loads(activity.digest_path(aula.ws, "2026-W41", group.id).read_text(encoding="utf-8"))
+    assert stored["messages_seen"] == 1
+    assert not activity.digest_path(aula.ws, "2026-W41").exists()
 
 
 def test_a_group_may_follow_its_own_progress_and_its_student_reads_it(db, aula):
