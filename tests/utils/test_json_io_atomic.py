@@ -8,11 +8,21 @@ from variatio.utils.json_io import write_json
 DATA = {"b": "ñandú «ok»", "a": [1, 2, {"c": None}]}
 
 
+def _symlink(source, link) -> None:
+    """Plant a symlink, or skip where Windows withholds the privilege to make one."""
+    try:
+        os.symlink(source, link)
+    except OSError:
+        if os.name != "nt":
+            raise
+        pytest.skip("this Windows account may not create symlinks")
+
+
 def test_it_does_not_follow_a_planted_temp_symlink(tmp_path):
     outside = tmp_path / "objetivo.txt"
     outside.write_text("intacto", encoding="utf-8")
     target = tmp_path / "doc.json"
-    os.symlink(outside, tmp_path / "doc.json.tmp")
+    _symlink(outside, tmp_path / "doc.json.tmp")
 
     write_json(target, DATA)
 
@@ -46,7 +56,7 @@ def test_it_replaces_a_symlinked_destination_instead_of_writing_through_it(tmp_p
     outside = tmp_path / "objetivo.txt"
     outside.write_text("intacto", encoding="utf-8")
     target = tmp_path / "doc.json"
-    os.symlink(outside, target)
+    _symlink(outside, target)
 
     write_json(target, DATA)
 

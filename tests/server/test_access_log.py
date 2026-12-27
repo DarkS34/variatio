@@ -1,5 +1,6 @@
 import logging
 import logging.config
+import os
 import stat
 from logging.handlers import RotatingFileHandler
 
@@ -85,6 +86,7 @@ def test_a_line_logged_without_arguments_is_scrubbed_as_well(tmp_path):
     assert "Ab3-secreto_largo" not in path.read_text(encoding="utf-8")
 
 
+@pytest.mark.skipif(os.name == "nt", reason="Windows has no owner-only mode bits")
 def test_the_file_is_only_readable_by_whoever_runs_the_server(tmp_path):
     path = tmp_path / "access.log"
     logging.config.dictConfig(access_log_config(path))

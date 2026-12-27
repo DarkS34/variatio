@@ -9,6 +9,7 @@ whatever is done to its row.
 """
 
 import json
+import os
 import stat
 from argparse import Namespace
 from datetime import datetime, timedelta, timezone
@@ -172,7 +173,8 @@ def test_the_key_file_is_made_by_the_first_seal_and_only_its_owner_reads_it():
 
     sealed = links.seal(token)
     assert path.exists()
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    if os.name != "nt":  # Windows has no owner-only mode bits to read.
+        assert stat.S_IMODE(path.stat().st_mode) == 0o600
     key = path.read_text()
 
     links.seal(tokens.new_token())

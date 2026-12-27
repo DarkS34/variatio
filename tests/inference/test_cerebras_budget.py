@@ -511,6 +511,7 @@ def test_a_ledger_written_before_the_lane_had_room_still_reads(tmp_path):
 # called at once — and that assumption went with the remote lane's capacity. Separate `Budget`
 # objects on one file share no process lock, so what has to hold the count is the flock.
 def test_two_ledgers_on_one_file_do_not_lose_each_others_calls(tmp_path):
+    pytest.importorskip("fcntl", reason="the ledger's file lock is POSIX only")
     import threading
 
     path = tmp_path / "budget.json"
@@ -535,6 +536,7 @@ def test_two_ledgers_on_one_file_do_not_lose_each_others_calls(tmp_path):
 
 
 def test_two_processes_do_not_lose_each_others_calls(tmp_path):
+    pytest.importorskip("fcntl", reason="the ledger's file lock is POSIX only")
     import subprocess
     import sys
 
