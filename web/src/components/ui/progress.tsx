@@ -28,7 +28,7 @@ export function Progress({
 
   return (
     <div
-      className={cn("h-1.5 w-full overflow-hidden rounded-full bg-muted", className)}
+      className={cn("h-1.5 w-full overflow-hidden bg-muted", className)}
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={indeterminate ? undefined : 100}
@@ -36,9 +36,9 @@ export function Progress({
     >
       <div
         className={cn(
-          "h-full rounded-full",
+          "h-full",
           colour,
-          indeterminate ? "w-1/3 animate-progress-sweep" : "transition-[width] duration-300 ease-out",
+          indeterminate ? "w-1/3 animate-progress-sweep" : "transition-[width] duration-200 ease-out",
         )}
         style={indeterminate ? undefined : { width: `${pct}%` }}
       />
@@ -109,13 +109,13 @@ export function PhaseBar({
             // segments a pixel each and keeps every section of the plan visible.
             style={{ flexGrow: phase.weight, minWidth: 5 }}
             className={cn(
-              "relative h-1.5 overflow-hidden rounded-full",
+              "relative h-1.5 overflow-hidden",
               running ? "bg-primary/20" : "bg-muted",
             )}
           >
             <div
               className={cn(
-                "relative h-full overflow-hidden rounded-full transition-[width] duration-500 ease-out",
+                "relative h-full overflow-hidden transition-[width] duration-200 ease-out",
                 fill >= 1 ? "bg-settled" : "bg-ink",
               )}
               style={{ width: `${fill * 100}%` }}

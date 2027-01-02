@@ -121,7 +121,7 @@ export function AccessSection() {
           <ul className="rows max-w-xl rows-tight">
             {list.map((network) => (
               <li key={network} className="group flex items-center gap-2">
-                <span className="min-w-0 flex-1 truncate font-mono">{network}</span>
+                <span className="min-w-0 flex-1 break-all font-mono">{network}</span>
                 {fixed ? null : (
                   <RowGestures>
                     <RowAction
@@ -147,7 +147,7 @@ export function AccessSection() {
           <>
             <form onSubmit={add} className="max-w-xl space-y-1" noValidate>
               <Label htmlFor="access-network">{t("acc.access.label")}</Label>
-              <div className="flex gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row">
                 <Input
                   id="access-network"
                   value={typed}

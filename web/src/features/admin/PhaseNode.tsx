@@ -123,7 +123,7 @@ export function PhaseNode({
               />
             ) : modelSetting && !modelBelow ? (
               <span
-                className="min-w-0 flex-1 truncate font-mono text-micro text-muted-foreground"
+                className="min-w-0 flex-1 truncate font-mono text-small text-muted-foreground"
                 title={t("pipe.modelTitle", { model: residentName })}
               >
                 {residentName}
@@ -314,12 +314,12 @@ function Toggle({
       disabled={disabled}
       onClick={() => onChange(setting.key, !on)}
       className={cn(
-        "flex size-9 items-center justify-center rounded-full border-2 transition-colors",
+        "flex size-9 items-center justify-center border-2 transition-colors",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         "disabled:cursor-not-allowed disabled:opacity-50",
         on
           ? "border-ink bg-ink text-ink-foreground hover:bg-[color-mix(in_oklab,var(--ink)_88%,var(--ink-foreground))]"
-          : "border-border bg-background text-muted-foreground hover:border-foreground/40",
+          : "border-input bg-card text-muted-foreground hover:border-attention",
         pending && "ring-2 ring-attention ring-offset-2 ring-offset-background",
       )}
     >
@@ -339,7 +339,7 @@ function Fixed({ phase }: { phase: ReasoningPhase }) {
     <span
       title={title}
       aria-label={title}
-      className="flex size-9 items-center justify-center rounded-full border-2 border-dashed border-border bg-muted/40 text-muted-foreground"
+      className="flex size-9 items-center justify-center border-2 border-dashed border-input bg-muted/40 text-muted-foreground"
     >
       <Icon className="size-4" />
     </span>
@@ -351,19 +351,19 @@ export function ReasoningLegend() {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-1 text-small text-muted-foreground">
       <li className="flex items-center gap-1.5">
-        <span className="flex size-5 items-center justify-center rounded-full bg-ink text-ink-foreground">
+        <span className="flex size-5 items-center justify-center bg-ink text-ink-foreground">
           <Brain className="size-3" />
         </span>
         {t("pipe.legend.reasons")}
       </li>
       <li className="flex items-center gap-1.5">
-        <span className="flex size-5 items-center justify-center rounded-full border border-border text-muted-foreground">
+        <span className="flex size-5 items-center justify-center border border-input text-muted-foreground">
           <Brain className="size-3" />
         </span>
         {t("pipe.legend.noReasoning")}
       </li>
       <li className="flex items-center gap-1.5">
-        <span className="flex size-5 items-center justify-center rounded-full border border-dashed border-border text-muted-foreground">
+        <span className="flex size-5 items-center justify-center border border-dashed border-input text-muted-foreground">
           <Braces className="size-3" />
         </span>
         {t("pipe.legend.fixed")}

@@ -72,7 +72,7 @@ const MINIMAP = { width: 150, height: 104, margin: 10 };
 // A map that lands sooner than this is drawn with no caption at all: announcing a wait that
 // is over before it can be read is noise.
 const PLACING_DELAY = 250;
-const FLY_MS = 420;
+const FLY_MS = 260;
 // Below this much detail a click is about a UNIT: concepts are specks there, and a speck
 // under the pointer is an accident, not a choice.
 const UNIT_CLICKS_BELOW = 0.35;
@@ -346,6 +346,7 @@ export function GraphCanvas({
   const placeBodies = useCallback(
     (target: (index: number) => { x: number; y: number }, animate: boolean) => {
       const count = graphRef.current.nodes.length;
+      const ease = animate && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       const list = bodies.current;
       const fresh = list.length !== count;
       const next: Body[] = fresh ? new Array<Body>(count) : list;
@@ -359,13 +360,13 @@ export function GraphCanvas({
         body.tx = x;
         body.ty = y;
         body.pinned = false;
-        if (!animate) {
+        if (!ease) {
           body.x = x;
           body.y = y;
         }
       }
       bodies.current = next;
-      settling.current = animate && !fresh;
+      settling.current = ease && !fresh;
       repaint();
     },
     [repaint],
@@ -887,7 +888,7 @@ export function GraphCanvas({
           move all of it. `hidden` takes the whole subtree out, tab order included. */}
       <div className={compact ? "hidden" : "contents"}>
 
-      <div className="pointer-events-auto absolute left-2 top-2 flex items-center gap-1 rounded-md border border-border bg-card/90 p-0.5 backdrop-blur">
+      <div className="pointer-events-auto absolute left-2 top-2 right-14 flex w-fit max-w-[calc(100%-4rem)] flex-wrap items-center gap-1 border border-border bg-card p-0.5">
         {(
           [
             {
@@ -912,6 +913,7 @@ export function GraphCanvas({
             key={option.value}
             type="button"
             title={option.hint}
+            aria-pressed={mode === option.value}
             disabled={option.value === "curriculum" && model.curriculumEdges === 0}
             onClick={() => setMode(option.value)}
             className={cn(
@@ -927,7 +929,7 @@ export function GraphCanvas({
         ))}
       </div>
 
-      <div className="absolute right-2 top-2 flex flex-col gap-1">
+      <div className="thin-scroll absolute right-2 top-2 grid max-h-[calc(100%-1rem)] gap-1 overflow-y-auto p-1">
         <Button variant="secondary" size="icon-sm" onClick={() => zoom(1.2)} aria-label={t("canvas.zoomIn")}>
           <ZoomIn />
         </Button>
@@ -970,7 +972,7 @@ export function GraphCanvas({
         </Button>
       </div>
 
-      <div className="pointer-events-none absolute bottom-2 left-2 flex flex-col gap-1">
+      <div className="pointer-events-none absolute bottom-2 left-2 flex max-w-[calc(100%-4rem)] flex-col gap-1">
         <button
           type="button"
           onClick={() => setArrows(!arrows)}
@@ -986,7 +988,7 @@ export function GraphCanvas({
 
         {/* Without a key, three colours on a canvas are three colours. */}
         {mode === "curriculum" && curriculumIndices ? (
-          <span className="flex w-fit items-center gap-3 rounded-md border border-border bg-card/90 px-2 py-1 text-[12px] text-muted-foreground backdrop-blur">
+          <span className="flex w-fit flex-wrap items-center gap-3 rounded-md border border-border bg-card/90 px-2 py-1 text-[12px] text-muted-foreground backdrop-blur">
             {(
               [
                 [t("canvas.legend.covered"), "var(--settled)", curriculumIndices.size],

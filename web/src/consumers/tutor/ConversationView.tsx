@@ -72,6 +72,7 @@ export function ConversationView({
   const [chosen, setChosen] = useState<string | null>(null);
   const [picking, setPicking] = useState<Picking>(null);
   const scroller = useRef<HTMLDivElement>(null);
+  const followLatest = useRef(true);
 
   const data = conversation.data;
   const pending = data?.pending ?? null;
@@ -82,7 +83,7 @@ export function ConversationView({
   // the position, so a turn shorter than the panel simply sits at the foot.
   useEffect(() => {
     const node = scroller.current;
-    if (!node) return;
+    if (!node || !followLatest.current) return;
     const shown = node.querySelectorAll<HTMLElement>("[data-turn]");
     const last = shown[shown.length - 1];
     node.scrollTop = last
@@ -103,6 +104,7 @@ export function ConversationView({
 
   const submit = () => {
     if (!canSend) return;
+    followLatest.current = true;
     const text = message.trim();
     setPicking(null);
     clearError();
@@ -150,7 +152,14 @@ export function ConversationView({
     // `min-w-0`: a grid item is as wide as its widest content unless told otherwise, and an
     // unscaled concept map on a phone is wider than the phone.
     <section className={`surface flex min-w-0 flex-col overflow-hidden ${PANEL_HEIGHT}`}>
-      <div ref={scroller} className="thin-scroll min-h-0 flex-1 space-y-6 overflow-y-auto p-5 sm:px-6">
+      <div
+        ref={scroller}
+        onScroll={({ currentTarget: node }) => {
+          // A pending reply must not pull a reader away from an earlier turn.
+          followLatest.current = node.scrollHeight - node.clientHeight - node.scrollTop < 48;
+        }}
+        className="thin-scroll min-h-0 flex-1 space-y-7 overflow-y-auto p-4 wrap-anywhere sm:p-6"
+      >
         {id === null ? (
           <Welcome
             fromExercise={Boolean(draft?.generationId || draft?.bankId)}
@@ -171,6 +180,7 @@ export function ConversationView({
               size="sm"
               disabled={!ready || retry.isPending}
               onClick={() => {
+                followLatest.current = true;
                 clearError();
                 retry.mutate();
               }}
@@ -182,7 +192,7 @@ export function ConversationView({
         ) : null}
       </div>
 
-      <div className="space-y-2 px-5 pb-5 pt-3">
+      <div className="space-y-2 p-3 sm:p-5 sm:pt-3">
         {error ? <SendError error={error} /> : null}
         <Composer
           value={message}
@@ -249,7 +259,7 @@ function Welcome({
       </div>
       {!fromExercise && units.length > 0 ? (
         <div className="space-y-1">
-          <p className="text-micro font-condensed uppercase text-muted-foreground">
+          <p className="text-small text-muted-foreground">
             {t("tutor.start.units")}
           </p>
           <ol className="border-y border-border">
@@ -292,13 +302,13 @@ function Opened({ conversation }: { conversation: Conversation }) {
 }
 
 // Who is speaking, written over every turn: the name in ink, the rest quiet.
-const SPEAKER = "text-micro font-condensed uppercase text-muted-foreground";
+const SPEAKER = "text-small text-muted-foreground";
 
 /**
  * One turn, and whose it is at a glance.
  *
  * The two voices are two materials, not two shades of one. What the student sent is a block
- * of INK on the right, as wide as its text: something handed over, closed. What the tutor
+ * of tinted paper on the right, as wide as its text: something handed over, closed. What the tutor
  * answers is the page itself on the left — open text on the card, its map and then the
  * question it closes with (`Reply`) — because it is the part to read and work on. Each is
  * named above, so the difference never rests on colour or side alone.
@@ -315,7 +325,7 @@ function TurnBubble({ turn, open }: { turn: Turn; open: boolean }) {
           <span className="font-semibold text-foreground">{t("tutor.you")}</span>
           {turn.concept ? ` · ${t("tutor.topic.about", { name: turn.concept })}` : ""} · {when(turn.at)}
         </p>
-        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-[18px_18px_6px_18px] bg-ink px-4.5 py-3.5 text-body text-ink-foreground shadow-drop">
+        <div className="max-w-[90%] whitespace-pre-wrap bg-sunk px-4 py-3 text-body text-foreground wrap-anywhere sm:max-w-[80%]">
           {turn.text}
         </div>
       </div>

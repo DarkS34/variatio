@@ -1,7 +1,6 @@
 import {
   ArrowDown,
   ArrowUp,
-  ChevronDown,
   ChevronRight,
   MoreHorizontal,
   Pencil,
@@ -231,7 +230,7 @@ function ConceptRow({
     <div
       role="button"
       tabIndex={0}
-      aria-selected={selected}
+      aria-pressed={selected}
       onClick={onSelect}
       onKeyDown={(event) => {
         if (event.target !== event.currentTarget) return;
@@ -242,9 +241,9 @@ function ConceptRow({
       }}
       className={cn(
         reading ? READING_COLUMNS : COLUMNS,
-        "mx-4 h-9 cursor-pointer border-t border-border/55 transition-colors hover:bg-accent",
+        "mx-4 min-h-10 cursor-pointer border-t border-border/55 transition-colors hover:bg-accent",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-        selected && "bg-primary/[0.09]",
+        selected && "bg-sunk font-semibold text-attention",
       )}
     >
       {/* The same code as the canvas: filled is a taggable target, hollow is structure. It
@@ -470,7 +469,7 @@ export function ConceptOutline({
 
         return (
           <div key={unit}>
-            <div className="mx-4 flex items-center gap-2.5 border-t border-border py-2 pr-1">
+            <div className="mx-4 flex items-center gap-2.5 border-t border-border pr-1">
               <span
                 className="w-[3px] self-stretch"
                 style={{ background: colour }}
@@ -485,15 +484,14 @@ export function ConceptOutline({
                   })
                 }
                 aria-expanded={open}
-                className="flex min-w-0 items-center gap-2.5 text-left transition-colors hover:text-muted-foreground"
+                className="grid min-h-11 min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 py-2 text-left transition-colors hover:text-attention"
               >
-                {open ? (
-                  <ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
-                ) : (
-                  <ChevronRight className="size-3.5 shrink-0 text-muted-foreground" />
-                )}
-                <span className="truncate text-body font-semibold">{unit}</span>
-                <span className="shrink-0 text-micro font-condensed uppercase text-muted-foreground">
+                <ChevronRight
+                  aria-hidden
+                  className={cn("row-span-2 size-4 text-muted-foreground transition-transform duration-100 motion-reduce:transition-none", open && "rotate-90")}
+                />
+                <span className="text-body font-semibold wrap-anywhere">{unit}</span>
+                <span className="text-small text-muted-foreground">
                   {partial
                     ? t("outline.partialCount", { shown: items.length, total })
                     : plural("outline.conceptCount", total)}
@@ -502,8 +500,6 @@ export function ConceptOutline({
                     : ""}
                 </span>
               </button>
-
-              <span className="flex-1" />
 
               {locked ? null : (
                 <UnitMenu

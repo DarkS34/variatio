@@ -198,35 +198,30 @@ export function SlotDropzone({
           event.preventDefault();
           setDragging(true);
         }}
-        onDragLeave={() => setDragging(false)}
+        data-dragging={dragging}
+        onDragLeave={(event) => {
+          if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) {
+            setDragging(false);
+          }
+        }}
         onDrop={onDrop}
         onClick={() => input.current?.click()}
         role="button"
         tabIndex={0}
         aria-label={t("raw.dropInto", { slot: slotLabel(slot, t) })}
         onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") input.current?.click();
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            if (!event.repeat) input.current?.click();
+          }
         }}
         className={cn(
-          // A carved well with its dashed line drawn INSIDE, 8 px clear of the rounded edge;
-          // a focused zone trades the dashed line for the solid focus ring.
-          "well flex cursor-pointer items-center justify-center gap-2 text-center outline-dashed outline-[1.5px] -outline-offset-8 transition-colors focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
-          // `flex-1` takes whatever the card has left — which, when the origin beside it
-          // is stocked, is a lot. The floor is for the case where BOTH are empty and the
-          // grid has no height to hand out: a first-run screen should still open on a drop
-          // area you cannot miss, not on two short boxes.
-          fill ? "min-h-[15rem] flex-1 flex-col gap-2.5 p-8" : "p-3",
-          dragging
-            ? "bg-primary/10 outline-primary"
-            : "outline-border hover:bg-accent/50 hover:outline-primary/60",
+          "well flex cursor-pointer flex-wrap items-center justify-center gap-x-2.5 gap-y-1 border border-dashed border-input text-center text-attention transition-colors focus-visible:border-transparent focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2",
+          fill ? "min-h-60 flex-1 flex-col gap-2.5 p-5" : "min-h-15 p-3",
+          dragging ? "border-solid border-attention bg-accent" : "hover:border-attention hover:bg-accent",
         )}
       >
-        <UploadCloud
-          className={cn(
-            fill ? "size-8" : "size-4",
-            dragging ? "text-primary" : "text-muted-foreground",
-          )}
-        />
+        <UploadCloud className={fill ? "size-8" : "size-5"} aria-hidden />
         {fill ? (
           <>
             <p className="text-title font-semibold">
@@ -260,8 +255,8 @@ export function SlotDropzone({
         </div>
       ) : null}
 
-      {intake.error ? <p className="text-small text-destructive">{intake.error}</p> : null}
-      {intake.notice ? <p className="text-small text-muted-foreground">{intake.notice}</p> : null}
+      {intake.error ? <p role="alert" className="text-small text-destructive">{intake.error}</p> : null}
+      {intake.notice ? <p role="status" className="text-small text-muted-foreground">{intake.notice}</p> : null}
     </div>
   );
 }

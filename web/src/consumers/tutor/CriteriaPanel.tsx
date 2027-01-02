@@ -425,7 +425,7 @@ function Correction({
         )}
       </div>
 
-      <div className="sticky bottom-3 z-10 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-inner bg-popover px-5 py-3 shadow-overlay">
+      <div className="bottom-3 z-10 flex flex-wrap items-center gap-x-4 gap-y-2 bg-popover px-3 py-3 shadow-overlay sm:sticky sm:px-5">
         <Pencil aria-hidden className="size-4 shrink-0" />
         <div className="min-w-0 flex-1">
           <p className="text-body font-semibold">{t("stage.curate.bar")}</p>
@@ -565,7 +565,7 @@ function EditableCriterion({
         <div className="flex flex-wrap items-center gap-2">
           <Select
             aria-label={t("tutor.criteria.strength")}
-            className="w-auto"
+            className="w-auto max-w-full"
             value={criterion.strength}
             onChange={(event) => onChange({ ...criterion, strength: event.target.value as Strength })}
           >

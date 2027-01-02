@@ -39,18 +39,18 @@ function Chip({
           }
         }}
         style={{ width: `${Math.max(draft.length, 4) + 2}ch` }}
-        className="h-6 rounded-full border border-primary bg-card px-2.5 text-small outline-none"
+        className="h-7 max-w-full border border-primary bg-card px-2.5 text-small outline-none focus:ring-2 focus:ring-ring"
       />
     );
   }
 
   return (
-    <Badge variant="secondary" className="h-6 py-0 pl-2.5 pr-1">
+    <Badge variant="secondary" className="h-7 max-w-full py-0 pl-2.5 pr-0">
       <button
         type="button"
         onClick={() => setDraft(value)}
         title={t("chips.editValue")}
-        className="max-w-56 truncate"
+        className="h-6 min-w-0 max-w-56 truncate"
       >
         {value}
       </button>
@@ -58,7 +58,7 @@ function Chip({
         type="button"
         onClick={onRemove}
         aria-label={t("chips.remove", { value })}
-        className="rounded-full p-0.5 text-muted-foreground transition-colors hover:bg-background/70 hover:text-foreground"
+        className="inline-flex size-6 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-background/70 hover:text-foreground"
       >
         <X className="size-3" />
       </button>

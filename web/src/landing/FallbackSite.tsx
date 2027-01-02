@@ -32,7 +32,7 @@ function OfflineStrip() {
   return (
     <div
       role="status"
-      className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-sunk px-4 py-2 text-small"
+      className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-b border-border bg-sunk px-4 py-2 text-body"
     >
       <span>{t("landing.offline.strip")}</span>
       <Retry />
@@ -52,7 +52,7 @@ function Offline() {
           <p className="mt-2 text-body text-muted-foreground">{t("landing.offline.body")}</p>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <Retry />
-            <Link to="/" className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            <Link to="/" className={buttonVariants({ variant: "ghost", size: "lg" })}>
               {t("landing.offline.home")}
             </Link>
           </div>
@@ -66,7 +66,7 @@ function Offline() {
 function Retry() {
   const { t } = useT();
   return (
-    <Button size="sm" variant="outline" onClick={() => window.location.reload()}>
+    <Button size="lg" variant="outline" onClick={() => window.location.reload()}>
       <RefreshCw />
       {t("landing.offline.retry")}
     </Button>

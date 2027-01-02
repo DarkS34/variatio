@@ -268,7 +268,7 @@ function JoinAs({
       <div className="flex flex-col gap-3">
         {paused ? <PausedNotice onRecheck={onRecheck} /> : null}
         <FormError error={error} />
-        <Button disabled={busy || paused} onClick={onJoin}>
+        <Button variant="attention" size="lg" disabled={busy || paused} onClick={onJoin}>
           {busy ? <Spinner /> : <LogIn />}
           {t("invite.join")}
         </Button>
@@ -385,7 +385,7 @@ function SignInAndJoin({
 
       <FormError error={loginAndJoin.error} />
 
-      <Button type="submit" disabled={loginAndJoin.isPending || paused}>
+      <Button variant="attention" size="lg" type="submit" disabled={loginAndJoin.isPending || paused}>
         {loginAndJoin.isPending ? <Spinner /> : null}
         {t("invite.signInAndJoin")}
       </Button>
@@ -519,7 +519,7 @@ function CreateAccount({
 
       <FormError error={accept.error} />
 
-      <Button type="submit" size="lg" disabled={accept.isPending || paused || !ready}>
+      <Button variant="attention" size="lg" type="submit" disabled={accept.isPending || paused || !ready}>
         {accept.isPending ? <Spinner /> : null}
         {t("invite.createAccount")}
       </Button>
@@ -625,7 +625,7 @@ function AccountReady({ session }: { session: Session }) {
         {numbered ? (
           <p className="text-small text-muted-foreground">{t("invite.ready.numbered", { previewed })}</p>
         ) : null}
-        <Button size="lg" autoFocus onClick={() => navigate("/", { replace: true })}>
+        <Button variant="attention" size="lg" autoFocus onClick={() => navigate("/", { replace: true })}>
           {t("invite.ready.go")}
           <ArrowRight />
         </Button>

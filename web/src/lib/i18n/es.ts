@@ -120,6 +120,7 @@ export const es = {
   "acc.ws.deletedMoved": "{slug}. Era el que tenías abierto: ahora estás en «{next}».",
   "acc.ws.deletedHere": "{slug}. Era la que tenías abierta y tu cuenta no está en ninguna otra: el panel te ofrece crear una.",
   "acc.ws.deletedOther": "{slug}. Sigues donde estabas.",
+  "action.copyFailed": "No se pudo copiar",
   "action.copy": "Copiar",
   "engine.offline": "El motor de inferencia no responde.",
 
@@ -352,7 +353,7 @@ export const es = {
   "stage.curate.stop": "Dejar de modificar",
   "stage.curate.closedTitle": "Este paso ya está cerrado",
   "stage.curate.closed": "Puedes modificarlo igualmente. El primer cambio que guardes lo vuelve a abrir, y se cierra otra vez al continuar.",
-  "stage.continue": "Continuar al Paso {n}",
+  "stage.continue": "Continuar al paso {n}",
   "stage.continueFailed":
     "No se ha podido cerrar este paso, así que no se ha avanzado. Vuelve a intentarlo.",
   // What this step IS, in two sentences and without naming a single piece of the system.
@@ -367,19 +368,16 @@ export const es = {
     other: "El sistema ha clasificado los ejercicios de tu asignatura en {n} tipos: {names}.",
   },
   "stage.what.profile.more": { one: "1 más", other: "{n} más" },
-  "stage.what.profile.why":
-    "Aquí abajo tienes la descripción y las reglas de redacción de cada uno: revísalas y, si lo crees necesario, corrige lo que consideres.",
+  "stage.what.profile.why": "Revisa la descripción y las reglas de cada tipo.",
   // Step 3 is "Temario" and what comes out of it are "conceptos": what is analysed is
   // the syllabus, what is extracted and shown row by row are its concepts. "Tema" is out of
   // the product's vocabulary, and "grafo" names only the structure — levels, cycles, the
   // drawing — never the step.
-  "stage.what.graph":
-    "Este es el grafo de conocimiento del temario tal como se ha extraído de tus apuntes: sus conceptos, agrupados en unidades y relacionados por dependencias, si las hay. Repasa los conceptos, mira con qué otros se relaciona cada uno y pulsa en cualquiera para leer su descripción.",
+  "stage.what.graph": "Revisa los conceptos y sus relaciones. Selecciona un concepto para ver su descripción.",
   // Where the concepts come FROM: the step before. It is the one place a person sees why
   // the concepts come before the exercises. The rest is the same order as every other step:
   // what you are looking at, and what to do with it.
-  "stage.what.bank":
-    "Se han recogido uno a uno los ejercicios de tus documentos y a cada uno se le han puesto automáticamente uno o más conceptos del temario del paso anterior. Comprueba si los conceptos de cada ejercicio son los que de verdad practica: pulsa en uno para leerlo entero.",
+  "stage.what.bank": "Abre cada ejercicio y comprueba qué conceptos practica.",
   // What is asked at the end, drawn after the graph's or the bank's own description: only
   // for an account the evaluation is open to, since nobody else has the questionnaire.
   "stage.what.rated": "Al final se te pide una valoración de este paso.",
@@ -456,7 +454,7 @@ export const es = {
   "build.call.profile.title": "Todavía no hay una clasificación de tus tipos de ejercicio",
   "build.call.profile.body": "Al construir, el sistema lee los ejercicios que has subido y los agrupa por tipo, con la descripción y las reglas de redacción de cada uno.",
   "build.call.graph.title": "Todavía no hay un temario extraído de tus apuntes",
-  "build.call.graph.body": "Al construir, el sistema lee tus apuntes y saca los conceptos de la asignatura, agrupados en unidades y con las dependencias que haya entre ellos.",
+  "build.call.graph.body": "Variatio organiza los conceptos de tus apuntes por unidades y prerrequisitos.",
   "build.call.bank.title": "Todavía no hay ejercicios recogidos ni etiquetados",
   "build.call.bank.body":
     "Al recoger el banco, el sistema lee uno a uno los ejercicios de tus documentos, les da la forma de tus tipos de ejercicio y le pone a cada uno los conceptos del temario que practica.",
@@ -501,6 +499,10 @@ export const es = {
   "concept.tab.graphHint": "El temario ordenado por niveles de prerrequisito",
   "concept.noGraph": "Esta asignatura no tiene temario que mostrar",
   "concept.noResults": "Sin resultados",
+  "concept.domain.all": "todos",
+  "concept.domain.none": "ninguno",
+  "concept.domain.allLabel": "Elegir todos los conceptos de {domain}",
+  "concept.domain.noneLabel": "No elegir ninguno de los conceptos de {domain}",
   "concept.byPrerequisite": "Va antes de lo que has elegido, así que se da por sabido. Puedes elegirlo también: entonces pasa a practicarse.",
   "concept.noExemplarsOfType": "Sin ejemplos de este tipo entre tus ejercicios",
   "concept.noExemplars": "Sin ejercicios tuyos en el banco: se escribirá sin ningún ejemplo que imitar",
@@ -552,8 +554,7 @@ export const es = {
   "raw.removed": "«{name}» eliminado",
   "raw.removedMany": { one: "1 documento eliminado", other: "{n} documentos eliminados" },
   "raw.selectedCount": { one: "1 seleccionado", other: "{n} seleccionados" },
-  "raw.screenIntro":
-    "Sube lo que ya tienes: los apuntes de la asignatura y los ejercicios. Es el único paso en el que hace falta que busques archivos, porque todo lo demás sale de aquí. Con un par de temas basta: cada documento se lee entero, y cuanto más subas, más se tarda.",
+  "raw.screenIntro": "Sube los apuntes y algunos ejercicios resueltos. Puedes empezar con un par de temas.",
   "raw.dropHere": "Arrastra los documentos aquí",
   // The line over "Continuar", beside the title, once both origins hold something and
   // everything is read. The same exit every step closes with, and never a notice.
@@ -561,18 +562,16 @@ export const es = {
   // The same line with documents still unread: the exit is offered all the same, because
   // reading them is not a gate — every step reads its own — and the foot of a stage offers
   // "Continuar" whatever its state.
-  "raw.next.title": "Puedes pasar al paso siguiente",
+  "raw.next.title": "Procesamiento opcional",
   "raw.orPick": "o haz clic para elegirlos en tu equipo",
   "raw.dropInto": "Importar documentos en {slot}",
   // The two slots the server declares, named here rather than read from `slot.label`: the
   // API's vocabulary is one language and the reader's is another, so what travels is
   // `slot.kind` and the wording lives beside every other sentence.
-  "raw.slot.corpus": "Apuntes de la asignatura",
-  "raw.slot.corpus.purpose":
-    "Sube los apuntes o los materiales teóricos de la asignatura: guiones, transparencias, el libro. De aquí sale el temario: los conceptos de la asignatura y cómo se relacionan.",
-  "raw.slot.exemplars": "Ejercicios de la asignatura",
-  "raw.slot.exemplars.purpose":
-    "Sube los ejercicios que tienes de la asignatura, preferiblemente resueltos: boletines, exámenes de otros años, hojas de problemas. Son el modelo: de aquí sale qué forma tienen los ejercicios, y los nuevos se parecerán a estos.",
+  "raw.slot.corpus": "Apuntes",
+  "raw.slot.corpus.purpose": "Los apuntes definen el temario.",
+  "raw.slot.exemplars": "Ejercicios",
+  "raw.slot.exemplars.purpose": "Los ejercicios resueltos sirven de modelo.",
   "concept.expandAll": "Desplegar todo",
   "chips.editValue": "Editar valor",
   "chips.remove": "Quitar {value}",
@@ -620,8 +619,8 @@ export const es = {
   "invite.deadBody": "Puede que se haya usado o que haya caducado. Pide otra a quien te invitó.",
   "invite.create": "Crea tu cuenta",
   "invite.createAccount": "Crear la cuenta",
-  "auth.kindInvite": "invitación",
-  "auth.kindLink": "enlace",
+  "auth.kindInvite": "de la invitación",
+  "auth.kindLink": "del enlace",
   "invite.toWorkspace": "Te invitan a «{workspace}» como {role}.",
   "invite.from": "Te invita {inviter} a «{workspace}» como {role}.",
   "invite.toApp": "Te han invitado a Variatio.",
@@ -1051,7 +1050,7 @@ export const es = {
   "theme.label": "Tema",
   "auth.serverDown": "El servidor no responde",
   "auth.unknownError": "Error desconocido",
-  "auth.missingCode": "Falta el código de la {kind}",
+  "auth.missingCode": "Falta el código {kind}",
   "auth.missingCodeBody": "Abre el enlace completo tal y como lo recibiste.",
   "auth.login": "Entra",
   "auth.backToLanding": "← Volver a la portada",
@@ -1074,7 +1073,7 @@ export const es = {
   "transcribe.upToDate": "al día",
   "transcribe.unreadable": "No se pudo saber qué documentos están leídos",
   "transcribe.preparing": "Preparando la lectura…",
-  "transcribe.notAGate": "Procesarlos ahora solo adelanta trabajo: si sigues sin hacerlo, cada paso los leerá por su cuenta cuando le hagan falta. Recuerda que lo que corrijas a mano gana sobre lo que el sistema dedujo automáticamente, y sobrevive a todo lo que venga después.",
+  "transcribe.notAGate": "Si continúas, Variatio los leerá cuando los necesite. Se conservarán tus correcciones.",
   "transcribe.runningNote":
     "Pararlo no pierde nada: cada página se guarda en cuanto sale, y al volver a lanzarlo sigue por donde iba.",
   "transcribe.reviewPages": "Abrir el documento y su transcripción",
@@ -1196,7 +1195,7 @@ export const es = {
     one: "Falta 1 documento por procesar",
     other: "Faltan {n} documentos por procesar",
   },
-  "transcribe.startAll": "Procesarlos todos ahora",
+  "transcribe.startAll": "Procesar ahora",
   "transcribe.runningTitle": "Leyendo tus documentos",
   "transcribe.reviewPagesOf": "Abrir {name} y su transcripción",
   "transcribe.beingRewritten": "Se está releyendo ahora mismo; lo que corrigieras aquí se perdería al terminar",

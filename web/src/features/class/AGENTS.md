@@ -28,6 +28,14 @@ are in `server/auth/AGENTS.md`; for the curriculum and the activity, in `server/
   only). The design was the user's to choose in rounds; a change to it starts with
   screenshots.
 
+## Cobalto
+
+- Group scope and selected week persist across compatible sections. Show the selected week
+  with an underline and its accessible current state. Keep week counts legible, including zero.
+- Use one outline per task and thin row rules. Show touch actions without hover. Keep the
+  seven-day activity grid square and preserve the original colours and quiet zone of the QR.
+- Keep irreversible actions apart from reversible pauses. Never expose chat content in activity.
+
 ## «Clase»
 
 - **«Clase»** (`/class`, `features/class/ClassScreen.tsx`; decided 2026-10-06): the class of
@@ -48,11 +56,11 @@ are in `server/auth/AGENTS.md`; for the curriculum and the activity, in `server/
   on «Alumnos», or on «Invitar» while there is no student. «Alumnos», «Docentes» and the
   unused invitations draw people the same way (`PersonRow.tsx`, `PeopleTable`: the panel's
   flat table — who, how they came in, since when — one 44 px row each, the gestures as icons
-  on hover or focus; user's requests, 2026-10-07). «Alumnos» (`lib/members.ts`): a filter «Activos» /
+  on hover, focus or touch; user's requests, 2026-10-07). «Alumnos» (`lib/members.ts`): a filter «Activos» /
   «Desactivados» (no «Todos», user's request 2026-10-07), a search over name and username,
   and the students in that table, its head's box ticking the list and, over the ticked ones,
   the head turned into the filter's gesture («Desactivar (n)» or «Activar (n)») and «Quitar (n)»; each row carries the
-  same two as icons on hover or focus (a table left most of its width empty) — each
+  same two as icons on hover, focus or touch (a table left most of its width empty) — each
   confirmed naming how many;
   removing is its own dialog — final, offering «Desactivar en su lugar» — and every gesture
   goes through `POST /api/members/bulk`, refusals toasted person by person. A tab whose

@@ -70,7 +70,7 @@ export function LoginScreen() {
 
         <FormError error={login.error} />
 
-        <Button type="submit" disabled={login.isPending}>
+        <Button variant="attention" size="lg" type="submit" disabled={login.isPending}>
           {login.isPending ? <Spinner /> : null}
           {t("common.enter")}
         </Button>

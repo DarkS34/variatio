@@ -135,14 +135,14 @@ export function ActivitySection({
 
   const students = history.data?.students ?? [];
   const picker = (
-    <div className="flex items-center gap-2">
+    <div className="flex min-w-0 max-w-full items-center gap-2">
       <Label htmlFor={pickerId} className="sr-only">
         {t("activity.scope.label")}
       </Label>
       <Select
         id={pickerId}
         value={student === null ? "" : String(student)}
-        className="w-full sm:w-64"
+        className="min-w-0 w-full max-w-full sm:w-64"
         onChange={(event) => onStudent(event.target.value ? Number(event.target.value) : null)}
       >
         <option value="">{t(group === null ? "activity.scope.class" : "activity.scope.group")}</option>

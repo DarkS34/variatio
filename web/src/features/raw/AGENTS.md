@@ -35,6 +35,7 @@ Read `web/AGENTS.md` and `web/DESIGN.md` first. The transcription's rules are in
   each entry two lines — the name, which opens the reader, and its type and pages read (no size: user's request, 2026-10-08)
   (user's request, 2026-10-08: one thin line each read as no list at all); each origin as tall as what it
   holds, never stretched to the other (user's request, 2026-10-08); multi-select delete; a finished origin carries a
-  filled coral tick and no tint on its card (user's request, 2026-10-05); once both origins hold something, «Continuar» stands to the right of the
-  title as on a stage (`WayOn`) — coral when everything is read, an outline while the
-  reading block under the header holds the coral.
+  completion tick and no tint on its card (user's request, 2026-10-05); once both origins hold something, «Continuar» stands to the right of the
+  title as on a stage (`WayOn`). It is the primary action even with unread files.
+  The optional transcription stays beside its explanation. Each panel has one outline;
+  the upload target alone uses a dashed border, solid on focus or drag.

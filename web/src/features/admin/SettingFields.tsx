@@ -435,7 +435,7 @@ export function GenerationModelsField({
           {label}
         </span>
       </Titled>
-      <ul aria-labelledby={id} className="space-y-1.5">
+      <ul aria-labelledby={id} className="rows rows-tight">
         {rows.map((model) => {
           const info = known.get(model);
           const chosen = selected.includes(model);
@@ -458,7 +458,7 @@ export function GenerationModelsField({
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-baseline gap-x-2">
                   <span className="text-body font-medium">{family.label || model}</span>
-                  <span className="font-mono text-[12px] text-muted-foreground">{model}</span>
+                  <span className="break-all font-mono text-small text-muted-foreground">{model}</span>
                 </span>
               </span>
               {chosen && model === selected[0] ? (
@@ -585,7 +585,7 @@ export function FixedEffortField({
       {rows.length === 0 ? (
         <p className="text-small text-muted-foreground">{t("cfg.effort.noModels")}</p>
       ) : (
-        <ul aria-labelledby={id} className="space-y-1.5">
+        <ul aria-labelledby={id} className="rows rows-tight">
           {rows.map((model) => {
             const adjustable = !fixed.includes(model);
             const family = familyOf(model);
@@ -595,12 +595,12 @@ export function FixedEffortField({
             return (
               <li
                 key={model}
-                className="rounded-lg flex flex-wrap items-center gap-x-2 gap-y-1 border border-border p-2"
+                className="flex flex-wrap items-center gap-x-2 gap-y-1"
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline gap-x-2">
                     <span className="text-body font-medium">{family.label || model}</span>
-                    <span className="font-mono text-[12px] text-muted-foreground">{model}</span>
+                    <span className="break-all font-mono text-small text-muted-foreground">{model}</span>
                   </span>
                   <span className="mt-0.5 block text-small text-muted-foreground">
                     {adjustable
@@ -617,7 +617,7 @@ export function FixedEffortField({
                 ) : null}
                 {adjustable ? null : (
                   <Select
-                    className="w-auto"
+                    className="w-full max-w-full sm:w-auto"
                     aria-label={t("cfg.effort.levelFor", { model })}
                     value={levels[model] ?? ""}
                     disabled={disabled}
@@ -685,7 +685,7 @@ export function SettingRow({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-start">
         <div className="min-w-0 flex-1">
           {setting.secret ? (
             <div className="flex items-center justify-between gap-2">
@@ -832,7 +832,7 @@ export function SettingRow({
             </div>
           )}
         </div>
-        <div className="flex shrink-0 flex-col items-end gap-1">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-1 sm:flex-col sm:items-end">
           <Badge variant={setting.source === "file" ? "secondary" : "outline"}>
             {t(SOURCE_LABELS[setting.source])}
           </Badge>

@@ -5,116 +5,57 @@
    `data-theme` on <html> with the RESOLVED mode, always, and the dark block below keys on
    that stamp and on nothing else — one definition per token, no media query to drift from.
 
-   The idea, in one sentence: COLOUR ENCODES POSITION RELATIVE TO THE KNOWLEDGE
-   FRONTIER. What is behind you is settled, where you are is where you have to act, and
-   what lies ahead is dimmed and not reachable yet. The semantics have never moved; the
-   MATERIAL has, four times.
-
-   The material now is ATLAS, the school atlas, worked in clay (2026-10-04, by explicit user
-   request, after five rounds of screenshots): a sea-glass ground, a deep-sea ink, and a
-   coral for the land where you act. It replaces THE GRID — black ink on white with an
-   ultramarine — which the user found had no identity of its own. Depth now carries what the
-   rule carried: a block stands out of the ground, and what you settled on sinks into it.
-
-   THREE RULES THE USER SET, AND EVERY VALUE BELOW SERVES THEM:
-   - NO WHITE ANYWHERE, light and shadow included, in either mode. No token here is lighter
-     than L 0.93, and the light half of every shadow is a pale sea (`--shadow-light`), never
-     white. `check:color` fails a token above that line.
-   - TWO LEVELS OF DEPTH AND NO MORE. A block (`.surface`) stands out of the ground; inside
-     it, what can be pressed stands out a little (`.raised`) and what holds something is
-     carved in (`.well`). Small things — chips, badges, tabs, fields, checkboxes, small
-     buttons — never cast a shadow: what is chosen is a sunk tint (`bg-sunk`), not a relief.
-   - CAREFUL EDGES. No element carries a border and a shadow at once (depth draws the
-     edge), dividers stop short of a rounded edge, radii step down as they nest (24, 16,
-     12), and a lifted thing keeps its shadow's reach clear of its neighbours.
-
-   THE INK AND THE CORAL ARE EACH TWO TOKENS, because `check:color` measures `--primary` and
-   `--attention` as TEXT on the page, and a fill is not text. `--primary` / `--attention` are
-   the colours a word is written in; `--ink` / `--attention-fill` are what a filled control is
-   painted with. In light the ink is the same value both ways; in dark a filled ink control is
-   a deep-sea tile (`--ink`) rather than the near-white `--primary`, which would be a white
-   block. The coral fill is the bright coral of the map with a dark label; as text it is a
-   deeper coral that reads at 4.5:1.
-
-   THE FOUR SEMANTIC HUES WERE SEARCHED, NOT PICKED. Atlas first came with an ochre for the
-   evaluation and a wine for the correction: ochre against the coral measured ΔE 5.7 under
-   deuteranopia and the wine fell onto the settled grey and the ink under protanopia. The
-   values below came out of a search over hue, chroma and lightness against every rule of
-   `check:color` at once; the tightest pair keeps ΔE 16.5 in light and 16.7 in dark against a
-   floor of 15.
-
-   Every value here is MEASURED, not picked: `pnpm check:color` reads them out of this file
-   and re-derives the tables. Lowering a lightness or raising a chroma without running it
-   again is undoing the work in silence. */
+   Cobalto separates the active location from the next action. Text and button fills
+   have independent contrast requirements. Keep both in sync with check-color.mjs. */
 :root {
-  /* The ground and the card are ONE value: a block is told from the ground by depth, not by
-     a lighter sheet. The popover is a step lighter because it floats over arbitrary content. */
-  --background: oklch(0.907 0.013 203);
-  --foreground: oklch(0.258 0.028 216);
-  --card: oklch(0.907 0.013 203);
-  --card-foreground: oklch(0.258 0.028 216);
-  --popover: oklch(0.926 0.016 202);
-  --popover-foreground: oklch(0.258 0.028 216);
-  --primary: oklch(0.266 0.027 216);
-  --primary-foreground: oklch(0.901 0.022 200);
-  --ink: oklch(0.266 0.027 216);
-  --ink-foreground: oklch(0.901 0.022 200);
-  --secondary: oklch(0.907 0.013 203);
-  --secondary-foreground: oklch(0.258 0.028 216);
-  --muted: oklch(0.875 0.020 205);
-  --muted-foreground: oklch(0.463 0.026 211);
-  --accent: oklch(0.884 0.019 201);
-  --accent-foreground: oklch(0.258 0.028 216);
+  --background: oklch(0.98156 0.00860 264.52);
+  --foreground: oklch(0.23592 0.05701 263.82);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.23592 0.05701 263.82);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.23592 0.05701 263.82);
+  --primary: oklch(0.23592 0.05701 263.82);
+  --primary-foreground: oklch(0.98156 0.00860 264.52);
+  --ink: oklch(0.23592 0.05701 263.82);
+  --ink-foreground: oklch(1 0 0);
+  --secondary: oklch(0.94813 0.02449 265.59);
+  --secondary-foreground: oklch(0.23592 0.05701 263.82);
+  --muted: oklch(0.94813 0.02449 265.59);
+  --muted-foreground: oklch(0.44981 0.06201 263.17);
+  --accent: oklch(0.92556 0.03557 262.82);
+  --accent-foreground: oklch(0.23592 0.05701 263.82);
   /* What is chosen: the open tab, the current step, the chosen type, the open conversation.
      A tint one step into the ground, never a shadow. */
-  --sunk: oklch(0.875 0.020 205);
+  --sunk: oklch(0.94813 0.02449 265.59);
 
   --settled: oklch(0.460 0.025 211);
-  --attention: oklch(0.49 0.14 30);
-  --attention-foreground: oklch(0.93 0.03 30);
-  --attention-fill: oklch(0.681 0.169 33);
-  --attention-fill-foreground: oklch(0.201 0.054 36);
+  --attention: oklch(0.46215 0.21173 263.79);
+  --attention-foreground: oklch(1 0 0);
+  --attention-fill: oklch(0.49815 0.24388 264.04);
+  --attention-fill-foreground: oklch(1 0 0);
   --destructive: oklch(0.49 0.2 340);
   --destructive-foreground: oklch(0.93 0.03 340);
-  /* The two destinations at the depths the search found against the arms (16.0 floor): a
-     green the evaluation keeps INSIDE its own screens, and the blue every function is named
-     in from outside them (`--function`, until 2026-11-04 the tutor's alone: `ui/tone.ts`). */
   --evaluation: oklch(0.36 0.11 140);
   --evaluation-foreground: oklch(0.93 0.03 140);
-  --function: oklch(0.36 0.07 240);
+  --function: oklch(0.37 0.08 240);
 
   /* A separator carries no information and WCAG asks nothing of it; the outline of a control
      does and has to clear 3:1. */
-  --border: oklch(0.807 0.020 205);
-  --input: oklch(0.578 0.024 204);
-  --ring: oklch(0.266 0.027 216);
+  --border: oklch(0.83379 0.04998 263.69);
+  --input: oklch(0.57836 0.06864 262.55);
+  --ring: oklch(0.46215 0.21173 263.79);
 
-  /* Controls round at 12 px; the depth scale (`@theme`) adds 16 for what sits inside a block
-     and 24 for the block itself. */
-  --radius: 0.75rem;
+  --radius: 0px;
 
   --code-string: oklch(0.449 0.065 208);
   --code-number: oklch(0.436 0.131 298);
 
-  /* A QR CODE IS CONTENT, like a page of the notes: dark modules on a light ground in either
-     theme, because a phone reads a projected code only that way round. Not redefined in
-     dark on purpose. The ground sits at the no-white ceiling; the contrast is measured. */
-  --qr: oklch(0.93 0.008 203);
+  /* QR modules stay dark on light regardless of the reader's theme. */
+  --qr: oklch(1 0 0);
   --qr-foreground: oklch(0.2 0.02 216);
 
-  /* BOTH HALVES OF A SHADOW ARE THE SEA. The light falls from the top left: the dark half is
-     a deeper sea, the light half a pale sea-glass — never white. */
-  --shadow-dark: oklch(0.661 0.040 218);
-  --shadow-light: oklch(0.927 0.023 203);
-  --depth-1: 9px 9px 22px color-mix(in oklab, var(--shadow-dark) 66%, transparent), -8px -8px 20px var(--shadow-light);
-  --depth-2: 4px 4px 10px color-mix(in oklab, var(--shadow-dark) 54%, transparent), -4px -4px 10px var(--shadow-light);
-  --well: inset 4px 4px 9px color-mix(in oklab, var(--shadow-dark) 50%, transparent), inset -4px -4px 9px var(--shadow-light);
-  /* A filled control that is the screen's one decision drops a soft shadow of its own colour;
-     the student's message drops one of ink. */
-  --drop: 0 8px 16px -8px color-mix(in oklab, var(--shadow-dark) 90%, transparent);
-  --glow: 0 10px 22px -10px color-mix(in oklab, var(--attention-fill) 75%, transparent);
-  --elevation-raised: var(--depth-2);
-  --elevation-overlay: 0 30px 70px -14px color-mix(in oklab, var(--shadow-dark) 92%, transparent);
+  --shadow-dark: oklch(0.23 0.05 264);
+  --elevation-overlay: 0 16px 48px -12px color-mix(in oklab, var(--shadow-dark) 32%, transparent);
 
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --motion-micro: 120ms;
@@ -142,46 +83,43 @@
 }
 
 :root[data-theme="dark"] {
-  /* The same material at night: a deep sea for the ground, the ink becomes the pale sea that
-     reads on it, and the coral lifts to stay a coral. */
-  --background: oklch(0.274 0.019 213);
-  --foreground: oklch(0.911 0.020 197);
-  --card: oklch(0.274 0.019 213);
-  --card-foreground: oklch(0.911 0.020 197);
-  --popover: oklch(0.314 0.019 212);
-  --popover-foreground: oklch(0.911 0.020 197);
-  --primary: oklch(0.885 0.022 197);
-  --primary-foreground: oklch(0.258 0.028 216);
-  --ink: oklch(0.419 0.040 210);
-  --ink-foreground: oklch(0.911 0.020 197);
-  --secondary: oklch(0.274 0.019 213);
-  --secondary-foreground: oklch(0.911 0.020 197);
-  --muted: oklch(0.234 0.018 215);
-  --muted-foreground: oklch(0.752 0.022 204);
-  --accent: oklch(0.301 0.020 206);
-  --accent-foreground: oklch(0.911 0.020 197);
-  --sunk: oklch(0.234 0.018 215);
+  --background: oklch(0.20412 0.04186 266.29);
+  --foreground: oklch(0.96508 0.01654 259.42);
+  --card: oklch(0.26424 0.05567 264.13);
+  --card-foreground: oklch(0.96508 0.01654 259.42);
+  --popover: oklch(0.26424 0.05567 264.13);
+  --popover-foreground: oklch(0.96508 0.01654 259.42);
+  --primary: oklch(0.96508 0.01654 259.42);
+  --primary-foreground: oklch(0.20412 0.04186 266.29);
+  --ink: oklch(0.40713 0.07858 261.39);
+  --ink-foreground: oklch(0.96508 0.01654 259.42);
+  --secondary: oklch(0.29201 0.05871 263.10);
+  --secondary-foreground: oklch(0.96508 0.01654 259.42);
+  --muted: oklch(0.29201 0.05871 263.10);
+  --muted-foreground: oklch(0.82962 0.04917 261.98);
+  --accent: oklch(0.35387 0.07013 261.08);
+  --accent-foreground: oklch(0.96508 0.01654 259.42);
+  --sunk: oklch(0.29201 0.05871 263.10);
 
   --settled: oklch(0.698 0.023 208);
-  --attention: oklch(0.76 0.14 36);
-  --attention-foreground: oklch(0.2 0.04 36);
-  --attention-fill: oklch(0.715 0.156 34);
-  --attention-fill-foreground: oklch(0.201 0.054 36);
-  --destructive: oklch(0.76 0.14 336);
+  --attention: oklch(0.79421 0.10361 262.45);
+  --attention-foreground: oklch(0.20034 0.05344 261.91);
+  --attention-fill: oklch(0.75232 0.12686 262.00);
+  --attention-fill-foreground: oklch(0.20034 0.05344 261.91);
+  --destructive: oklch(0.74 0.15 30);
   --destructive-foreground: oklch(0.2 0.04 336);
   --evaluation: oklch(0.86 0.11 140);
   --evaluation-foreground: oklch(0.2 0.03 140);
-  --function: oklch(0.82 0.1 235);
+  --function: oklch(0.82 0.08 227);
 
-  --border: oklch(0.395 0.023 209);
-  --input: oklch(0.598 0.025 207);
-  --ring: oklch(0.885 0.022 197);
+  --border: oklch(0.42154 0.07798 261.43);
+  --input: oklch(0.68097 0.06587 262.69);
+  --ring: oklch(0.79421 0.10361 262.45);
 
   --code-string: oklch(0.790 0.074 202);
   --code-number: oklch(0.781 0.104 301);
 
   --shadow-dark: oklch(0.151 0.014 213);
-  --shadow-light: oklch(0.340 0.026 208);
   --elevation-overlay: 0 30px 70px -14px color-mix(in oklab, var(--shadow-dark) 92%, transparent);
 
   --arm-naive: oklch(0.63 0.125 330);
@@ -219,59 +157,28 @@
   --color-evaluation: var(--evaluation);
   --color-evaluation-foreground: var(--evaluation-foreground);
   --color-function: var(--function);
-  --shadow-raised: var(--elevation-raised);
   --shadow-overlay: var(--elevation-overlay);
-  --shadow-drop: var(--drop);
-  --shadow-well: var(--well);
-  --shadow-act: var(--drop), var(--glow);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  /* The corner steps down as it nests: 24 for a block, 16 for what sits inside one, 12 for a
-     control, and the small radii for chips and marks. */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-block: 24px;
-  --radius-inner: 16px;
-  /* ONE SUPERFAMILY FOR THE WHOLE APPLICATION, plus the mono. `sans` and `display` are the
-     same stack on purpose: the role is separated by the width axis and the weight, not by
-     a second family, which is the same idea the six steps below already encode taken to
-     its end. IBM Plex Sans leaves with this change — it was the body face and Archivo does
-     that job at the widths declared here — so this is the rare palette change that REMOVES
-     a dependency instead of adding one. */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-block: 0px;
+  --radius-inner: 0px;
+  --default-transition-duration: var(--motion-micro);
   --font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Six steps, with the levels IN ORDER. Before this the app had two sizes for everything
-     and the headings ran backwards: CardTitle is an h3 at 14 px and the h4s are at 12, i.e.
-     smaller than the body text they sit above. That, and not the colour, is why every
-     screen read as one uniform grey sheet.
-     The body stayed at 14 px until 2026-09-04 on the argument that the app is dense and
-     raising it would push the layout around, and that the problem was never that 14 was
-     small but that 12 was used 247 times. MEASURED that day across eleven screens: the
-     text a person actually reads was mostly `small` and `micro` — on «Generar ejercicios»
-     13 text nodes at 13 px and 11 at 11 px against 7 at 14 — so the three lower steps
-     moved up one pixel each (body 15, small 14, micro 12), by explicit user request. The
-     three upper steps did not move: the hierarchy is the same, one pixel later. What that
-     pushed around is recorded where it was re-measured: the bank row's height, the
-     navbar's pill height and the strip's width at 1280. */
-  /* The display step grows and gets heavier, and that is the material talking: with the
-     structure achromatic, the hierarchy that colour used to help carry has to be carried
-     by the type alone. 40 px at 700 with -0.03em, against 36 at 600 with -0.02. It is the
-     only step whose SIZE moves — the other five keep their measured values, because the
-     density of the app did not change. */
-  /* EVERY LINE IS A WHOLE NUMBER OF PIXELS (2026-10-07): 43, 30, 25, 23, 21 and 16 at the
-     default root size, each within a third of a pixel of the ratio it replaces (1.08, 1.25,
-     1.4, 1.55, 1.5, 1.35). With fractional lines a block measured 278.9 px, and the 28 px
-     between two blocks was drawn as 27 here and 29 there. Set in rem, so they still follow
-     the reader's own text size. */
-  --text-display: 2.5rem;
-  --text-display--line-height: 2.6875rem;
-  --text-display--letter-spacing: -0.03em;
-  --text-display--font-weight: 700;
+  --text-display: clamp(1.6875rem, 2.7vw, 2.625rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.043em;
+  --text-display--font-weight: 660;
 
   --text-title: 1.5rem;
   --text-title--line-height: 1.25;
@@ -280,21 +187,22 @@
 
   --text-heading: 1.125rem;
   --text-heading--line-height: 1.5625rem;
-  --text-heading--font-weight: 600;
+  --text-heading--font-weight: 620;
+  --text-heading--letter-spacing: -0.02em;
 
-  --text-body: 0.9375rem;
-  --text-body--line-height: 1.4375rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
 
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
 
-  /* The micro step gains tracking and weight (0.12em at 600, against 0.08 at 500). At
+  /* The micro step gains tracking and weight (0.075em at 600, against 0.08 at 500). At
      12 px condensed (11 until 2026-09-04) it is the label of a rail stop, a table header or a
      badge, and in a material with no tinted structure those are read as marks rather than
      as words — the extra letterspacing is what makes them hold that job. */
   --text-micro: 0.75rem;
   --text-micro--line-height: 1rem;
-  --text-micro--letter-spacing: 0.12em;
+  --text-micro--letter-spacing: 0.075em;
   --text-micro--font-weight: 600;
 }
 
@@ -323,35 +231,21 @@
   }
 }
 
-/* THE DEPTH SCALE: three classes, and nothing else casts a shadow.
-
-   - `.surface` is a BLOCK: it stands out of the ground. A block inside a block is not a
-     second block — the nested one goes flat, a grouping on the same plane — because two
-     levels of relief for the same job was the first complaint about this material ("hasta
-     la cosa pequeña tiene un bloque con sus sombras").
-   - `.raised` is what can be PRESSED inside a block: an option card, a large secondary
-     button, the student's message.
-   - `.well` is what HOLDS something inside a block: a list of documents, the drop zone, the
-     graph's tray, the box to write in.
-
-   No border with any of them: depth draws the edge. In `components` so a utility can still
-   adjust padding or radius at the call site. */
+/* A task has one outline. Related content within the task shares the same plane. */
 @layer components {
   .surface {
+    min-width: 0;
     background-color: var(--card);
     color: var(--card-foreground);
-    border-radius: var(--radius-block);
-    box-shadow: var(--depth-1);
+    border: 1px solid var(--border);
   }
   .surface .surface {
     background-color: transparent;
-    box-shadow: none;
-    border-radius: var(--radius-inner);
+    border: 0;
   }
   .raised {
     background-color: var(--card);
-    border-radius: var(--radius-inner);
-    box-shadow: var(--depth-2);
+    border: 1px solid var(--border);
   }
   /* A LIST INSIDE A BLOCK: rows parted by a rule, none in a frame of its own. The first and
      the last lie against the block's own padding, so the list adds no room of its own.
@@ -372,9 +266,7 @@
     padding-bottom: 0;
   }
   .well {
-    background-color: var(--card);
-    border-radius: var(--radius-inner);
-    box-shadow: var(--well);
+    background-color: var(--sunk);
   }
 }
 
@@ -454,7 +346,7 @@ body,
    one that does not shifts nothing. Both edges, so the content stays centred. Not inherited:
    the scrolling boxes inside the page keep their own behaviour. */
 html {
-  scrollbar-gutter: stable both-edges;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -462,7 +354,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   font-size: var(--text-body);
-  line-height: 1.4375rem;
+  line-height: 1.5rem;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -471,10 +363,10 @@ body {
    (condensed, small caps) use it — the two ends of the scale. Fontsource exposes the axis
    through font-stretch, so that is the property, not font-variation-settings. */
 @utility font-expanded {
-  font-stretch: 112%;
+  font-stretch: 93%;
 }
 @utility font-condensed {
-  font-stretch: 78%;
+  font-stretch: 88%;
 }
 
 /* Any figure compared down a column: counts, durations, percentages, table cells. */
@@ -502,7 +394,7 @@ body {
   ):focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-  border-radius: var(--radius);
+  scroll-margin-block: 5rem;
 }
 
 @keyframes vg-fade-in {
@@ -609,28 +501,38 @@ body {
   will-change: transform;
 }
 
-/* This used to cover the sweep and nothing else, so entrances and the drawer still slid.
-   What is deliberately NOT switched off is the pulse: it is the only indicator that a
-   build running for hours is still alive, and removing it leaves the screen saying the
-   same thing whether the job is advancing or has hung. A slow change of opacity is not
-   what triggers a vestibular disorder; displacement is. */
+/* Keep completion events for rows whose unmount follows animationend. */
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in,
-  .animate-slide-up,
-  .animate-row-in {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-progress-sweep, .animate-spin, .animate-pulse, .animate-pulse-soft {
     animation: none;
   }
-  .animate-row-out {
-    animation: vg-row-out 1ms linear both;
+}
+
+@keyframes vg-icon-in {
+  from { opacity: 0; filter: blur(2px); }
+  to { opacity: 1; filter: none; }
+}
+
+@layer components {
+  .pressable {
+    transition: scale var(--motion-micro) var(--ease), background-color var(--motion-micro),
+      border-color var(--motion-micro), color var(--motion-micro);
   }
-  .animate-progress-sweep {
-    animation: vg-pulse-soft 1.6s ease-in-out infinite;
-    transform: none;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
+  @media (prefers-reduced-motion: no-preference) {
+    .pressable:not(:disabled, [aria-disabled="true"]):active {
+      scale: 0.975;
+    }
+    .icon-in {
+      animation: vg-icon-in var(--motion-micro) var(--ease);
+    }
   }
 }
 

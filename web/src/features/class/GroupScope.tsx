@@ -41,14 +41,14 @@ export function GroupScope({
     );
   }
   return (
-    <span className="flex items-center gap-2">
+    <span className="flex min-w-0 max-w-full items-center gap-2">
       <Label htmlFor={id} className="sr-only">
         {t("class.scope.label")}
       </Label>
       <Select
         id={id}
         value={value === null ? "" : String(value)}
-        className="w-full sm:w-56"
+        className="min-w-0 max-w-full sm:w-56"
         onChange={(event) => onChange(event.target.value ? Number(event.target.value) : null)}
       >
         <option value="">{t("class.scope.class")}</option>

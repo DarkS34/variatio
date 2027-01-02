@@ -1,5 +1,6 @@
 import { useRef } from "react";
 
+import { useActiveStrip } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
 /** One tab of a `TabStrip`: the value it chooses, its label and its count. */
@@ -24,10 +25,6 @@ export function tabIds(strip: string, value: string): { tab: string; panel: stri
  * A row of tabs under a screen's header, each with an optional count, that tie each tab to
  * the panel it shows (`tabIds`).
  *
- * DRAWN AS EVERY TAB OF THE APP IS (user's request, 2026-10-07): the pill of `ui/tabs`, the
- * chosen one the sunk tint. These were underlined, on a rule across the screen, and the app
- * had two kinds of tab for one job — «Generar» / «Mis ejercicios» beside «Conversaciones» /
- * «Criterios». What stays of their own is the panel ids and the focus moving with the arrows.
  * Arrows, Home and End move the choice and the focus with it; only the chosen tab is in the
  * tab order.
  */
@@ -48,6 +45,7 @@ export function TabStrip<T extends string>({
   id?: string;
   className?: string;
 }) {
+  const strip = useActiveStrip<HTMLDivElement>(value);
   const buttons = useRef(new Map<T, HTMLButtonElement>());
 
   const go = (next: T) => {
@@ -62,10 +60,11 @@ export function TabStrip<T extends string>({
 
   return (
     <div
+      ref={strip}
       role="tablist"
       aria-label={label}
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 overflow-x-auto rounded-xl p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "inline-flex max-w-full items-center gap-1 overflow-x-auto border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         className,
       )}
       onKeyDown={(event) => {
@@ -95,8 +94,8 @@ export function TabStrip<T extends string>({
             tabIndex={chosen ? 0 : -1}
             onClick={() => onChange(item.value)}
             className={cn(
-              "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              chosen ? "bg-sunk text-foreground" : "text-muted-foreground hover:text-foreground",
+              "inline-flex shrink-0 items-center gap-1.5 min-h-11 whitespace-nowrap border-b-2 px-3 py-2 text-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+              chosen ? "border-attention text-attention" : "border-transparent text-muted-foreground hover:bg-sunk hover:text-foreground",
             )}
           >
             {item.label}

@@ -39,7 +39,7 @@ export function TutorScreen() {
   const header = (
     <header className="space-y-1.5">
       <div className="flex items-center gap-2">
-        <h1 className="font-display font-expanded text-display">{t("tutor.title")}</h1>
+        <h1 className="min-w-0 font-display font-expanded text-display wrap-anywhere">{t("tutor.title")}</h1>
         <InfoHint label={t("tutor.whatIsThis")}>{t("tutor.whatIsThis.body")}</InfoHint>
       </div>
     </header>
@@ -91,7 +91,7 @@ export function TutorScreen() {
       {tab === "criteria" && canEdit ? (
         <CriteriaPanel ready={status.data.ready} />
       ) : (
-        <div className="grid gap-7 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-6">
           <ConversationList
             selected={selected}
             onSelect={(id) => {

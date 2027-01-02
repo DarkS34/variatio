@@ -1,8 +1,9 @@
-import { Archive, Copy, Download, Library, Search, Sparkles, Trash2 } from "lucide-react";
+import { Archive, Download, Library, Search, Sparkles, Trash2 } from "lucide-react";
 import { FUNCTION_ICONS } from "@/components/ui/function-mark";
 import { useMemo, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
+import { CopyButton } from "@/components/CopyLink";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -173,7 +174,7 @@ export function SubjectExercises({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <form
-          className="flex min-w-56 flex-1 items-center gap-2"
+          className="flex min-w-0 flex-1 basis-56 items-center gap-2"
           onSubmit={(event) => {
             event.preventDefault();
             setSearch(query.trim());
@@ -313,7 +314,7 @@ export function GenerationCard({
           block's one action on the title's line» (DESIGN.md §3): a card here has up to six.
           The band takes the block's top corners, and wraps: on a phone the controls alone
           are wider than the card. */}
-      <div className="flex flex-wrap items-center justify-end gap-1 rounded-t-block bg-sunk/60 px-5 py-2">
+      <div className="flex flex-wrap items-center justify-end gap-1 bg-sunk px-3 py-2 sm:px-5">
         {/* Whether it is in the bank, and the way in for a teacher's own: read off the
             server's `in_bank` and `promotable`. An older API says only what it was
             promoted as, and that is all it is told. */}
@@ -351,14 +352,7 @@ export function GenerationCard({
             {t("chat.fromExercise")}
           </Button>
         ) : null}
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={t("generations.copyJson")}
-          onClick={() => navigator.clipboard.writeText(JSON.stringify(row.item, null, 2))}
-        >
-          <Copy />
-        </Button>
+        <CopyButton compact label={t("generations.copyJson")} text={JSON.stringify(row.item, null, 2)} />
         {/* Offered on every row of the author's own list: each is this account's own, and the
             endpoint refuses anybody else's before this screen could draw one. */}
         {onDelete ? (
@@ -413,7 +407,7 @@ export function GenerationCard({
 
         <button
           onClick={onToggle}
-          className="text-small font-medium text-primary underline-offset-4 hover:underline"
+          className="min-h-9 text-small font-medium text-attention underline-offset-4 hover:underline"
         >
           {expanded ? t("common.showLess") : t("generations.viewFull")}
         </button>
@@ -441,7 +435,7 @@ function Commission({ row, spec }: { row: GenerationRow; spec: ItemTypeSpec | nu
   if (entries.length === 0) return null;
 
   return (
-    <dl className="grid gap-x-4 gap-y-1 rounded-lg border border-border bg-muted/30 p-3 text-small sm:grid-cols-[auto_minmax(0,1fr)]">
+    <dl className="grid gap-x-4 gap-y-1 bg-sunk p-3 text-small sm:grid-cols-[auto_minmax(0,1fr)]">
       {entries.map(([label, value]) => (
         <div key={label} className="contents">
           <dt className="font-medium text-muted-foreground">{label}</dt>

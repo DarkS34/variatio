@@ -271,7 +271,7 @@ function ScaleHeader({ scale }: { scale: StageScale }) {
   return (
     <div aria-hidden className="grid grid-cols-5 gap-1.5 border-b border-border pb-2">
       {rungs(scale).map((value, i) => (
-        <div key={value} className="text-center">
+        <div key={value} className="text-center wrap-anywhere">
           <span className="nums block text-small font-medium">{value}</span>
           <span className="block text-small leading-tight text-muted-foreground">
             {scale.labels[i]}
@@ -305,7 +305,7 @@ function Statement({
   const { t } = useT();
   const radios = useRadioGroup(rungs(scale), value, onPick);
   return (
-    <fieldset className="space-y-2">
+    <fieldset className="min-w-0 space-y-2">
       <legend className="text-body font-medium">{statement}</legend>
       {hint ? <p className="-mt-1 text-small text-muted-foreground">{hint}</p> : null}
       <div
@@ -328,8 +328,8 @@ function Statement({
               title={name}
               onClick={() => onPick(rung)}
               className={cn(
-                "rounded-md nums border px-2 py-1.5 text-small transition-colors",
-                on ? "border-primary bg-accent font-medium" : "border-border bg-card hover:bg-accent",
+                "nums min-h-11 min-w-0 border px-1 py-1.5 text-body transition-colors",
+                on ? "border-ink bg-ink font-semibold text-ink-foreground" : "border-input bg-card hover:bg-accent",
               )}
             >
               {rung}

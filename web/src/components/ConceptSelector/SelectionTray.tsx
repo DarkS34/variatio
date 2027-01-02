@@ -37,10 +37,10 @@ export function SelectionTray({
   // chosen more concepts than exist.
   const offered = Math.max(total, selected.length);
   return (
-    <footer className="shrink-0 border-t border-border bg-card/95 px-4 py-3 backdrop-blur sm:px-6">
+    <footer className="shrink-0 border-t border-border bg-card px-3 py-3 sm:px-6">
       <div className="mx-auto flex max-w-[110rem] flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-small text-muted-foreground">
+          <p role="status" className="text-small text-muted-foreground">
             <span className="text-body font-semibold nums text-foreground">
               {selected.length}
             </span>{" "}
@@ -58,17 +58,16 @@ export function SelectionTray({
               </span>
             ) : null}
           </p>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
             <Button
               variant="ghost"
-              size="sm"
               onClick={onClear}
               disabled={selected.length === 0}
               title={t("concept.clearAll")}
             >
               {t("common.clear")}
             </Button>
-            <Button size="sm" onClick={onConfirm}>
+            <Button variant="attention" onClick={onConfirm}>
               <Check />
               {confirmLabel}
             </Button>

@@ -44,7 +44,7 @@ export function ConversationList({
   return (
     // Beside the conversation from `lg` up, as tall as its panel (`PANEL_HEIGHT`, written out
     // because Tailwind only builds the classes it finds whole in the source).
-    <aside className="flex flex-col gap-3 lg:h-[max(24rem,calc(100dvh-18rem))]">
+    <aside className="flex min-w-0 flex-col gap-3 lg:h-[max(24rem,calc(100dvh-18rem))]">
       <Button
         className="w-full"
         variant={selected === null ? "default" : "outline"}
@@ -62,7 +62,7 @@ export function ConversationList({
         <p className="px-1 text-small text-muted-foreground">{t("tutor.list.empty")}</p>
       ) : null}
 
-      <ul className="thin-scroll min-h-0 flex-1 space-y-1 overflow-y-auto">
+      <ul className="thin-scroll max-h-40 min-h-0 space-y-1 overflow-y-auto lg:max-h-none lg:flex-1">
         {(list.data?.conversations ?? []).map((row) => (
           <li key={row.id} className="group flex items-start gap-1">
             <button
@@ -70,11 +70,11 @@ export function ConversationList({
               onClick={() => onSelect(row.id)}
               aria-current={selected === row.id ? "true" : undefined}
               className={cn(
-                "min-w-0 flex-1 rounded-lg px-3 py-2 text-left transition-colors hover:bg-accent",
-                selected === row.id && "bg-accent",
+                "min-w-0 flex-1 border-l-[3px] px-3 py-2 text-left transition-colors hover:bg-accent",
+                selected === row.id ? "border-attention bg-sunk font-semibold" : "border-transparent",
               )}
             >
-              <span className="line-clamp-2 text-body">{row.title || t("tutor.untitled")}</span>
+              <span className="line-clamp-2 text-body wrap-anywhere">{row.title || t("tutor.untitled")}</span>
               {/* One line, never wrapped: a row that waits says only that it waits — its
                   time is now — and a long relative time is cut, never pushed under. */}
               <span className="mt-0.5 flex min-w-0 items-center gap-1.5 whitespace-nowrap text-small text-muted-foreground">
@@ -95,8 +95,8 @@ export function ConversationList({
             <Button
               variant="ghost"
               size="icon-sm"
-              className="mt-1.5 opacity-60 group-hover:opacity-100"
-              aria-label={t("tutor.delete")}
+              className="mt-1 size-9 text-muted-foreground hover:text-destructive"
+              aria-label={`${t("tutor.delete")} · ${row.title || t("tutor.untitled")}`}
               onClick={() => void drop(row.id)}
             >
               <Trash2 />

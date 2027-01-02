@@ -38,7 +38,7 @@ export function ModelChoice({
   if (offered.length < 2) return null;
 
   return (
-    <div className="space-y-2 rounded-lg border border-border bg-muted/30 px-2.5 py-2">
+    <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-2">
         <span className="flex items-center gap-1.5 text-body font-medium">
           <Cpu className="size-3.5" />
@@ -86,8 +86,8 @@ function ModelCard({
   return (
     <div
       className={cn(
-        "rounded-inner flex flex-col overflow-hidden border transition-colors",
-        active ? "border-primary bg-primary/5" : "border-border",
+        "flex min-w-0 flex-col border transition-colors",
+        active ? "border-attention bg-sunk" : "border-border",
       )}
     >
       <button
@@ -95,11 +95,11 @@ function ModelCard({
         aria-pressed={active}
         onClick={onChoose}
         className={cn(
-          "flex-1 p-2.5 text-left transition-colors",
+          "min-h-11 flex-1 p-3 text-left transition-colors wrap-anywhere",
           !active && "hover:bg-accent/40",
         )}
       >
-        <span className="flex items-center gap-1.5">
+        <span className="flex flex-wrap items-center gap-1.5">
           {active ? <Check className="size-3.5 shrink-0 text-primary" /> : null}
           <span className="text-body font-medium">{family.label || model}</span>
           {family.speed ? (
@@ -111,7 +111,7 @@ function ModelCard({
         </span>
 
         <span className="mt-0.5 flex flex-wrap items-center gap-1.5">
-          <span className="font-mono text-[12px] text-muted-foreground">{model}</span>
+          <span className="font-mono text-small text-muted-foreground">{model}</span>
           {remote ? <Badge variant="outline">{t("form.model.remote")}</Badge> : null}
         </span>
 
@@ -130,7 +130,7 @@ function ModelCard({
           href={family.url}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-1.5 border-t border-border px-2.5 py-1.5 text-small text-muted-foreground transition-colors hover:text-foreground"
+          className="flex min-h-9 items-center gap-1.5 border-t border-border px-3 py-1.5 text-small text-muted-foreground transition-colors hover:text-foreground"
         >
           <ExternalLink className="size-3.5 shrink-0" />
           {t("form.model.readMore")}

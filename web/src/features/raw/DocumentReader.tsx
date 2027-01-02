@@ -380,7 +380,7 @@ function Reader({
           </Button>
         </nav>
         {review > 0 ? (
-          <Button variant="outline" className="ml-auto" title={t("doc.toReviewNext")} onClick={reviewNext}>
+          <Button variant="outline" className="max-w-full whitespace-normal sm:ml-auto" title={t("doc.toReviewNext")} onClick={reviewNext}>
             <CircleAlert />
             {t("doc.toReview", { n: review })}
           </Button>
@@ -390,7 +390,7 @@ function Reader({
 
       <div
         className={cn(
-          "grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] gap-4",
+          "grid min-h-0 min-w-0 flex-1 grid-rows-[minmax(0,1fr)] gap-4",
           both ? "grid-cols-2" : "grid-cols-1",
         )}
       >

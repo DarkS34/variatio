@@ -238,6 +238,7 @@ export function FeatureAccess({
             const chosen = mode === current.mode;
             return (
               <ChoicePill
+                className="min-h-11 w-full sm:min-h-9 sm:w-auto"
                 key={mode}
                 {...modes.radio(mode)}
                 chosen={chosen}
@@ -262,7 +263,7 @@ export function FeatureAccess({
               <ul
                 className={cn(
                   "well thin-scroll rows max-h-56 overflow-y-auto px-2 py-1 rows-flush",
-                  !selecting && "opacity-60",
+                  !selecting && "text-muted-foreground",
                 )}
               >
                 {(selecting ? workspaces : workspaces.filter((row) => listedSubjects.has(row.slug))).map(
@@ -270,7 +271,7 @@ export function FeatureAccess({
                     <li key={row.slug}>
                       <label
                         className={cn(
-                          "flex items-center gap-2 rounded-md px-1 py-2",
+                          "flex min-h-11 items-center gap-2 px-2 py-2 transition-colors",
                           selecting && "cursor-pointer hover:bg-accent",
                         )}
                       >
@@ -281,7 +282,7 @@ export function FeatureAccess({
                           label={row.name}
                           className={selecting ? undefined : "disabled:opacity-100"}
                         />
-                        <span className="truncate">{row.name}</span>
+                        <span className="min-w-0 break-words">{row.name}</span>
                         <span className="min-w-0 flex-1 truncate font-mono text-small text-muted-foreground">
                           {row.slug}
                         </span>
@@ -311,7 +312,7 @@ export function FeatureAccess({
                 <Select
                   id={subjectId}
                   value={subject}
-                  className="w-full sm:w-auto sm:min-w-64 sm:max-w-md"
+                  className="min-w-0 w-full sm:w-auto sm:min-w-64 sm:max-w-md"
                   onChange={(event) => setSubject(event.target.value)}
                 >
                   <option value="">{t("feature.bySubject.pick")}</option>
@@ -368,12 +369,10 @@ export function FeatureAccess({
             {rows.length === 0 ? (
               <p className="text-small text-muted-foreground">{t("feature.noMatch")}</p>
             ) : (
-              // Only the list is dimmed while another mode is chosen: the sentence above it is
-              // the one that says why, and dimmed it fell under the contrast floor.
               <ul
                 className={cn(
                   "well thin-scroll rows max-h-72 overflow-y-auto px-2 py-1 rows-flush",
-                  !selecting && "opacity-60",
+                  !selecting && "text-muted-foreground",
                 )}
               >
                 {rows.map((account) => {
@@ -393,7 +392,7 @@ export function FeatureAccess({
                       {/* A label around the box: the whole row ticks it, the name included. */}
                       <label
                         className={cn(
-                          "flex items-center gap-2 rounded-md px-1 py-2",
+                          "flex min-h-11 items-center gap-2 px-2 py-2 transition-colors",
                           selecting && !locked && "cursor-pointer hover:bg-accent",
                         )}
                       >
@@ -452,7 +451,7 @@ export function FeatureAccess({
         ) : null}
 
         <FormError error={write.error} />
-        <Button disabled={!dirty || write.isPending} onClick={submit}>
+        <Button variant={dirty ? "attention" : "default"} disabled={!dirty || write.isPending} onClick={submit}>
           {write.isPending ? <Spinner /> : null}
           {t("feature.save")}
         </Button>

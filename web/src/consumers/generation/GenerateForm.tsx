@@ -181,7 +181,7 @@ function ConceptTrack({
         <span
           key={name}
           className={cn(
-            "rounded-full border px-2 py-0.5 text-small",
+            "border px-2 py-0.5 text-small",
             tone === "given"
               ? "border-[color-mix(in_oklch,var(--settled)_35%,transparent)] text-settled"
               : "border-border text-muted-foreground line-through decoration-muted-foreground/50",
@@ -573,16 +573,12 @@ export function GenerateForm({
 
   let index = 0;
 
-  // The form is a surface of its own, so what you answer is separated from the header, the
-  // alerts and the results by more than vertical space. One step of tint works in both
-  // themes — `--muted` is below `--background` in light and above it in dark.
-  //
   // The width lives here and NOT on the screens' own column: the reading width of a
   // question with three options is not that of a statement with a block of code in it.
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-3xl space-y-5",
+        "mx-auto w-full max-w-3xl space-y-2",
         disabled && "pointer-events-none opacity-50",
       )}
     >
@@ -595,7 +591,7 @@ export function GenerateForm({
           summary={typeSpec?.label || typeKey || t("form.type.none")}
           {...step("itemType")}
         >
-          <div className="grid gap-4 p-1 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {types.map((key) => {
               const spec = profile!.item_types[key];
               const active = key === typeKey;
@@ -603,6 +599,7 @@ export function GenerateForm({
                 <button
                   key={key}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => chooseType(key)}
                   className={cn(
                     CHOICE_CARD,
@@ -611,11 +608,9 @@ export function GenerateForm({
                 >
                   <span className="flex items-center gap-2">
                     <ChoiceMark chosen={active} />
-                    <span className="truncate text-body font-medium">{spec.label || key}</span>
+                    <span className="min-w-0 text-body font-semibold">{spec.label || key}</span>
                   </span>
-                  <span className="mt-0.5 block font-mono text-[12px] text-muted-foreground">
-                    {key}
-                  </span>
+
                   {/* CLIPPED AT THREE LINES, with the browser's own ellipsis. A
                       modality's description is written by the consolidator and runs to
                       several hundred characters — measured over the reference profiles,
@@ -658,15 +653,13 @@ export function GenerateForm({
             step: it is the first half of one question — the ground first, then the target
             inside it — and folded into a later section it was normally never found.
 
-            A box of its own and not a loose row: what separates it from the big button
-            below is that it BOUNDS rather than chooses, and without a border the two read
-            as two controls of one rank.
+            Tint the scope to separate it from the choice of targets below.
 
             There is no switch — the curriculum is in force when it holds concepts. A switch
             allows two states that say nothing ("restricted" with nothing ticked, and a
             ticked list turned off) and both send `[]`. Removing the last pill is what lifts
             the restriction. */}
-        <div className="space-y-2 rounded-lg border border-border bg-muted/40 p-3">
+        <div className="space-y-2 bg-sunk p-3">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="text-micro font-condensed uppercase text-muted-foreground">
               {t("form.taught.name")}
@@ -942,7 +935,7 @@ export function GenerateForm({
           className="group rounded-xl border border-transparent open:border-border open:bg-card"
         >
           <summary className="flex cursor-pointer list-none items-center gap-2.5 px-3 py-2.5">
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground">
+            <span className="flex size-6 shrink-0 items-center justify-center bg-muted text-muted-foreground">
               <PenLine className="size-3.5" />
             </span>
             <span className="min-w-0 flex-1">
@@ -1095,7 +1088,7 @@ export function GenerateForm({
                     {t("form.think.short")}
                   </span>
                 </Switch>
-                <span className="ml-auto text-[12px] nums text-muted-foreground">
+                <span className="ml-auto text-small nums text-muted-foreground">
                   {/* The level is named whenever anybody has decided it — the slider here,
                       or "Modelos generadores" for a locked model. What reads plain is the
                       one state where nothing has: locked with no level declared, which the

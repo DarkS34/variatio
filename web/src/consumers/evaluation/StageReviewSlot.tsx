@@ -11,7 +11,7 @@ import { StageReview } from "./StageReview";
 import { questionCount } from "./types";
 
 /** How long the questionnaire takes to unfold, and therefore when the page may scroll to it. */
-const REVIEW_UNFOLD_MS = 300;
+const REVIEW_UNFOLD_MS = 200;
 
 /**
  * The stage questionnaire as a stage screen carries it: the button at the foot of the
@@ -25,11 +25,7 @@ const REVIEW_UNFOLD_MS = 300;
  * The button is at the FOOT and never on entering: "questions about what you have just
  * reviewed" over something nobody has looked at yet is a promise the screen cannot keep.
  *
- * This is where `--evaluation` is spent — the same token the bar's "Evaluar el sistema"
- * door carries. A block lit with it while unanswered — the clay with the colour falling in
- * from the icon's side, the title written in it — and flat and quiet once answered, which
- * is the only difference that matters. Never a slab of the colour: the one saturated fill
- * of a stage screen stays the coral of «Continuar». `StageGate` does not mount it with the stage unbuilt, since there
+ * Only the unanswered heading uses the evaluation colour. `StageGate` does not mount it with the stage unbuilt, since there
  * would be nothing to judge, but DOES with the stage blocked: a built step whose predecessor
  * was reopened still has something to judge, and the questionnaire is what is being
  * measured.
@@ -95,10 +91,10 @@ export function StageReviewSlot({
           onClick={() => setOpen((was) => !was)}
           aria-expanded={open}
           className={cn(
-            "group flex w-full items-center gap-3 px-6 py-4.5 text-left transition-colors [&>svg:first-child]:text-evaluation",
+            "group flex w-full items-center gap-3 px-3 py-4 sm:px-6 text-left transition-colors [&>svg:first-child]:text-evaluation",
             answered
               ? "rounded-inner border border-border text-foreground hover:bg-accent"
-              : "surface bg-[radial-gradient(90%_160%_at_0%_50%,color-mix(in_oklab,var(--evaluation)_15%,transparent),transparent_62%)] hover:bg-accent",
+              : "surface hover:bg-accent",
           )}
         >
           <ClipboardCheck aria-hidden className="size-5 shrink-0" />
@@ -115,7 +111,7 @@ export function StageReviewSlot({
           <ChevronRight
             aria-hidden
             className={cn(
-              "size-5 shrink-0 transition-transform duration-300",
+              "size-5 shrink-0 transition-transform duration-150 motion-reduce:transition-none",
               open && "rotate-90",
             )}
           />
@@ -129,22 +125,19 @@ export function StageReviewSlot({
         // closing transition.
         inert={!open}
         className={cn(
-          "overflow-hidden transition-[max-height,opacity] duration-300 ease-out motion-reduce:transition-none",
-          open ? "max-h-[400rem] opacity-100" : "max-h-0 opacity-0",
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >
-        <div
-          className={cn(
-            "pt-4 transition-transform duration-300 ease-out motion-reduce:transition-none",
-            open ? "translate-y-0" : "-translate-y-3",
-          )}
-        >
-          <StageReview
-            artifact={artifact}
-            curated={curated}
-            visible={open}
-            onClose={() => setOpen(false)}
-          />
+        <div className="min-h-0 overflow-clip">
+          <div className="pt-4">
+            <StageReview
+              artifact={artifact}
+              curated={curated}
+              visible={open}
+              onClose={() => setOpen(false)}
+            />
+          </div>
         </div>
       </div>
     </div>

@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { LayoutGrid, Library, Network, Wrench } from "lucide-react";
+import { LayoutGrid, LockKeyhole, Library, Network, Wrench } from "lucide-react";
 import {
   useEffect,
   useLayoutEffect,
@@ -51,13 +51,7 @@ const STATE_KEY: Record<StepState, Key> = {
   later: "nav.state.later",
 };
 
-/**
- * One stop of the path: its number, its name, and one word saying where you are.
- *
- * Two lines rather than one, and that is the "píldora bien explicada": the name alone is
- * a destination, while the name with "te toca ahora" under it is an instruction. It costs
- * the header 16 px of height and saves every screen a paragraph explaining the order.
- */
+/** Keep the step state in the accessible name, and show activity while work runs. */
 function StepPill({
   step,
   state,
@@ -80,11 +74,7 @@ function StepPill({
       to={step.path}
       title={title ?? t(step.labelKey)}
       aria-current={active ? "page" : undefined}
-      className={cn(
-        PILL,
-        state === "now" && "bg-[color-mix(in_oklch,var(--attention)_8%,transparent)]",
-        active && "bg-sunk",
-      )}
+      className={cn(PILL, active && ACTIVE)}
     >
       <span
         className={cn(
@@ -98,7 +88,7 @@ function StepPill({
       </span>
       <span
         className={cn(
-          PILL_WORD,
+          busy ? PILL_WORD : "sr-only",
           busy && "text-foreground",
           !busy && state === "done" && "text-settled",
           !busy && state === "now" && "text-attention",
@@ -113,22 +103,11 @@ function StepPill({
   );
 }
 
-// The three pieces a step and a door share, so the two kinds of pill are one height and one
-// shape and differ only in the mark: a number for a stop, an icon for a door.
-// The paddings are measured: at 1280 the flanks leave the strip 874 px and at `px-1.5` the
-// six pills ask 857. Widening them overflows the row. Seven — the third door — ask 1003 on
-// a step's screen, which the flanks leave only from about 1390: below that the bar takes the
-// line under the header (`AppShell`).
 const PILL =
-  "flex shrink-0 flex-col gap-0.5 rounded-md px-1.5 py-1 transition-colors hover:bg-accent";
+  "relative flex min-h-11 shrink-0 flex-col justify-center border-b-[3px] border-transparent px-2 py-1 transition-colors hover:bg-sunk focus-visible:outline-offset-[-2px]";
+const ACTIVE = "border-attention text-attention";
 const PILL_NAME = "flex items-center gap-1.5 whitespace-nowrap text-small";
 const PILL_WORD = "flex items-center gap-1 pl-[28px] text-micro";
-/**
- * The height a step pill reaches on its own: `py-1` twice, the 22 px counter box (taller
- * than the small line beside it), the `gap-0.5`, and one micro line (0.75rem × 1.35).
- * A door with no word under its name is held to it, so the row never changes height.
- */
-const PILL_HEIGHT = "min-h-[calc(0.5rem_+_22px_+_2px_+_1.0125rem)]";
 
 /**
  * One door of the second phase: what you do with the construction once it is closed.
@@ -167,7 +146,7 @@ function DoorPill({
   const { t } = useT();
   // A door of `USES` is a function; a reading of the construction is not.
   const fn = "access" in door;
-  const face = cn(PILL, PILL_HEIGHT, "justify-center");
+  const face = PILL;
   const body = (
     <>
       <span
@@ -177,22 +156,19 @@ function DoorPill({
           open ? "text-foreground" : "text-muted-foreground",
         )}
       >
-        {fn ? (
+        {!open ? (
+          <span className={COUNTER_BOX} aria-hidden><LockKeyhole className="size-4" /></span>
+        ) : fn ? (
           <FunctionMark door={door.key} locked={!open} />
         ) : Icon ? (
-          <span
-            className={cn(
-              COUNTER_BOX,
-              !open && "border border-dashed border-input text-muted-foreground",
-            )}
-          >
+          <span className={COUNTER_BOX}>
             <Icon className="size-4" strokeWidth={2.25} />
           </span>
         ) : null}
         {t(door.labelKey)}
       </span>
       {open ? null : (
-        <span className={cn(PILL_WORD, "text-muted-foreground")}>{t("nav.state.later")}</span>
+        <span className="sr-only">{disabledReason ?? t("nav.state.later")}</span>
       )}
     </>
   );
@@ -202,7 +178,7 @@ function DoorPill({
         role="link"
         aria-disabled="true"
         title={disabledReason ?? t(door.labelKey)}
-        className={cn(face, "cursor-default opacity-50 hover:bg-transparent")}
+        className={cn(face, "cursor-default hover:bg-transparent")}
       >
         {body}
       </span>
@@ -216,7 +192,7 @@ function DoorPill({
       className={cn(
         face,
         fn && FUNCTION_TONE.hover,
-        active && (fn ? FUNCTION_TONE.active : "bg-sunk"),
+        active && ACTIVE,
       )}
     >
       {body}
@@ -242,8 +218,8 @@ function FunctionsPill({ doors, path, open }: { doors: Door[]; path: string; ope
     <Link
       to={FUNCTIONS_PATH}
       title={t("functions.title")}
-      aria-current={path === FUNCTIONS_PATH ? "page" : undefined}
-      className={cn(PILL, PILL_HEIGHT, FUNCTION_TONE.hover, active && FUNCTION_TONE.active)}
+      aria-current={active ? "page" : undefined}
+      className={cn(PILL, FUNCTION_TONE.hover, active && ACTIVE)}
     >
       <span className={cn(PILL_NAME, "font-medium", open ? "text-foreground" : "text-muted-foreground")}>
         <span
@@ -252,10 +228,10 @@ function FunctionsPill({ doors, path, open }: { doors: Door[]; path: string; ope
             COUNTER_BOX,
             open
               ? "bg-[color-mix(in_oklab,var(--function)_16%,transparent)] text-function"
-              : "border border-dashed border-input text-muted-foreground",
+              : "text-muted-foreground",
           )}
         >
-          <LayoutGrid className="size-3.5" strokeWidth={2.25} />
+          {open ? <LayoutGrid className="size-3.5" /> : <LockKeyhole className="size-3.5" />}
         </span>
         {t("functions.title")}
       </span>
@@ -381,18 +357,24 @@ function MainNav({
     const el = strip.current;
     const current = el?.querySelector<HTMLElement>('[aria-current="page"]');
     if (!el || !current) return;
-    const box = el.getBoundingClientRect();
-    const pill = current.getBoundingClientRect();
-    if (pill.left >= box.left && pill.right <= box.right - FADE_PX) return;
-    el.scrollLeft += pill.left + pill.width / 2 - (box.left + box.width / 2);
-  }, [path, doors.length]);
+    const reveal = () => {
+      const box = el.getBoundingClientRect();
+      const pill = current.getBoundingClientRect();
+      if (!box.width || (pill.left >= box.left && pill.right <= box.right - FADE_PX)) return;
+      el.scrollLeft += pill.left + pill.width / 2 - (box.left + box.width / 2);
+    };
+    reveal();
+    // The mobile strip can become visible without a navigation (zoom or rotation).
+    const observer = new ResizeObserver(reveal);
+    observer.observe(el);
+    observer.observe(current);
+    return () => observer.disconnect();
+  }, [path, doors.length, locked, student]);
 
   return (
     <nav
       ref={strip}
-      // The fade is a mask rather than a gradient overlay: an overlay would need a
-      // background colour, and this strip sits on a translucent blurred header where any
-      // solid ground shows as a seam.
+      // Fade only the edge with more destinations.
       style={
         cut
           ? {
@@ -518,8 +500,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-0 z-30 bg-background/95 shadow-[0_12px_24px_-18px_var(--shadow-dark)] backdrop-blur">
-        {/* No line under the bar: a soft sea shadow says where the page slides under it. */}
+      <header className="sticky top-0 z-30 border-b bg-card">
         {/* Three columns, and the middle one is the centre of the header: the flanks are
             `flex-1 basis-0`, so they are always the same width and the nav lands on the
             centre line whatever they contain. The nav is the only item that may shrink,
@@ -528,16 +509,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             they grow to nothing and their contents paint OUTSIDE the box, one flank over
             the other. `min-width: auto` holds each at its own min-content, which is
             bounded — the lockup is fixed and the switcher is `max-w-38` and truncates. */}
-        <div className="mx-auto flex h-[4.5rem] w-full max-w-[1600px] items-center gap-2 px-4 sm:gap-4 sm:px-7">
-          {/* `compact` drops the wordmark below `lg`. The rule that separates the product's
+        <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center gap-2 px-4 sm:gap-4 sm:px-7">
+          {/* `compact` visually hides the wordmark below `lg`. The rule that separates the product's
               name from the subject's is the SWITCHER's own, and goes with it: with nothing
               to switch between there is nothing to separate. */}
           <div className="flex flex-1 basis-0 items-center gap-2 sm:gap-3">
-            <Link
-              to="/"
-              aria-label="Variatio" // i18n-exempt: es el nombre del producto
-              className="shrink-0"
-            >
+            <Link to="/" className="flex min-h-11 shrink-0 items-center">
               <Lockup compact />
             </Link>
 
@@ -575,7 +552,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             locked={locked}
             rawWaiting={rawWaiting}
             rawDone={rawDone}
-            className={cn("flex border-t border-border px-3 py-1.5", !navCut && "xl:hidden")}
+            className={cn("flex px-2", !navCut && "xl:hidden")}
           />
         ) : null}
 
@@ -602,7 +579,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         ) : null}
       </header>
 
-      <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 pb-10 pt-5 sm:px-7 sm:pt-7">
+      <main className="mx-auto w-full max-w-[1392px] min-w-0 flex-1 px-3 pb-10 pt-6 sm:px-[4vw] sm:pt-8 xl:pt-10">
         {children}
       </main>
 

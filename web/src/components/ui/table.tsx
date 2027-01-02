@@ -102,7 +102,7 @@ export function TR({
         "transition-colors",
         onSelect &&
           "cursor-pointer hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-        selected && "bg-primary/[0.09]",
+        selected && "bg-sunk",
         className,
       )}
       {...props}
@@ -160,8 +160,7 @@ export function TableEmpty({ colSpan, children }: { colSpan: number; children: R
 }
 
 /**
- * The gestures at a row's end: shown on hover or focus, keeping their room when hidden so the
- * columns never move. `always` holds the list's own gesture — copying a link, where copying is
+ * The gestures at a row's end: visible with or without a pointer. `always` holds the list's own gesture — copying a link, where copying is
  * what the list is for — in sight.
  */
 export function RowGestures({
@@ -175,7 +174,7 @@ export function RowGestures({
 }) {
   return (
     <span className={cn("flex items-center justify-end gap-0.5", className)}>
-      <span className="flex items-center gap-0.5 opacity-0 transition-opacity focus-within:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100">
+      <span className="flex items-center gap-0.5 text-muted-foreground transition-colors group-focus-within:text-foreground group-hover:text-foreground">
         {children}
       </span>
       {always}

@@ -198,14 +198,14 @@ export function ConceptPicker({
             const colour = colours.get(domain);
             return (
               <div key={domain} className="border-b border-border last:border-b-0">
-                <div className="sticky top-0 z-10 flex items-center gap-2 bg-muted/85 px-2 py-1.5 backdrop-blur">
+                <div className="sticky top-0 z-10 flex items-center gap-2 bg-muted px-2 py-1.5">
                   <button
                     type="button"
                     onClick={() =>
                       setOverride((current) => ({ ...current, [domain]: !open }))
                     }
                     aria-expanded={open}
-                    className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
+                    className="flex min-h-8 min-w-0 flex-1 items-center gap-1.5 text-left"
                   >
                     <ChevronRight
                       className={cn(
@@ -217,7 +217,7 @@ export function ConceptPicker({
                       className="size-2 shrink-0 rounded-full"
                       style={{ background: colour }}
                     />
-                    <span className="truncate text-micro font-condensed uppercase text-muted-foreground">
+                    <span className="text-small font-semibold wrap-anywhere">
                       {domain}
                     </span>
                   </button>
@@ -251,6 +251,7 @@ export function ConceptPicker({
                           key={concept.name}
                           type="button"
                           disabled={disabled}
+                          aria-pressed={isSelected}
                           onClick={() => toggle(concept.name)}
                           title={
                             showExemplarCount
@@ -260,14 +261,14 @@ export function ConceptPicker({
                               : undefined
                           }
                           className={cn(
-                            "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-small transition-colors",
+                            "inline-flex min-h-9 max-w-full items-center gap-1.5 border px-2.5 py-1 text-small transition-colors",
                             isSelected
                               ? "border-ink bg-ink text-ink-foreground"
                               : "border-border bg-background hover:border-primary/50 hover:bg-accent",
                             disabled && "cursor-default opacity-70 hover:border-border hover:bg-background",
                           )}
                         >
-                          <span className="truncate">{concept.name}</span>
+                          <span className="text-left wrap-anywhere">{concept.name}</span>
                           {showExemplarCount ? (
                             zeroShot ? (
                               <span

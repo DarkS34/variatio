@@ -59,7 +59,7 @@ export function DecisionField({
       <div className="flex items-baseline gap-2">
         <span className="font-mono text-small text-muted-foreground">{name}</span>
         {label ? (
-          <span className="min-w-0 truncate text-small text-muted-foreground/70">{label}</span>
+          <span className="min-w-0 truncate text-small text-muted-foreground">{label}</span>
         ) : null}
       </div>
 

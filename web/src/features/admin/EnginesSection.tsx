@@ -76,7 +76,7 @@ export function EnginesSection() {
                   <TR key={engine.name} className="h-11">
                     <TD className="max-w-0">
                       <span className="flex items-center gap-2">
-                        <span className="truncate font-mono">{engine.name}</span>
+                        <span className="break-all font-mono">{engine.name}</span>
                         {kind ? (
                           <span className="truncate text-muted-foreground">{t(kind.title)}</span>
                         ) : null}

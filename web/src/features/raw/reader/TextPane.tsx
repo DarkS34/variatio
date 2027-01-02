@@ -84,7 +84,7 @@ export function TextPane({
       role="region"
       aria-label={t("doc.view.text")}
       tabIndex={0}
-      className={cn("well thin-scroll rows min-h-0 overflow-y-auto px-4 py-4", className)}
+      className={cn("thin-scroll rows min-h-0 overflow-y-auto border bg-card p-3 sm:p-5", className)}
     >
       {pages.map((page) => (
         <PageBlock
@@ -146,7 +146,7 @@ function PageBlock({
   );
 
   return (
-    <section ref={attach} aria-labelledby={titleId} className="group space-y-2">
+    <section ref={attach} aria-labelledby={titleId} className="group space-y-3 wrap-anywhere">
       <header className="flex min-h-7 items-center gap-2">
         <h3 id={titleId} className="text-micro font-condensed uppercase text-muted-foreground nums">
           {t("doc.pageNumber", { n: page.index })}

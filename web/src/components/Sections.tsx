@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { useActiveStrip } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -65,16 +66,17 @@ export function Sections({
   after?: ReactNode;
   children: ReactNode;
 }) {
+  const strip = useActiveStrip<HTMLUListElement>(value);
   return (
-    <div className="grid items-start gap-7 lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[17rem_minmax(0,1fr)]">
       {/* Cleared of the sticky header, which takes a second row of navigation below `xl`. */}
       <div className="min-w-0 space-y-3 lg:sticky lg:top-40 xl:top-24">
         {before}
         <nav
           aria-label={label}
-          className="surface p-2 lg:max-h-[calc(100dvh-11.5rem)] lg:overflow-y-auto xl:max-h-[calc(100dvh-7.5rem)]"
+          className="surface p-2"
         >
-          <ul className="flex gap-1 overflow-x-auto [scrollbar-width:none] lg:flex-col lg:overflow-visible [&::-webkit-scrollbar]:hidden">
+          <ul ref={strip} className="thin-scroll flex gap-1 overflow-x-auto lg:max-h-[max(10rem,calc(100dvh-18rem))] lg:flex-col lg:overflow-y-auto">
             {items.map((item) => (
               <li key={item.key} className="flex shrink-0 lg:block lg:shrink">
                 {item.separated ? (
@@ -120,9 +122,9 @@ function SectionRow({
       aria-current={current ? "true" : undefined}
       onClick={() => onChange(item.key)}
       className={cn(
-        "flex w-full items-start gap-2.5 rounded-inner px-3 py-2.5 text-left transition-colors",
+        "flex w-full items-start gap-2.5 border-b-2 lg:border-b-0 lg:border-l-2 px-3 py-2.5 text-left transition-colors",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-        current ? "bg-sunk" : "hover:bg-accent",
+        current ? "border-attention bg-sunk" : "border-transparent hover:bg-accent",
       )}
     >
       {item.mark ? (
@@ -130,7 +132,7 @@ function SectionRow({
           aria-hidden
           className={cn(
             "flex h-6 w-5 shrink-0 items-center justify-center",
-            current ? "text-foreground" : "text-muted-foreground",
+            current ? "text-attention" : "text-muted-foreground",
           )}
         >
           {item.mark}
@@ -140,7 +142,7 @@ function SectionRow({
         <span
           className={cn(
             "block whitespace-nowrap text-body font-medium lg:truncate",
-            current ? "text-foreground" : "text-muted-foreground",
+            current ? "text-attention" : "text-muted-foreground",
           )}
         >
           {item.label}
@@ -194,7 +196,7 @@ export function SectionHeader({
           </h2>
           {hint}
         </div>
-        {action ? <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div> : null}
+        {action ? <div className="flex min-w-0 max-w-full shrink-0 flex-wrap items-center gap-2">{action}</div> : null}
       </div>
       {description ? <p className="text-small text-muted-foreground">{description}</p> : null}
     </div>

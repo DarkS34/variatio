@@ -268,7 +268,7 @@ function ConceptDetail({
                     aria-label={t("kg.removeEdge", { name: target })}
                     title={t("kg.removeEdge", { name: target })}
                     onClick={() => run(() => api.removeEdge(verb, concept.name, target))}
-                    className="shrink-0 rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:text-destructive focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100"
+                    className="grid size-8 shrink-0 place-items-center text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
                   >
                     <Trash2 className="size-3.5" />
                   </button>
@@ -472,7 +472,10 @@ function GraphExplorer({ reading = false }: { reading?: boolean }) {
   const flowCard = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (selected) flowCard.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (selected) flowCard.current?.scrollIntoView({
+      block: "nearest",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
   }, [selected]);
 
   const refresh = () => {
@@ -597,7 +600,7 @@ function GraphExplorer({ reading = false }: { reading?: boolean }) {
           <div className="flex flex-wrap items-center gap-2 px-5 pb-3 pt-4">
             {/* The line takes the width the controls leave and breaks inside itself: at its
                 full length it sent the search to a line of its own. */}
-            <span className="min-w-64 flex-1 basis-0 text-micro font-condensed uppercase text-muted-foreground">
+            <span className="min-w-0 flex-1 basis-64 text-small text-muted-foreground">
               {reading
                 ? plural("outline.conceptCount", totals.concepts)
                 : t("kg.outlineHeader", {
@@ -616,7 +619,7 @@ function GraphExplorer({ reading = false }: { reading?: boolean }) {
             </span>
             <SearchInput
               compact
-              className="min-w-56 flex-1 sm:w-auto sm:flex-none"
+              className="min-w-0 flex-1 basis-56 sm:w-56 sm:flex-none"
               aria-label={t("kg.search")}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -718,7 +721,7 @@ function GraphExplorer({ reading = false }: { reading?: boolean }) {
           <div className="min-h-0 flex-1 px-4">{canvas(true)}</div>
 
           {/* A stroke, not a dot: it is the colour of an edge on the canvas, not of a node. */}
-          <div className="flex flex-wrap gap-1.5 px-4 pb-4 pt-3">
+          <div className="thin-scroll flex max-h-36 flex-wrap gap-1.5 overflow-y-auto p-3">
             {graph.data.relations.map((relation, index) => {
               const hidden = hiddenRelations.has(index);
               return (
@@ -736,8 +739,8 @@ function GraphExplorer({ reading = false }: { reading?: boolean }) {
                     })
                   }
                   className={cn(
-                    "flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-border px-2 py-0.5 text-left text-small transition-colors hover:bg-accent",
-                    hidden && "opacity-45",
+                    "flex min-h-8 min-w-0 max-w-full items-center gap-1.5 px-2 py-1 text-left text-small transition-colors hover:bg-accent",
+                    hidden ? "text-muted-foreground" : "bg-sunk",
                   )}
                 >
                   <span

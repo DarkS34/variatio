@@ -103,14 +103,14 @@ export function EndCourseDialog({ workspace, onClose }: { workspace: AdminWorksp
               );
             })}
           </div>
-          <p className="text-small text-muted-foreground">{t("class.end.both")}</p>
+          <p className="text-small font-medium text-destructive">{t("class.end.both")}</p>
         </div>
         <div className="space-y-1">
           {/* The name in its own case: the label is set in capitals, and what is compared is
               the name as it is written. */}
           <Label htmlFor="admin-end-confirm">
             {t("class.end.typeName")}{" "}
-            <span className="font-medium normal-case tracking-normal">«{subject}»</span>
+            <span className="break-words font-medium normal-case tracking-normal">«{subject}»</span>
           </Label>
           <Input
             id="admin-end-confirm"

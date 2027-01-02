@@ -68,7 +68,7 @@ const ROWS: { fieldKey: Key; naive: boolean | Key; rag: boolean | Key; system: b
 function Cell({ value }: { value: boolean | Key }) {
   const { t } = useT();
   if (value === true) return <span className="text-settled">{t("fair.yes")}</span>;
-  if (value === false) return <span className="text-muted-foreground/50">{t("fair.no")}</span>;
+  if (value === false) return <span className="text-muted-foreground">{t("fair.no")}</span>;
   return <span className="text-muted-foreground">{t(value)}</span>;
 }
 
@@ -84,7 +84,7 @@ export function FairnessTable({ className }: { className?: string }) {
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
-        className="flex items-center gap-2 py-1 text-left text-small font-medium text-muted-foreground transition-colors hover:text-foreground"
+        className="flex min-h-11 items-center gap-2 py-1 text-left text-small font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
         <ChevronRight className={cn("size-3.5 transition-transform", open && "rotate-90")} />
         {t("fair.title")}
@@ -119,7 +119,7 @@ export function FairnessTable({ className }: { className?: string }) {
               ))}
             </TBody>
           </Table>
-          <p className="px-3 py-2 text-[12px] leading-relaxed text-muted-foreground">
+          <p className="px-3 py-2 text-small leading-relaxed text-muted-foreground">
             {t("fair.footnote")}
           </p>
         </div>

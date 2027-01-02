@@ -22,7 +22,7 @@ export function EmptyState({
   children?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-border p-12 text-center">
+    <div className="flex flex-col items-center gap-3 surface px-5 py-8 sm:p-12 text-center">
       {icon ? <div className="text-muted-foreground [&_svg]:size-8">{icon}</div> : null}
       <Title className="font-display font-expanded text-title">{title}</Title>
       {children ? <div className="max-w-md text-muted-foreground">{children}</div> : null}

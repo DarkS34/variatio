@@ -458,7 +458,7 @@ function ItemRow({
             </TD>
           </Correction>
         )}
-        <TD className="min-w-0 py-2 pl-2 pr-3">
+        <TD className="min-w-0 wrap-anywhere py-2 pl-2 pr-3">
           {/* The id rides above the statement instead of holding a column of its own: it is
               how you name an item when talking about it, not something anybody scans down.
               Beside it, where the exercise came from when a person put it there; collected
@@ -487,7 +487,7 @@ function ItemRow({
             {open ? text : truncate(text, 200)}
           </button>
           {open && hasDetail ? (
-            <div className="mt-3 space-y-3">
+            <div className="mt-3 animate-fade-in space-y-3">
               {secondaryFields.map((field) =>
                 isEmptyField(item[field]) ? null : (
                   <FieldBlock key={field} field={field} value={item[field]} />
@@ -573,13 +573,13 @@ function ItemRow({
         <TD className="whitespace-nowrap py-2 pr-3 text-right">
           <div className="inline-flex">
             {/* What the class sees and the star are no correction of the bank: they are in
-                either moment of the stage. The eye on hover; the star always once it is on,
+                either moment of the stage. Keep the eye and the star visible for touch,
                 since a favourite says so down the column. */}
             {onVisibility ? (
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+                className="text-muted-foreground transition-colors group-hover:text-foreground group-focus-within:text-foreground"
                 onClick={onVisibility}
                 title={t("bank.visibility.change", { id: item.id })}
                 aria-label={t("bank.visibility.change", { id: item.id })}
@@ -594,7 +594,7 @@ function ItemRow({
                 className={cn(
                   item.favourite
                     ? "text-primary"
-                    : "opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100",
+                    : "text-muted-foreground transition-colors group-hover:text-foreground group-focus-within:text-foreground",
                 )}
                 onClick={onStar}
                 aria-pressed={Boolean(item.favourite)}
@@ -604,12 +604,7 @@ function ItemRow({
                 <Star fill={item.favourite ? "currentColor" : "none"} />
               </Button>
             ) : null}
-            {/* The chevron is always drawn and the delete is not. Per-row chrome repeated
-                forty times is furniture — true of the bin, false of this: opening a row is
-                how the rest of an exercise is read, which is the task of the whole step, and
-                a control that exists only under a pointer cannot be found at all on a touch
-                screen. `--muted-foreground` at rest and full ink on hover, so a column of
-                forty still reads as chrome. */}
+            {/* The chevron opens details without entering correction mode. */}
             {hasDetail ? (
               <Button
                 variant="ghost"
@@ -617,7 +612,7 @@ function ItemRow({
                 className="text-muted-foreground hover:text-foreground"
                 onClick={() => setOpen((value) => !value)}
                 aria-expanded={open}
-                aria-label={t("bank.detail")}
+                aria-label={`${t("bank.detail")} · ${item.id}`}
               >
                 <ChevronRight className={cn("transition-transform", open && "rotate-90")} />
               </Button>
@@ -626,11 +621,11 @@ function ItemRow({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+                className="text-muted-foreground transition-colors group-hover:text-foreground group-focus-within:text-foreground"
                 onClick={onDelete}
                 disabled={locked}
                 title={locked ? t(lockedHint) : t("bank.delete")}
-                aria-label={t("bank.delete")}
+                aria-label={`${t("bank.delete")} · ${item.id}`}
               >
                 <Trash2 />
               </Button>
@@ -1104,7 +1099,7 @@ export function BankPart({
               />
             ) : null}
             <SearchInput
-              className="min-w-56 flex-1"
+              className="min-w-0 flex-1 basis-56"
               aria-label={t("bank.search")}
               value={query}
               onChange={(event) => {
@@ -1121,7 +1116,7 @@ export function BankPart({
                   setItemType(event.target.value);
                   setPage(1);
                 }}
-                className="max-w-56"
+                className="w-full sm:max-w-56"
               >
                 <option value="">{t("bank.allModalities")}</option>
                 {itemTypes.map((type) => (
@@ -1138,7 +1133,7 @@ export function BankPart({
                 setSource(event.target.value);
                 setPage(1);
               }}
-              className="max-w-48"
+              className="w-full sm:max-w-56"
             >
               <option value="">{t("bank.allSources")}</option>
               {origins ? (
@@ -1181,7 +1176,7 @@ export function BankPart({
                   setDifficulty(event.target.value);
                   setPage(1);
                 }}
-                className="max-w-48"
+                className="w-full sm:max-w-56"
               >
                 <option value="">{t("bank.allDifficulties")}</option>
                 {rungs.map((rung) => (
@@ -1196,6 +1191,7 @@ export function BankPart({
                 the row rather than as a dropdown that lost its label. */}
             <Button
               variant={untagged === true ? "default" : "outline"}
+              aria-pressed={untagged === true}
               onClick={() => {
                 setUntagged(untagged === true ? undefined : true);
                 setPage(1);
@@ -1228,7 +1224,7 @@ export function BankPart({
                   two screens to the right. Fixed, the columns are the header's widths, the
                   statement takes what is left, and the `<pre>` scrolls inside its own cell
                   as it was always meant to. */}
-              <Table minWidth="48rem" className="table-fixed">
+              <Table minWidth={`${40 + (manyTypes ? 15 : 0) + (difficultyField ? 8 : 0) + (marks ? 9 : 5)}rem`} className="table-fixed">
                 <THead>
                   <TR>
                     {marks ? (
@@ -1249,10 +1245,10 @@ export function BankPart({
                     {manyTypes ? <TH className="w-60">{t("bank.column.modality")}</TH> : null}
                     <TH className="w-72">{t("bank.column.concepts")}</TH>
                     {difficultyField ? (
-                      <TH className="w-28">{t("bank.column.difficulty")}</TH>
+                      <TH className="w-32">{t("bank.column.difficulty")}</TH>
                     ) : null}
                     {/* The eye and the star join the chevron and the bin where the marks exist. */}
-                    <TH className={marks ? "w-32" : "w-20"} />
+                    <TH className={marks ? "w-36" : "w-20"} />
                   </TR>
                 </THead>
                 <TBody>

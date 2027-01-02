@@ -468,7 +468,7 @@ function Vram({ running, total }: { running: RunningModel[]; total: number }) {
       </p>
       {total > 0 ? (
         <div
-          className="flex h-1.5 gap-0.5"
+          className="flex h-2 gap-0.5"
           role="img"
           aria-label={t("eng.vram.inUse", { size: bytes(total) })}
         >
@@ -692,7 +692,7 @@ function ContextsCard({ engine, overview }: { engine: AdminEngine; overview: Adm
         {engine.contexts.length > 0 ? (
           <ul className="rows text-small rows-tight">
             {engine.contexts.map((slug) => (
-              <li key={slug} className="group flex items-center justify-between gap-2">
+              <li key={slug} className="group flex flex-wrap items-center justify-between gap-2">
                 <span>
                   {names.get(slug) ?? slug}
                   <span className="ml-2 font-mono text-small text-muted-foreground">{slug}</span>

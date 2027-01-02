@@ -247,7 +247,12 @@ export function EngineSaveBar({ config }: { config: EngineSettings }) {
       ) : null}
       <DiffSummary settings={config.payload?.settings ?? []} draft={config.draft} />
       <FormError error={config.save.error} />
-      <div className="sticky bottom-3 flex items-center gap-2 rounded-inner bg-popover p-3 shadow-overlay">
+      <div
+        className={cn(
+          "flex flex-wrap items-center gap-2",
+          config.dirty && "sticky bottom-3 z-10 bg-popover p-3 shadow-overlay",
+        )}
+      >
         <Button
           disabled={!config.dirty || config.save.isPending}
           onClick={() => config.save.mutate()}
@@ -259,7 +264,7 @@ export function EngineSaveBar({ config }: { config: EngineSettings }) {
           {t("common.discard")}
         </Button>
         {config.dirty ? (
-          <span className="text-small text-muted-foreground">
+          <span role="status" className="text-small text-muted-foreground">
             {plural("cfg.unsaved", Object.keys(config.draft).length)}
           </span>
         ) : null}

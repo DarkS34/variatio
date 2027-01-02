@@ -28,8 +28,8 @@ import type { World } from "./world";
  * own query cache, a router that lives in memory, and its own toasts and confirmations, and
  * swaps three things of the client while it is on screen: the transport
  * (`lib/api.setTransport`), the run store's source (`runStore.drive`) and the tab's
- * workspace (`workspaceStore`). All three are put back when it leaves, and on `pagehide`
- * too, so a visitor who then logs in, or reloads, finds the client as it was. Nothing
+ * workspace (`workspaceStore`). All three are put back on unmount. Only the workspace
+ * is put back on `pagehide`, so a reload keeps the tab’s previous subject. Nothing
  * outside keeps a live query while it is mounted: `AuthGate` answers `/demo` before the
  * session is asked for.
  *
@@ -57,11 +57,11 @@ export function DemoFrame({ world, className }: { world: World; className?: stri
     // A reload while a demo was on screen skips every cleanup: the tab may still name the
     // demo's subject, which is nobody's.
     const before = workspaceStore.getSnapshot();
-    const restore = () => {
-      setTransport(null);
-      runStore.drive(false);
-      workspaceStore.set(before === world.slug ? null : before);
-    };
+    // pagehide can precede a final query, and a cached page can resume without
+    // remounting. Restore only the tab's selection; never expose demo queries
+    // to the live transport while the demo is still mounted.
+    const restoreWorkspace = () => workspaceStore.set(before === world.slug ? null : before);
+    const resumeWorkspace = () => workspaceStore.set(world.slug);
     // StrictMode runs this effect, its cleanup and the effect again over ONE world: the
     // cleanup stopped its clock, and a stopped world answers nothing.
     world.resume();
@@ -70,17 +70,21 @@ export function DemoFrame({ world, className }: { world: World; className?: stri
     workspaceStore.set(world.slug);
     runStore.drive(true);
     setTransport(transportFor(world));
-    window.addEventListener("pagehide", restore);
+    window.addEventListener("pagehide", restoreWorkspace);
+    window.addEventListener("pageshow", resumeWorkspace);
     // A change of the documents the application did not make — the bar's samples — is read
     // again at once, as the server's answer to the next question would be.
     const unsubscribe = world.subscribe(() => void client.invalidateQueries());
     setReady(true);
     return () => {
       unsubscribe();
-      window.removeEventListener("pagehide", restore);
-      restore();
+      window.removeEventListener("pagehide", restoreWorkspace);
+      window.removeEventListener("pageshow", resumeWorkspace);
       world.stop();
       client.clear();
+      restoreWorkspace();
+      runStore.drive(false);
+      setTransport(null);
     };
   }, [world, client]);
 

@@ -75,10 +75,10 @@ function ProposalCard({
   return (
     <article
       className={cn(
-        "surface flex h-full flex-col overflow-hidden",
+        "surface flex h-full min-w-0 flex-col overflow-hidden",
       )}
     >
-      <header className="flex items-center gap-2.5 border-b border-border px-3 py-2.5">
+      <header className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-2.5">
         <span className="flex size-8 shrink-0 items-center justify-center bg-muted font-mono text-heading text-muted-foreground">
           {letter}
         </span>
@@ -134,7 +134,7 @@ function ProposalCard({
           gives the evaluation a quality signal for BOTH cards instead of a score for one of
           them written by somebody who already knew which it was. */}
       {hasItem ? (
-        <footer className="flex gap-1 border-t border-border bg-muted p-2.5">
+        <footer className="flex flex-wrap gap-2 border-t border-border p-3">
           {instruments.triage.options.map((option) => (
             <button
               key={option.value}
@@ -147,12 +147,10 @@ function ProposalCard({
                 option: option.label,
               })}
               className={cn(
-                "rounded-md h-8 flex-1 border text-small font-medium transition-colors disabled:opacity-60",
+                "min-h-11 min-w-0 flex-1 basis-16 border px-1 text-small font-medium wrap-anywhere transition-colors disabled:opacity-60",
                 triage === option.value
                   ? "border-ink bg-ink text-ink-foreground"
-                  : answered
-                    ? "border-input bg-card hover:bg-accent/60"
-                    : "border-dashed border-attention bg-card text-attention hover:bg-accent/60",
+                  : "border-input bg-card hover:bg-accent/60",
               )}
             >
               {option.label}
@@ -239,7 +237,7 @@ export function ComparisonGrid({
           the shape of the task is visible, and inert until both are answered so the order
           is not a rule anybody has to be told. Forcing a pick between two bad ones turns
           noise into signal. */}
-      <div className="sticky bottom-3 z-10 space-y-3 rounded-inner bg-popover p-4 shadow-overlay">
+      <div className="bottom-3 z-10 space-y-3 bg-popover p-4 shadow-overlay sm:sticky">
         <div className="flex flex-wrap items-center gap-3">
           <p className="text-heading font-semibold">
             {t("grid.whichWouldYouUse")}
@@ -251,7 +249,7 @@ export function ComparisonGrid({
               </span>
             ) : null}
           </p>
-          <div className="ml-auto flex flex-wrap items-center gap-2">
+          <div className="ml-auto flex flex-wrap items-center gap-2 [&>button]:min-h-11">
             {positions.map((position) => (
               <Button
                 key={position.position}
@@ -276,7 +274,7 @@ export function ComparisonGrid({
               value={note}
               onChange={(event) => setNote(event.target.value)}
               placeholder={t("grid.whyPlaceholder")}
-              className="h-9 min-w-48 flex-1"
+              className="min-w-0 flex-1 basis-48"
             />
             <Button variant="ghost" disabled={pending} onClick={() => onChoose(null, note)}>
               {t("grid.noneConvinces")}
@@ -294,7 +292,7 @@ export function ComparisonGrid({
           disabled={pending}
           onClick={onDecline}
           title={instruments.decline.hint}
-          className="border-b border-input pb-px text-small text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60"
+          className="min-h-9 border-b border-input pb-px text-small text-muted-foreground transition-colors hover:text-foreground disabled:opacity-60"
         >
           {instruments.decline.label}
         </button>

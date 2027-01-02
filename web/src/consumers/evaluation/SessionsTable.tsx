@@ -146,7 +146,7 @@ export function SessionsTable({
                         concepts are different comparisons when one asked for a four-option
                         question and the other for a whole program. */}
                     <TD className="whitespace-nowrap px-3 py-2">
-                      <span className="rounded-md border border-border px-2 py-0.5 text-small">
+                      <span className="bg-sunk px-2 py-0.5 text-small">
                         {typeLabel(session.item_type)}
                       </span>
                     </TD>
@@ -161,7 +161,7 @@ export function SessionsTable({
                       ) : (
                         <span className="flex items-center gap-1.5">
                           <span
-                            className="flex size-5 items-center justify-center rounded font-mono text-[12px]"
+                            className="flex size-6 items-center justify-center font-mono text-small"
                             style={{
                               backgroundColor: meta?.colour,
                               color: "var(--background)",

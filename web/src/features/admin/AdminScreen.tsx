@@ -107,15 +107,13 @@ export function AdminScreen() {
   if (overview.isLoading) return <Skeleton className="h-96" />;
 
   return (
-    <div className="space-y-5">
+    <div className="flex min-w-0 flex-col gap-6 wrap-anywhere sm:gap-8 [&_:focus]:scroll-mb-36">
       {/* The door of the installation shares the title's line while it is open, and takes a
           line of its own, in red, while it is closed (`MaintenanceSwitch`). */}
       <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display font-expanded text-display">{t("admin.title")}</h1>
-            <InfoHint label={t("admin.whatIsThis")}>{t("admin.whatIsThis.body")}</InfoHint>
-          </div>
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <h1 className="font-display font-expanded text-display">{t("admin.title")}</h1>
+          <InfoHint label={t("admin.whatIsThis")}>{t("admin.whatIsThis.body")}</InfoHint>
         </div>
         <MaintenanceSwitch />
       </header>
@@ -132,7 +130,7 @@ export function AdminScreen() {
       )}
 
       {/* Cleared of the sticky header, which takes a second row of navigation below `xl`. */}
-      <div ref={tabs} className="scroll-mt-44 xl:scroll-mt-24">
+      <div ref={tabs} className="min-w-0 scroll-mt-44 xl:scroll-mt-24">
         <Tabs
           items={[
             { value: "motor", label: t("admin.tab.engine") },

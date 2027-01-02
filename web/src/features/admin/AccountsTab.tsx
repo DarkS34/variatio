@@ -371,12 +371,12 @@ function AccountRows({
   const locked = account.locked_seconds > 0;
   return (
     <>
-      <TR joined={expanded} className="group">
+      <TR joined={expanded} className={cn("group", expanded && "bg-sunk")}>
         <TD className="py-3 align-top">
           {/* The person as every list writes one: the name first, the username after it in
               the code face (user's request, 2026-10-07; this table led with the username). */}
           <span className="flex flex-wrap items-center gap-1.5">
-            <span className="truncate text-body font-medium">{account.name || account.username}</span>
+            <span className="break-words text-body font-medium">{account.name || account.username}</span>
             {/* Only where the table is not the administrators' own: a deactivated one. */}
             {account.is_admin && account.disabled ? (
               <Badge variant="secondary">{t("acc.badge.admin")}</Badge>
@@ -406,7 +406,14 @@ function AccountRows({
               server refuses both anyway; not offering them avoids a surprise 409. */}
           <RowGestures
             always={
-              <Button variant="ghost" size="sm" className="h-7" aria-expanded={expanded} onClick={onToggle}>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="min-h-8 text-attention"
+                aria-expanded={expanded}
+                aria-controls={expanded ? `account-controls-${account.id}` : undefined}
+                onClick={onToggle}
+              >
                 {t("acc.manage")}
                 <ChevronDown className={cn("transition-transform", expanded && "rotate-180")} />
               </Button>
@@ -438,7 +445,10 @@ function AccountRows({
       {expanded ? (
         <TR>
           <TD colSpan={4} className="pb-4 pt-0">
-            <div className="well grid gap-x-8 gap-y-5 p-4 lg:grid-cols-2">
+            <div
+              id={`account-controls-${account.id}`}
+              className="well grid animate-fade-in gap-x-8 gap-y-5 p-4 lg:grid-cols-2"
+            >
               <div className="space-y-3">
                 <h4 className="text-micro font-condensed uppercase text-muted-foreground">
                   {t("acc.col.subjects")}
@@ -662,7 +672,7 @@ function AccountControls({ account, self }: { account: AdminAccount; self: boole
           <span className="text-small">{t("acc.engine")}:</span>
           <Select
             value={account.engine ?? ""}
-            className="w-auto min-w-48"
+            className="w-auto min-w-48 max-w-full"
             aria-label={t("acc.engine.of", { username: account.username })}
             disabled={setEngine.isPending}
             onChange={(event) => changeEngine(event.target.value || null)}

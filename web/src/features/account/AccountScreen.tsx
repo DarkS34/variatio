@@ -84,7 +84,7 @@ export function AccountScreen({ tab }: { tab: AccountTab }) {
           <InfoHint label={t("account.whatIsHere")}>{t("account.whatIsHere.body")}</InfoHint>
         </div>
         <div className="flex flex-wrap items-center gap-2 pt-1.5">
-          <span className="font-mono text-body text-muted-foreground">{user.username}</span>
+          <span className="break-all font-mono text-body text-muted-foreground">{user.username}</span>
           {user.is_admin ? <Badge variant="secondary">{t("account.admin")}</Badge> : null}
         </div>
       </header>
@@ -234,7 +234,7 @@ function IdentityCard() {
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-1.5">
             <Label>{t("account.identity.username")}</Label>
-            <p className="rounded-md border border-dashed border-border px-3 py-2 font-mono text-body text-muted-foreground">
+            <p className="break-all bg-sunk px-3 py-2 font-mono text-body text-muted-foreground">
               {user.username}
             </p>
             <p className="text-small text-muted-foreground">

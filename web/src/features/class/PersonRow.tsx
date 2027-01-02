@@ -23,12 +23,12 @@ import { cn } from "@/lib/utils";
  *
  * A row is one line of 44 px: the box (where there is one), the name and its badges, the
  * username, how and when the person came in, and the row's gestures as small icons, shown on
- * hover or focus, in a column that keeps its width whatever the row holds.
+ * hover, focus or touch, in a column that keeps its width whatever the row holds.
  */
 export const PEOPLE_COLUMNS = {
   how: "hidden w-52 md:table-cell",
   since: "hidden w-40 sm:table-cell",
-  gestures: "w-28",
+  gestures: "w-32",
 } as const;
 
 export function PeopleTable({
@@ -49,7 +49,7 @@ export function PeopleTable({
   children: ReactNode;
 }) {
   return (
-    <Table aria-label={label} minWidth="0" className="table-fixed">
+    <Table aria-label={label} minWidth="18rem" className="table-fixed">
       <THead>
         <tr>
           {tick ? (
@@ -63,7 +63,14 @@ export function PeopleTable({
             </TH>
           ) : null}
           <TH>
-            {bulk ? <TableBulk count={bulk.count}>{bulk.gestures}</TableBulk> : captions.name}
+            {bulk ? (
+              <>
+                <span className="sm:hidden">{bulk.count}</span>
+                <span className="hidden sm:block">
+                  <TableBulk count={bulk.count}>{bulk.gestures}</TableBulk>
+                </span>
+              </>
+            ) : captions.name}
           </TH>
           <TH className={PEOPLE_COLUMNS.how}>{captions.how}</TH>
           <TH className={PEOPLE_COLUMNS.since}>{captions.since}</TH>
@@ -71,13 +78,20 @@ export function PeopleTable({
             <span className="sr-only">{label}</span>
           </TH>
         </tr>
+        {bulk ? (
+          <tr className="sm:hidden">
+            <TD colSpan={tick ? 3 : 2}>
+              <span className="flex flex-wrap gap-x-2 gap-y-5 py-2">{bulk.gestures}</span>
+            </TD>
+          </tr>
+        ) : null}
       </THead>
       <TBody>{children}</TBody>
     </Table>
   );
 }
 
-/** One person on one line; see `PeopleTable`. */
+/** Allow each name and badge to wrap without pushing the row actions off screen. */
 export function PersonRow({
   member,
   badges,
@@ -99,7 +113,7 @@ export function PersonRow({
     .filter(Boolean)
     .join(" ");
   return (
-    <TR className="group h-11">
+    <TR className={cn("group h-11", tick?.checked && "bg-sunk")}>
       {tick ? (
         <TD className="pr-0">
           <Checkbox
@@ -109,7 +123,7 @@ export function PersonRow({
           />
         </TD>
       ) : null}
-      <TD>
+      <TD className="[&>span]:flex-wrap [&>span]:gap-1 [&>span>span]:max-w-full [&>span>span]:whitespace-normal [&>span>span]:break-words">
         <PersonName name={member.name} username={member.username} muted={paused} badges={badges} />
       </TD>
       <TD className={cn(PEOPLE_COLUMNS.how, "truncate text-muted-foreground")} title={how || undefined}>

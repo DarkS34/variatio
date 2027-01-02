@@ -26,16 +26,16 @@ export function AuthLayout({
   wide?: boolean;
 }) {
   return (
-    <div className="flex min-h-full items-center justify-center px-4 py-12">
+    <div className="flex min-h-full items-center justify-center px-4 py-8 sm:py-16">
       <div className={cn("w-full", wide ? "max-w-md" : "max-w-sm")}>
         <Lockup className="mb-6" />
 
-        <Card className="p-6">
-          <h1 className="text-title">{title}</h1>
+        <Card className="p-5 sm:p-8">
+          <h1 className="font-display font-expanded text-title">{title}</h1>
           {description ? (
             <p className="mt-1 text-body text-muted-foreground">{description}</p>
           ) : null}
-          <div className="mt-5">{children}</div>
+          <div className="mt-6">{children}</div>
         </Card>
 
         {footer ? <div className="mt-4 text-center text-body">{footer}</div> : null}

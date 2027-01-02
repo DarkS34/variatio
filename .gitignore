@@ -1,11 +1,9 @@
-.claude
-.vscode/
-
 __pycache__
 .venv
 .env
 /raw*
 /logs/
+/specs/
 
 web/node_modules
 web/dist

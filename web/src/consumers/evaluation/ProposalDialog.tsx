@@ -139,7 +139,7 @@ export function ProposalDialog({
                     option: option.label,
                   })}
                   className={cn(
-                    "rounded-md h-9 min-w-28 border px-4 text-body font-medium transition-colors disabled:opacity-60",
+                    "min-h-11 min-w-24 flex-1 border px-3 text-body font-medium transition-colors disabled:opacity-60",
                     answer === option.value
                       ? "border-ink bg-ink text-ink-foreground"
                       : answered
@@ -199,7 +199,7 @@ export function ProposalDialog({
           <CircleSlash className="size-5 text-muted-foreground/60" />
           <p className="max-w-64 text-body text-muted-foreground">{t("grid.noValidItem")}</p>
           {session.revealed && position.error ? (
-            <p className="max-w-72 text-small text-muted-foreground/80">{position.error}</p>
+            <p className="max-w-72 text-small text-muted-foreground">{position.error}</p>
           ) : null}
         </div>
       )}

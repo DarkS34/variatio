@@ -144,7 +144,7 @@ export function Composer({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-7 px-2"
+                  className="min-h-9 px-2"
                   aria-haspopup="dialog"
                   aria-expanded={Boolean(picking)}
                   disabled={disabled}
@@ -176,7 +176,7 @@ export function Composer({
             // above). The stylesheet's floor rule for a bare textarea is unlayered, so no
             // utility switches it off and it drew a second frame inside.
             style={{ outline: "none" }}
-            className="thin-scroll min-h-9 flex-1 resize-none overflow-y-auto bg-transparent px-2 py-1.5 text-body leading-relaxed placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+            className="thin-scroll min-h-11 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent px-2 py-2 text-body leading-relaxed placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
           />
           {suggestion && !disabled ? (
             <button
@@ -184,7 +184,7 @@ export function Composer({
               onClick={accept}
               title={t("tutor.composer.useSuggestion", { text: suggestion })}
               aria-label={t("tutor.composer.useSuggestion", { text: suggestion })}
-              className="mb-1.5 shrink-0 rounded-sm border border-border px-1.5 py-0.5 font-mono text-small text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="mb-1 min-h-9 shrink-0 border border-border px-1.5 py-0.5 font-mono text-small text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               {t("tutor.composer.tab")}
             </button>
@@ -192,7 +192,7 @@ export function Composer({
           <Button
             variant="attention"
             size="icon"
-            className="shrink-0"
+            className="size-11 shrink-0"
             aria-label={t("tutor.composer.send")}
             title={t("tutor.composer.send")}
             disabled={!canSend}

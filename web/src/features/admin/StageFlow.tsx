@@ -157,7 +157,7 @@ function SamplingFields({ phase, ctx }: { phase: ReasoningPhase; ctx: FlowContex
   return (
     <fieldset className="space-y-1.5">
       <legend className="text-micro text-muted-foreground">{t("cfg.sampling.title")}</legend>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-3">
         {PARAMS.map((param, index) => {
           const setting = settings[index];
           if (!setting) return null;
@@ -226,7 +226,7 @@ function SamplingField({
           const num = setting.kind === "int" ? Number.parseInt(raw, 10) : Number(raw);
           if (!Number.isNaN(num)) ctx.onChange(setting.key, num);
         }}
-        className={cn("h-8", pending && "border-attention ring-1 ring-attention")}
+        className={cn("min-h-9", pending && "border-attention ring-1 ring-attention")}
       />
     </div>
   );

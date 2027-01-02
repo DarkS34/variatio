@@ -52,7 +52,7 @@ function Exemplar({
         />
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-1.5">
-            <span className="font-mono text-[12px] text-muted-foreground">{exemplar.id}</span>
+            <span className="font-mono text-small text-muted-foreground">{exemplar.id}</span>
             {showType ? (
               <Badge variant="outline">{typeLabel(profile, typeKeyOf(profile, item), t)}</Badge>
             ) : null}
@@ -131,7 +131,7 @@ export function FewShotPanel({
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex w-full items-center gap-2 px-3 py-2 text-left text-small font-medium text-muted-foreground transition-colors hover:text-foreground"
+        className="flex min-h-11 w-full items-center gap-2 px-3 py-2 text-left text-small font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
         <ChevronRight className={cn("size-3.5 transition-transform", open && "rotate-90")} />
         <BookOpenText className="size-3.5" />
@@ -142,7 +142,7 @@ export function FewShotPanel({
       </button>
 
       {open ? (
-        <div className="space-y-1.5 border-t border-border p-2.5">
+        <div className="animate-fade-in space-y-1.5 border-t border-border p-2.5">
           {exemplars.length === 0 ? (
             <p className="text-small text-attention">
               {t("fewshot.none")}

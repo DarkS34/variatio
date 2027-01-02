@@ -50,7 +50,16 @@ export function AccountMenu() {
   };
 
   return (
-    <div className="relative" ref={holder}>
+    <div
+      className="relative"
+      ref={holder}
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !open) return;
+        event.stopPropagation();
+        setOpen(false);
+        holder.current?.querySelector("button")?.focus();
+      }}
+    >
       {/* Who is logged in, said rather than implied: the pill carries the username beside
           the mark, and what makes it stand out is WEIGHT AND GROUND rather than a colour —
           the palette's rule that colour is evidence and structure is achromatic.
@@ -66,11 +75,11 @@ export function AccountMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         className={cn(
-          "flex h-8 max-w-44 items-center gap-1.5 rounded-full border border-transparent bg-sunk py-0 pl-0.5 pr-0.5 text-body font-medium text-foreground transition-colors hover:bg-accent sm:pr-3",
+          "flex h-11 max-w-44 items-center gap-1.5 py-0 pl-0.5 pr-0.5 text-body font-medium text-foreground transition-colors hover:bg-accent sm:pr-3",
           open && "bg-accent ring-2 ring-ring",
         )}
       >
-        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-ink text-ink-foreground">
+        <span className="flex size-9 shrink-0 items-center justify-center bg-sunk text-foreground">
           <UserRound aria-hidden className="size-4" />
         </span>
         <span className="hidden truncate sm:block">{user.username}</span>
@@ -79,7 +88,7 @@ export function AccountMenu() {
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 top-11 z-40 w-64 overflow-hidden rounded-inner bg-popover text-popover-foreground shadow-overlay"
+          className="absolute right-0 top-11 z-40 w-64 max-w-[calc(100vw-2rem)] max-h-[70dvh] overflow-y-auto border rounded-inner bg-popover text-popover-foreground shadow-overlay"
         >
           <div className="p-3">
             <p className="truncate text-body font-medium">{user.name}</p>
@@ -202,13 +211,13 @@ function ThemeRow() {
               title={t(theme.label)}
               onClick={() => themeStore.set(theme.value)}
               className={cn(
-                "flex size-7 items-center justify-center rounded transition-colors",
+                "pressable flex size-9 items-center justify-center",
                 on
-                  ? "bg-ink text-ink-foreground"
+                  ? "bg-attention-fill text-attention-fill-foreground"
                   : "text-muted-foreground hover:bg-accent",
               )}
             >
-              {theme.icon}
+              <span key={String(on)} className="icon-in">{theme.icon}</span>
             </button>
           );
         })}
@@ -234,7 +243,7 @@ function MenuItem({
       role="menuitem"
       onClick={onClick}
       className={cn(
-        "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-body transition-colors",
+        "flex min-h-11 w-full items-center gap-2 px-2 py-1.5 text-left text-body transition-colors",
         admin
           ? "bg-[color-mix(in_oklab,var(--destructive)_10%,var(--card))] text-destructive hover:bg-[color-mix(in_oklab,var(--destructive)_18%,var(--card))]"
           : "hover:bg-accent",

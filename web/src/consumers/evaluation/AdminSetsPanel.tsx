@@ -265,7 +265,7 @@ function SetRow({
         disabled={Boolean(holder)}
         label={t("sets.assignAria", { concepts: set.concepts.join(", ") })}
       />
-      <span className="min-w-48 flex-1">
+      <span className="min-w-0 basis-full sm:min-w-48 sm:flex-1">
         <span className="block text-body font-medium">
           {set.concepts.join(", ") || t("sets.noConcepts")}
         </span>
@@ -559,7 +559,7 @@ function Step({
 }) {
   return (
     <section className="space-y-2">
-      <div className="flex items-center gap-2.5">
+      <div className="flex flex-wrap items-center gap-2.5">
         <span
           className={cn(
             "flex size-6 shrink-0 items-center justify-center rounded-full text-small font-semibold nums",

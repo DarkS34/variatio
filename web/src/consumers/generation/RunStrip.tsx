@@ -58,12 +58,12 @@ export function RunStrip({
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5">
         <span className="relative flex size-2 shrink-0">
           {running ? (
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60" />
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-attention-fill opacity-60 motion-reduce:animate-none" />
           ) : null}
           <span
             className={cn(
               "relative inline-flex size-2 rounded-full",
-              running ? "bg-primary" : "bg-muted-foreground",
+              running ? "bg-attention-fill" : "bg-muted-foreground",
             )}
           />
         </span>
@@ -71,7 +71,7 @@ export function RunStrip({
         <span className="font-medium">{run.job ? jobName(run.job.kind, t, run.job.label) : null}</span>
 
         {status ? (
-          <span className={cn("text-small font-medium", JOB_STATUS[status]?.tone)}>
+          <span role="status" className={cn("text-small font-medium", JOB_STATUS[status]?.tone)}>
             {JOB_STATUS[status] ? t(JOB_STATUS[status].labelKey) : status}
           </span>
         ) : null}
@@ -97,7 +97,7 @@ export function RunStrip({
           type="button"
           onClick={onToggle}
           aria-expanded={expanded}
-          className="flex items-center gap-1 text-small text-muted-foreground transition-colors hover:text-foreground"
+          className="flex min-h-9 items-center gap-1 px-2 text-small text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
           {t("run.detail")}
           <ChevronRight
@@ -154,7 +154,7 @@ export function RunStrip({
         </div>
       ) : null}
 
-      {expanded && children ? <div className="border-t border-border">{children}</div> : null}
+      {expanded && children ? <div className="animate-fade-in border-t border-border">{children}</div> : null}
     </div>
   );
 }

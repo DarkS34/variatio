@@ -75,7 +75,7 @@ export function ResetPassword({ token }: { token: string }) {
 
         <FormError error={reset.error} />
 
-        <Button type="submit" disabled={reset.isPending || mismatch}>
+        <Button variant="attention" size="lg" type="submit" disabled={reset.isPending || mismatch}>
           {reset.isPending ? <Spinner /> : null}
           {t("common.save")}
         </Button>

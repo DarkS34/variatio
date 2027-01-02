@@ -87,7 +87,7 @@ function ClassLinkRow({ link, name }: { link: AdminClassLink; name: string }) {
 
   return (
     <li className="group flex flex-wrap items-center gap-x-3 gap-y-1">
-      <div className="min-w-64 flex-1">
+      <div className="min-w-0 basis-full sm:min-w-64 sm:flex-1">
         <p className="flex flex-wrap items-center gap-1.5">
           <span className="font-medium">{name}</span>
           <span className="font-mono text-small text-muted-foreground">{link.workspace}</span>

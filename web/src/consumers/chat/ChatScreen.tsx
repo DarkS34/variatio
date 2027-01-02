@@ -62,7 +62,7 @@ export function ChatScreen() {
     <div className="space-y-5">
       <header className="space-y-1.5">
         <h1 className="font-display font-expanded text-display">{t("nav.chat")}</h1>
-        <p className="max-w-[74ch] text-body text-muted-foreground">{t("chat.lead")}</p>
+        <p className="max-w-[65ch] text-body text-muted-foreground">{t("chat.lead")}</p>
       </header>
 
       {offline ? (
@@ -71,7 +71,7 @@ export function ChatScreen() {
         </Alert>
       ) : null}
 
-      <div className="grid gap-7 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-6">
         <ChatList
           selected={selected}
           onSelect={(id) => {
@@ -113,7 +113,7 @@ function ChatList({ selected, onSelect }: { selected: string | null; onSelect: (
   };
 
   return (
-    <aside className="flex flex-col gap-3 lg:h-[max(24rem,calc(100dvh-18rem))]">
+    <aside className="flex min-w-0 flex-col gap-3 lg:h-[max(24rem,calc(100dvh-18rem))]">
       <Button className="w-full" variant={selected === null ? "default" : "outline"} onClick={() => onSelect(null)}>
         <MessageSquarePlus />
         {t("chat.new")}
@@ -127,7 +127,7 @@ function ChatList({ selected, onSelect }: { selected: string | null; onSelect: (
         <p className="px-1 text-small text-muted-foreground">{t("chat.list.empty")}</p>
       ) : null}
 
-      <ul className="thin-scroll min-h-0 flex-1 space-y-1 overflow-y-auto">
+      <ul className="thin-scroll max-h-40 min-h-0 space-y-1 overflow-y-auto lg:max-h-none lg:flex-1">
         {(list.data?.conversations ?? []).map((row) => (
           <li key={row.id} className="group flex items-start gap-1">
             <button
@@ -135,11 +135,11 @@ function ChatList({ selected, onSelect }: { selected: string | null; onSelect: (
               onClick={() => onSelect(row.id)}
               aria-current={selected === row.id ? "true" : undefined}
               className={cn(
-                "min-w-0 flex-1 rounded-lg px-3 py-2 text-left transition-colors hover:bg-accent",
-                selected === row.id && "bg-accent",
+                "min-w-0 flex-1 border-l-[3px] px-3 py-2 text-left transition-colors hover:bg-accent",
+                selected === row.id ? "border-attention bg-sunk font-semibold" : "border-transparent",
               )}
             >
-              <span className="line-clamp-2 text-body">{row.title || t("chat.untitled")}</span>
+              <span className="line-clamp-2 text-body wrap-anywhere">{row.title || t("chat.untitled")}</span>
               <span className="mt-0.5 flex min-w-0 items-center gap-1.5 whitespace-nowrap text-small text-muted-foreground">
                 {row.pending ? (
                   <>
@@ -158,8 +158,8 @@ function ChatList({ selected, onSelect }: { selected: string | null; onSelect: (
             <Button
               variant="ghost"
               size="icon-sm"
-              className="mt-1.5 opacity-60 group-hover:opacity-100"
-              aria-label={t("chat.delete")}
+              className="mt-1 size-9 text-muted-foreground hover:text-destructive"
+              aria-label={`${t("chat.delete")} · ${row.title || t("chat.untitled")}`}
               onClick={() => void drop(row.id)}
             >
               <Trash2 />
@@ -191,6 +191,7 @@ function ChatView({
   const cancel = useCancelChat(id);
   const [message, setMessage] = useState(draft?.message ?? "");
   const scroller = useRef<HTMLDivElement>(null);
+  const followLatest = useRef(true);
 
   const data = conversation.data;
   const pending = data?.pending ?? null;
@@ -199,7 +200,7 @@ function ChatView({
   // first line.
   useEffect(() => {
     const node = scroller.current;
-    if (!node) return;
+    if (!node || !followLatest.current) return;
     const shown = node.querySelectorAll<HTMLElement>("[data-turn]");
     const last = shown[shown.length - 1];
     node.scrollTop = last
@@ -218,6 +219,7 @@ function ChatView({
 
   const submit = () => {
     if (!canSend) return;
+    followLatest.current = true;
     const text = message.trim();
     clearError();
     if (id === null) {
@@ -240,7 +242,14 @@ function ChatView({
 
   return (
     <section className={`surface flex min-w-0 flex-col overflow-hidden ${PANEL_HEIGHT}`}>
-      <div ref={scroller} className="thin-scroll min-h-0 flex-1 space-y-6 overflow-y-auto p-5 sm:px-6">
+      <div
+        ref={scroller}
+        onScroll={({ currentTarget: node }) => {
+          // A pending reply must not pull a reader away from an earlier turn.
+          followLatest.current = node.scrollHeight - node.clientHeight - node.scrollTop < 48;
+        }}
+        className="thin-scroll min-h-0 flex-1 space-y-7 overflow-y-auto p-4 wrap-anywhere sm:p-6"
+      >
         {id === null ? <Welcome fromExercise={Boolean(draft?.generationId || draft?.bankId)} /> : null}
         {data ? <Opened conversation={data} /> : null}
         {turns.map((turn, index) => (
@@ -255,6 +264,7 @@ function ChatView({
               size="sm"
               disabled={!ready || retry.isPending}
               onClick={() => {
+                followLatest.current = true;
                 clearError();
                 retry.mutate();
               }}
@@ -266,7 +276,7 @@ function ChatView({
         ) : null}
       </div>
 
-      <div className="space-y-2 px-5 pb-5 pt-3">
+      <div className="space-y-2 p-3 sm:p-5 sm:pt-3">
         {error ? <SendError error={error} /> : null}
         <Composer value={message} onChange={setMessage} onSubmit={submit} disabled={!ready} canSend={canSend} sending={sending} />
       </div>
@@ -300,7 +310,7 @@ function Opened({ conversation }: { conversation: ChatConversation }) {
 }
 
 // Who is speaking, written over every turn: the name in ink, the rest quiet.
-const SPEAKER = "text-micro font-condensed uppercase text-muted-foreground";
+const SPEAKER = "text-small text-muted-foreground";
 
 /** One turn, in the tutor's two materials: the student's ink on the right, the reply open text. */
 function TurnBlock({ turn }: { turn: ChatTurn }) {
@@ -311,7 +321,7 @@ function TurnBlock({ turn }: { turn: ChatTurn }) {
         <p className={`${SPEAKER} text-right`}>
           <span className="font-semibold text-foreground">{t("chat.you")}</span> · {when(turn.at)}
         </p>
-        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-[18px_18px_6px_18px] bg-ink px-4.5 py-3.5 text-body text-ink-foreground shadow-drop">
+        <div className="max-w-[90%] whitespace-pre-wrap bg-sunk px-4 py-3 text-body text-foreground wrap-anywhere sm:max-w-[80%]">
           {turn.text}
         </div>
       </div>
@@ -322,7 +332,7 @@ function TurnBlock({ turn }: { turn: ChatTurn }) {
       <p className={SPEAKER}>
         <span className="font-semibold text-foreground">{t("nav.chat")}</span> · {when(turn.at)}
       </p>
-      <Markdown className="max-w-[72ch]">{turn.text}</Markdown>
+      <Markdown className="max-w-[65ch]">{turn.text}</Markdown>
     </div>
   );
 }
@@ -414,12 +424,12 @@ function Composer({
         disabled={disabled}
         // The frame draws the focus once (`focus-within` above).
         style={{ outline: "none" }}
-        className="thin-scroll min-h-9 flex-1 resize-none overflow-y-auto bg-transparent px-2 py-1.5 text-body leading-relaxed placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+        className="thin-scroll min-h-11 min-w-0 flex-1 resize-none overflow-y-auto bg-transparent px-2 py-2 text-body leading-relaxed placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
       />
       <Button
         variant="attention"
         size="icon"
-        className="shrink-0"
+        className="size-11 shrink-0"
         aria-label={t("chat.composer.send")}
         title={t("chat.composer.send")}
         disabled={!canSend}

@@ -4,7 +4,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-micro font-condensed uppercase transition-colors [&_svg]:size-3",
+  "inline-flex items-center gap-1.5 border px-2 py-0.5 text-micro font-condensed uppercase transition-colors [&_svg]:size-3",
   {
     variants: {
       // Every tint is 8 %, and the number is measured rather than chosen. A badge paints
@@ -29,12 +29,12 @@ const badgeVariants = cva(
         // room available and never by the meaning.
         primary: "border-transparent bg-ink text-ink-foreground",
         // A hairline pill: on the clay a `--secondary` fill is the clay itself.
-        secondary: "border-border text-secondary-foreground",
-        outline: "border-border text-muted-foreground",
+        secondary: "border-transparent bg-sunk text-secondary-foreground",
+        outline: "border-transparent text-muted-foreground",
         settled:
-          "border-transparent bg-[color-mix(in_oklch,var(--settled)_8%,transparent)] text-settled",
+          "border-transparent bg-[color-mix(in_oklab,var(--settled)_8%,transparent)] text-settled",
         attention:
-          "border-transparent bg-[color-mix(in_oklch,var(--attention)_8%,transparent)] text-attention",
+          "border-transparent bg-[color-mix(in_oklab,var(--attention)_8%,transparent)] text-attention",
         danger: "border-transparent bg-destructive/8 text-destructive",
         // A function named outside its own screen, in the one colour every function's door
         // is (`ui/tone.ts`): a destination, not a state. The same 8 % as every tint above.

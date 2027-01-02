@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 
-/** The landing's header, in pixels: `h-16`. A section's head comes to rest under it. */
+/** The sticky landing header height in pixels. */
 export const HEADER_PX = 64;
 
 /**
  * How far under the header a section's head comes to rest, in pixels. Its sum with
- * `HEADER_PX` is the head's `scroll-mt-[5.5rem]` (88 px): change the three together.
+ * `HEADER_PX` is the head's scroll margin (88 px in landing.css): change the three together.
  */
 export const REST_PX = 24;
 

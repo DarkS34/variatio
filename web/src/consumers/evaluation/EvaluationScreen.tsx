@@ -117,7 +117,7 @@ function Running({
       {/* One placeholder per card the session will hold. Which two arms are being written
           is the seed's and never said here: a placeholder named after an arm would be the
           reveal before the cards. */}
-      <div className={cn("grid items-stretch gap-7", columnsFor(CARDS))}>
+      <div className={cn("grid grid-cols-1 items-stretch gap-7", columnsFor(CARDS))}>
         {Array.from({ length: CARDS }, (_, index) => index + 1).map((position) => (
           <div
             key={position}
@@ -311,7 +311,7 @@ export function EvaluationScreen() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
         {/* The (i) rides on the TITLE: the hint is one sentence about this screen. */}
-        <h1 className="w-full font-display font-expanded text-display">
+        <h1 className="w-full font-display font-expanded text-display wrap-anywhere">
           {t("eval.title")}
           <InfoHint className="ml-2 align-middle" label={t("eval.whatFor")}>
             {t("eval.whatFor.body")}

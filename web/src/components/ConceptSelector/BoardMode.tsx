@@ -56,7 +56,7 @@ export function BoardMode({
     <div className="mx-auto grid max-w-[110rem] gap-4 p-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
       {groups.map(([domain, items]) => {
         // Over the selectable chips, which today is every chip on the board. The filter
-        // stays: it keeps "todos" from claiming a total it cannot reach should anything
+        // stays: it keeps "all" from claiming a total it cannot reach should anything
         // stop being selectable again.
         const picked = items.filter((concept) => chosen.has(concept.name)).length;
         const free = items.filter((concept) => selectable.has(concept.name));
@@ -65,7 +65,7 @@ export function BoardMode({
         return (
           <section
             key={domain}
-            className="flex flex-col overflow-hidden rounded-xl border border-border bg-card"
+            className="surface flex min-w-0 flex-col"
           >
             <header
               className="flex items-center gap-2 border-b border-border px-3 py-2"
@@ -79,7 +79,7 @@ export function BoardMode({
                 className="size-2.5 shrink-0 rounded-full"
                 style={{ background: colour }}
               />
-              <h3 className="min-w-0 flex-1 truncate text-micro font-condensed uppercase">
+              <h3 className="min-w-0 flex-1 text-body font-semibold wrap-anywhere">
                 {domain}
               </h3>
               <span
@@ -92,11 +92,12 @@ export function BoardMode({
               </span>
               <button
                 type="button"
+                aria-label={t(allChosen ? "concept.domain.noneLabel" : "concept.domain.allLabel", { domain })}
                 disabled={free.length === 0}
                 onClick={() => onToggleDomain(free, allChosen)}
-                className="shrink-0 rounded px-1.5 py-0.5 text-small text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40 disabled:hover:bg-transparent"
+                className="min-h-9 shrink-0 px-1.5 py-0.5 text-small text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40 disabled:hover:bg-transparent"
               >
-                {allChosen ? "ninguno" : "todos"}
+                {t(allChosen ? "concept.domain.none" : "concept.domain.all")}
               </button>
             </header>
 
@@ -132,10 +133,11 @@ export function BoardMode({
                     key={concept.name}
                     ref={isActive ? activeRef : undefined}
                     type="button"
+                    aria-pressed={state === "selected"}
                     onClick={() => onToggle(concept.name)}
                     title={title}
                     className={cn(
-                      "relative inline-flex max-w-full items-center rounded-full border px-2.5 py-1 text-small transition-colors",
+                      "relative inline-flex min-h-9 max-w-full items-center border px-2.5 py-1 text-small transition-colors",
                       // A chip never changes width: both marks are the border and the
                       // ground and cost no inline space. An inline glyph widens it by 18 px
                       // and re-wraps the whole board.
@@ -149,7 +151,7 @@ export function BoardMode({
                       isActive && "ring-2 ring-ring ring-offset-1 ring-offset-background",
                     )}
                   >
-                    <span className="truncate">{concept.name}</span>
+                    <span className="text-left wrap-anywhere">{concept.name}</span>
                   </button>
                 );
               })}

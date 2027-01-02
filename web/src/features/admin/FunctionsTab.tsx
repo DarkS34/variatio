@@ -147,7 +147,7 @@ function FunctionParts({
   return (
     <>
       {tabs.length > 1 ? (
-        <Tabs items={tabs} value={open} onChange={(next) => onPart(next as FeaturePart)} />
+        <Tabs items={tabs} value={open} onChange={(next) => onPart(next as FeaturePart)} className="max-w-full align-top" />
       ) : null}
 
       {open === "access" && overview ? (

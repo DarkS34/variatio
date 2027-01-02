@@ -36,7 +36,7 @@ export function ChoicePill({
         "flex h-9 items-center gap-2 rounded-lg border px-3 text-left text-body transition-colors",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         "disabled:cursor-not-allowed disabled:opacity-60",
-        chosen ? "border-primary bg-sunk" : "border-input hover:border-primary",
+        chosen ? "border-attention bg-sunk" : "border-input hover:border-primary",
         className,
       )}
       {...props}
@@ -52,7 +52,7 @@ export function ChoiceMark({ chosen, className }: { chosen: boolean; className?:
   return (
     <span
       aria-hidden
-      className={cn("size-3 shrink-0 border-[1.5px]", chosen ? "border-primary bg-primary" : "border-input", className)}
+      className={cn("size-3 shrink-0 border-[1.5px]", chosen ? "border-attention bg-attention" : "border-input", className)}
     />
   );
 }
@@ -62,8 +62,8 @@ export function ChoiceMark({ chosen, className }: { chosen: boolean; className?:
  * how a course ends. `.raised`, because it can be pressed; the chosen one pressed into its
  * block (`CARD_CHOSEN`) and marked with the square of `ChoiceMark` before its name, the same
  * mark the pills carry. Each list adds its padding and, where it is measured, its height.
- * The border stays, transparent: the generate form measured its cards' height with it.
+ * The border stays in both states: the generate form measured its cards' height with it.
  */
 export const CARD_CHOICE =
-  "raised border border-transparent text-left transition-[box-shadow,background-color] hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60";
-export const CARD_CHOSEN = "shadow-well hover:bg-transparent";
+  "raised border border-input text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60";
+export const CARD_CHOSEN = "border-attention bg-sunk hover:bg-sunk";

@@ -148,18 +148,15 @@ export function readPalette(): Palette {
   const styles = getComputedStyle(document.documentElement);
   const read = (name: string, fallback: string) =>
     styles.getPropertyValue(name).trim() || fallback;
-  // The fallbacks must be the CURRENT tokens: a canvas that paints before the stylesheet
-  // lands otherwise draws a palette the file has retired, and `check:color` cannot see a
-  // literal outside `index.css`.
   return {
-    foreground: read("--foreground", "oklch(0.18 0.008 265)"),
-    muted: read("--muted-foreground", "oklch(0.47 0.012 265)"),
-    border: read("--border", "oklch(0.87 0.004 265)"),
-    background: read("--card", "oklch(1 0 265)"),
-    accent: read("--primary", "oklch(0.20 0.010 265)"),
-    settled: read(TONE_VAR.settled, "oklch(0.52 0.012 265)"),
-    attention: read(TONE_VAR.attention, "oklch(0.48 0.19 262)"),
-    ahead: read(TONE_VAR.muted, "oklch(0.47 0.012 265)"),
+    foreground: read("--foreground", styles.color),
+    muted: read("--muted-foreground", styles.color),
+    border: read("--border", styles.color),
+    background: read("--sunk", styles.backgroundColor),
+    accent: read("--attention", styles.color),
+    settled: read(TONE_VAR.settled, styles.color),
+    attention: read(TONE_VAR.attention, styles.color),
+    ahead: read(TONE_VAR.muted, styles.color),
     font: read("--font-sans", '"Archivo Variable", "Archivo", ui-sans-serif, system-ui'),
   };
 }

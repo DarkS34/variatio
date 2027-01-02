@@ -195,10 +195,10 @@ export function ClassScreen() {
   ];
 
   return (
-    <div className="space-y-5">
-      <header className="space-y-1.5">
+    <div className="min-w-0 space-y-6 sm:space-y-8">
+      <header className="space-y-2">
         <h1 className="font-display font-expanded text-display">{t("class.title")}</h1>
-        <p className="max-w-[74ch] text-body text-muted-foreground">
+        <p className="max-w-[65ch] break-words text-body text-muted-foreground">
           {t("class.lead", { subject })}
         </p>
       </header>
@@ -400,7 +400,7 @@ function StudentsSection({
             ]}
           />
           <SearchInput
-            className="ml-auto sm:w-72"
+            className="w-full sm:ml-auto sm:w-72"
             value={query}
             aria-label={t("class.search")}
             placeholder={t("class.search")}

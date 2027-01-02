@@ -213,7 +213,7 @@ function Themes({
         <div key={`${group.unit}-${index}`} className="space-y-3">
           {group.unit ? (
             <p className="flex items-center gap-2 text-micro font-condensed uppercase text-muted-foreground">
-              <span aria-hidden className="size-2 rounded-full" style={{ background: colours.get(group.unit) }} />
+              <span aria-hidden className="size-2" style={{ background: colours.get(group.unit) }} />
               {group.unit}
             </p>
           ) : null}
@@ -254,15 +254,15 @@ function MostAsked({ week, colours }: { week: ActivityWeek; colours: Map<string,
       <h4 className="text-micro font-condensed uppercase text-muted-foreground">{t("activity.asked")}</h4>
       <ul className="space-y-1.5">
         {rows.map((row) => (
-          <li key={row.concept} className="flex items-center gap-3">
-            <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: colours.get(row.unit ?? "") }} />
-            <span className="w-48 shrink-0 truncate text-small" title={row.concept}>
+          <li key={row.concept} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1.5 sm:grid-cols-[auto_12rem_minmax(0,1fr)_10rem]">
+            <span aria-hidden className="size-2 shrink-0" style={{ background: colours.get(row.unit ?? "") }} />
+            <span className="min-w-0 break-words text-small" title={row.concept}>
               {row.concept}
             </span>
-            <span className="h-2.5 flex-1 overflow-hidden rounded-[2px] bg-muted">
+            <span className="col-start-2 h-2.5 overflow-hidden bg-muted sm:col-auto">
               <span className="block h-full bg-ink" style={{ width: `${(100 * row.messages) / top}%` }} />
             </span>
-            <span className="nums w-40 shrink-0 text-right text-small text-muted-foreground">
+            <span className="nums col-start-2 text-small text-muted-foreground sm:col-auto sm:text-right">
               {week.scope === "student"
                 ? plural("activity.messages", row.messages)
                 : `${plural("activity.students", row.students)} · ${plural("activity.messages", row.messages)}`}

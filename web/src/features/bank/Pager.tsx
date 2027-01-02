@@ -18,14 +18,14 @@ export function Pager({
   const { t, plural } = useT();
   return (
     <>
-      <span className="text-small nums text-muted-foreground">
+      <span role="status" className="text-small nums text-muted-foreground">
         {plural("bank.pageOf", total, { page, pages })}
       </span>
       {pages > 1 ? (
         <div className="flex gap-1">
           <Button
             variant="outline"
-            size="icon-sm"
+            size="icon"
             aria-label={t("common.previous")}
             title={t("common.previous")}
             disabled={page <= 1}
@@ -35,7 +35,7 @@ export function Pager({
           </Button>
           <Button
             variant="outline"
-            size="icon-sm"
+            size="icon"
             aria-label={t("common.next")}
             title={t("common.next")}
             disabled={page >= pages}

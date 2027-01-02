@@ -175,7 +175,7 @@ function ExerciseTable() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <SearchInput
-          className="min-w-56 flex-1"
+          className="min-w-0 flex-1 basis-56"
           aria-label={t("bank.reading.search")}
           value={query}
           onChange={(event) => restart(setQuery)(event.target.value)}
@@ -186,7 +186,7 @@ function ExerciseTable() {
             aria-label={t("bank.filterByModality")}
             value={itemType}
             onChange={(event) => restart(setItemType)(event.target.value)}
-            className="max-w-56"
+            className="w-full sm:max-w-56"
           >
             <option value="">{t("bank.allModalities")}</option>
             {itemTypes.map((type) => (
@@ -201,7 +201,7 @@ function ExerciseTable() {
             aria-label={t("bank.filterByDifficulty")}
             value={difficulty}
             onChange={(event) => restart(setDifficulty)(event.target.value)}
-            className="max-w-48"
+            className="w-full sm:max-w-56"
           >
             <option value="">{t("bank.allDifficulties")}</option>
             {rungs.map((rung) => (
@@ -216,7 +216,7 @@ function ExerciseTable() {
             aria-label={t("bank.reading.filterByConcept")}
             value={concept}
             onChange={(event) => restart(setConcept)(event.target.value)}
-            className="max-w-64"
+            className="w-full sm:max-w-64"
           >
             <option value="">{t("bank.reading.allConcepts")}</option>
             {units.map(([unit, names]) =>
@@ -241,13 +241,13 @@ function ExerciseTable() {
       </div>
 
       <div className="surface p-5">
-        <Table minWidth="48rem" className="table-fixed">
+        <Table minWidth={`${46 + (manyTypes ? 15 : 0) + (rungs.length > 0 ? 8 : 0)}rem`} className="table-fixed">
           <THead>
             <TR>
               <TH>{primaryHeader}</TH>
               {manyTypes ? <TH className="w-60">{t("bank.column.modality")}</TH> : null}
               <TH className="w-72">{t("bank.column.concepts")}</TH>
-              {rungs.length > 0 ? <TH className="w-28">{t("bank.column.difficulty")}</TH> : null}
+              {rungs.length > 0 ? <TH className="w-32">{t("bank.column.difficulty")}</TH> : null}
               <TH className="w-32" />
             </TR>
           </THead>
@@ -359,7 +359,7 @@ function ExerciseRow({
 
   return (
     <TR className={cn("group align-top [&>td]:align-top", !open && "h-[5.5rem]")}>
-      <TD className="min-w-0 py-2 pl-2 pr-3">
+      <TD className="min-w-0 wrap-anywhere py-2 pl-2 pr-3">
         {/* Folded, the statement clamped; open, everything shown of it, formatted as the
             exercise is everywhere else (`ItemFields`), the statement first. */}
         {open ? (

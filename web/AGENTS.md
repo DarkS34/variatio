@@ -26,11 +26,11 @@ this section explains; when the two disagree, fix both in the same change.
   both origins stocked AND every document read** (`raw/progress.rawStepDone`, through
   `useTranscriptionSummary.stepDone`, read by the bar and by `/`'s redirect; the user's
   decision of 2026-10-12 — until then documents in both origins were enough, and the bar
-  said «Hecho» over a screen whose one coral control was «Procesarlos todos ahora»). Until
+  said «Hecho» over a screen that still had unread documents). Until
   the readings land the stocked origins answer, so a subject read long ago never flashes. A step names every
   artifact it closes (`artifacts`): step 3 is done with the types of exercise AND the bank
   closed, and spins while either builds or the review that opens a collection runs. Doors are
-  half-dimmed and unclickable until construction is complete. **The steps never fold**
+  marked with a lock and unclickable until construction is complete. **The steps never fold**
   (2026-10-08; with four they folded into one pill «Asignatura preparada» once done, with a
   `‹` to fold them again). From `xl` the bar sits on the header's centre line while it fits
   there; when it does not, it takes the line under the header, measured, never a fixed
@@ -45,7 +45,7 @@ this section explains; when the two disagree, fix both in the same change.
 - **A student's path** (role `viewer`, `useIsStudent`; decided 2026-10-06): the bar draws
   `STUDENT_READS` — «Temario» and, since 2026-10-14, «Banco de ejercicios», each with an icon
   where a step has its number — as the whole construction, then the rule and the doors open
-  to them; all of it half off until the construction is closed, the reason «Tu docente
+  to them; all of it locked until the construction is closed, the reason «Tu docente
   todavía está preparando esta asignatura». `STUDENT_HIDDEN` (`/raw`, and `/prepare/profile`,
   whose redirect would land them on the bank) draw «not found»; `/prepare/bank` draws
   `BankReader` for them (`web/src/features/bank/AGENTS.md`); every other
@@ -257,8 +257,8 @@ One line per rule of this folder. A number names an entry of the old register:
 `git show 6698e16:DECISIONS.md`.
 
 **Interface**
-- D-128 — The material is Atlas in clay: no white, two levels of depth, small things flat,
-  careful edges; the palette measured; arm colours fixed; theme three-state.
+- D-128 — Cobalto: square corners, flat panels, one outline per task, blue action and visible focus.
+  Preserve contrast, chart categories and the three theme preferences. See DESIGN.md §§1, 12.
 - D-130 — One base for blocks, tables, lists, lists of sections, controls, choices and tabs.
 - D-131, D-244, D-135, D-137, D-139, D-140 — The bar is the path: three numbered steps and the unnumbered doors open to
   the account, set apart by a rule, with no phase captions; the steps never fold; no

@@ -19,7 +19,7 @@
   // any more.
   var icon = document.querySelector("link[rel='icon']");
   var paint = function () {
-    if (icon) icon.href = media.matches ? "/favicon-dark.svg" : "/favicon.svg";
+    if (icon) icon.href = new URL(media.matches ? "favicon-dark.svg" : "favicon.svg", icon.href).href;
   };
   paint();
   media.addEventListener("change", paint);

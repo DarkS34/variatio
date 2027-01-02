@@ -47,13 +47,10 @@ export function DifficultyChoice({
           the honest degradation: it still says what the three mean, only not per option. */}
       {lead ? <p className="text-small text-muted-foreground">{lead}</p> : null}
 
-      {/* A LIST, one rung under the next, and every box the same height. The order is the
-          ladder's, so it is read down; what the fixed height fixes is that «Cualquiera»,
-          whose hint is one line, no longer sits in a box half the size of «Intermedio». */}
       <div
         role="radiogroup"
         aria-label={t("form.difficulty.title")}
-        className="grid gap-4 p-1"
+        className="grid gap-2"
         {...radios.group}
       >
         {levels.map((level) => (
@@ -113,7 +110,7 @@ function Rung({
           silence. The whole criterion is read and corrected in step 2, where a rung is
           defined; here the clause is what tells one rung from the next. */}
       {detail ? (
-        <span className="mt-1 line-clamp-3 text-body text-muted-foreground">{detail}</span>
+        <span className="mt-1 line-clamp-3 text-small text-muted-foreground">{detail}</span>
       ) : null}
     </button>
   );

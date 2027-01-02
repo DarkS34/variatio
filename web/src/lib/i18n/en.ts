@@ -102,6 +102,7 @@ export const en: Catalogue = {
   "acc.ws.deletedMoved": "{slug}. It was the one you had open: you are now in «{next}».",
   "acc.ws.deletedHere": "{slug}. It was the one you had open and your account is in no other: the panel offers to create one.",
   "acc.ws.deletedOther": "{slug}. You are still where you were.",
+  "action.copyFailed": "Could not copy",
   "action.copy": "Copy",
   "engine.offline": "The inference engine is not responding.",
 
@@ -305,7 +306,7 @@ export const en: Catalogue = {
   "stage.curate.stop": "Stop editing",
   "stage.curate.closedTitle": "This step is already closed",
   "stage.curate.closed": "You can still edit it. The first change you save opens it again, and carrying on closes it once more.",
-  "stage.continue": "Continue to Step {n}",
+  "stage.continue": "Continue to step {n}",
   "stage.continueFailed": "This step could not be closed, so nothing moved on. Try again.",
   "stage.what.profile":
     "It is the template new exercises are written from: the different shapes your exercises take and what parts each one carries.",
@@ -314,12 +315,9 @@ export const en: Catalogue = {
     other: "The system has sorted your subject's exercises into {n} types: {names}.",
   },
   "stage.what.profile.more": { one: "1 more", other: "{n} more" },
-  "stage.what.profile.why":
-    "Below you have the description and the writing rules of each one: go through them and correct whatever you think needs it.",
-  "stage.what.graph":
-    "This is the syllabus's knowledge graph as it has been extracted from your notes: its concepts, grouped into units and related by whatever dependencies there are between them. Go through the concepts, look at what each one relates to, and press any of them to read its description.",
-  "stage.what.bank":
-    "The exercises in your documents have been collected one by one, and each one has automatically been given one or more concepts from the syllabus of the previous step. Check whether the concepts on each exercise are the ones it really practises: press one to read it whole.",
+  "stage.what.profile.why": "Review the description and rules for each type.",
+  "stage.what.graph": "Review the concepts and their connections. Select a concept to see its description.",
+  "stage.what.bank": "Open each exercise and check which concepts it covers.",
   "stage.what.rated": "At the end you are asked to rate this step.",
   "bank.step.collect": "Collect the bank",
   "bank.step.recollect": "Extract the bank again",
@@ -384,7 +382,7 @@ export const en: Catalogue = {
   "build.call.profile.title": "There is no classification of your exercise types yet",
   "build.call.profile.body": "On building, the system reads the exercises you uploaded and groups them by type, with the description and the writing rules of each one.",
   "build.call.graph.title": "There is no syllabus extracted from your notes yet",
-  "build.call.graph.body": "On building, the system reads your notes and pulls out the subject's concepts, grouped into units and with whatever dependencies there are between them.",
+  "build.call.graph.body": "Variatio groups the concepts in your notes by unit and prerequisite.",
   "build.call.bank.title": "No exercises have been collected or tagged yet",
   "build.call.bank.body":
     "On collecting the bank, the system reads the exercises in your documents one by one, gives them the shape of your types of exercise and gives each one the concepts of the syllabus it practises.",
@@ -426,6 +424,10 @@ export const en: Catalogue = {
   "concept.tab.graphHint": "The syllabus ordered by prerequisite levels",
   "concept.noGraph": "This subject has no syllabus to show",
   "concept.noResults": "No results",
+  "concept.domain.all": "all",
+  "concept.domain.none": "none",
+  "concept.domain.allLabel": "Select all concepts in {domain}",
+  "concept.domain.noneLabel": "Select none of the concepts in {domain}",
   "concept.byPrerequisite": "It comes before what you have chosen, so it is taken as known. You can choose it too: then it becomes something to practise.",
   "concept.noExemplarsOfType": "None of your exercises are of this type",
   "concept.noExemplars": "No exercises of yours in the bank: it will be written with no example to imitate",
@@ -475,22 +477,19 @@ export const en: Catalogue = {
   "raw.removed": "«{name}» deleted",
   "raw.removedMany": { one: "1 document deleted", other: "{n} documents deleted" },
   "raw.selectedCount": { one: "1 selected", other: "{n} selected" },
-  "raw.screenIntro":
-    "Upload what you already have: the subject's notes and its exercises. This is the only step where you have to go looking for files, because everything else comes from here. A couple of topics is enough: every document is read in full, so the more you upload, the longer it takes.",
+  "raw.screenIntro": "Upload your notes and a few solved exercises. You can start with just a couple of topics.",
   "raw.dropHere": "Drag the documents here",
   "raw.done.title": "Notes and exercises ready",
-  "raw.next.title": "You can move on to the next step",
+  "raw.next.title": "Processing is optional",
   "raw.orPick": "or click to pick them from your computer",
   "raw.dropInto": "Import documents into {slot}",
   // The two slots the server declares, named here rather than read from `slot.label`: the
   // API's vocabulary is one language and the reader's is another, so what travels is
   // `slot.kind` and the wording lives beside every other sentence.
-  "raw.slot.corpus": "Subject notes",
-  "raw.slot.corpus.purpose":
-    "Upload the subject's notes or theory material: handouts, slides, the course book. This is where the syllabus comes from: the subject's concepts and how they relate to one another.",
-  "raw.slot.exemplars": "Subject exercises",
-  "raw.slot.exemplars.purpose":
-    "Upload the exercises you have for the subject, preferably worked out: problem sheets, past exams, lab handouts. They are the model: this is where the shape the exercises take comes from, and new ones will look like these.",
+  "raw.slot.corpus": "Notes",
+  "raw.slot.corpus.purpose": "Your notes define the syllabus.",
+  "raw.slot.exemplars": "Exercises",
+  "raw.slot.exemplars.purpose": "Solved exercises serve as examples.",
   "concept.expandAll": "Expand all",
   "chips.editValue": "Edit value",
   "chips.remove": "Remove {value}",
@@ -992,7 +991,7 @@ export const en: Catalogue = {
   "transcribe.upToDate": "up to date",
   "transcribe.unreadable": "The transcription's state could not be read",
   "transcribe.preparing": "Preparing the transcription…",
-  "transcribe.notAGate": "Processing them now only gets the work out of the way: leave it and every step reads them by itself when it needs them. Remember that what you correct by hand wins over what the system worked out on its own, and survives everything that comes after.",
+  "transcribe.notAGate": "If you continue, Variatio will read them as needed and keep your corrections.",
   "transcribe.runningNote": "Stopping loses nothing: every page is saved the moment it comes out, and relaunching carries on where it left off.",
   "transcribe.reviewPages": "Open the document and its transcription",
   "transcribe.noPagesYet": "No pages to see yet",
@@ -1112,7 +1111,7 @@ export const en: Catalogue = {
     one: "1 document still to process",
     other: "{n} documents still to process",
   },
-  "transcribe.startAll": "Process them all now",
+  "transcribe.startAll": "Process now",
   "transcribe.runningTitle": "Reading your documents",
   "transcribe.reviewPagesOf": "Open {name} and its transcription",
   "transcribe.beingRewritten": "It is being rewritten right now; anything you corrected here would be lost when it finishes",

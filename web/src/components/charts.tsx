@@ -104,7 +104,7 @@ export function BarRows({
               {row.label}
             </span>
 
-            <div className="relative h-2.5 flex-1 overflow-hidden rounded-[2px] bg-muted">
+            <div className="relative h-2.5 flex-1 overflow-hidden bg-muted">
               <div
                 className="h-full rounded-r-[4px] transition-[width] duration-300"
                 style={{
@@ -177,11 +177,11 @@ export function DayColumns({ points, height = 96 }: { points: DayPoint[]; height
     <div className="space-y-2">
       <div className="flex items-center gap-3 text-small text-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="size-2 rounded-[2px] bg-primary" />
+          <span className="size-2 bg-primary" />
           {t("charts.decided")}
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="size-2 rounded-[2px] bg-primary/25" />
+          <span className="size-2 bg-primary/25" />
           {t("charts.undecided")}
         </span>
         <span className="ml-auto nums">{t("charts.peakPerDay", { n: peak })}</span>
@@ -262,7 +262,7 @@ export function ShareMeter({
   const share = total > 0 ? value / total : 0;
   return (
     <span className="flex items-center gap-2" title={title}>
-      <span className="relative h-1.5 w-16 shrink-0 overflow-hidden rounded-[2px] bg-muted">
+      <span className="relative h-1.5 w-16 shrink-0 overflow-hidden bg-muted">
         <span
           className="absolute inset-y-0 left-0 rounded-r-[4px] bg-primary"
           style={{ width: `${share * 100}%` }}
@@ -321,7 +321,7 @@ export function Segments({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex h-2.5 w-full gap-[2px] overflow-hidden rounded-[2px] bg-muted">
+      <div className="flex h-2.5 w-full gap-[2px] overflow-hidden bg-muted">
         {segments.map((segment, index) =>
           segment.value > 0 ? (
             <div
@@ -337,7 +337,7 @@ export function Segments({
         {segments.map((segment, index) => (
           <span key={segment.key} className="flex items-center gap-1.5">
             <span
-              className="size-2 shrink-0 rounded-[2px] bg-primary"
+              className="size-2 shrink-0 bg-primary"
               style={{ opacity: opacity(index) }}
             />
             {segment.label}

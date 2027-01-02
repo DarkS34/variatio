@@ -51,7 +51,7 @@ export function ConceptChip({
     <span
       title={title}
       className={cn(
-        "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-small leading-5",
+        "inline-flex max-w-full items-center gap-1.5 border px-2.5 py-0.5 text-small leading-5",
         TONES[tone],
         onRemove && "pr-1",
         className,
@@ -66,7 +66,7 @@ export function ConceptChip({
           type="button"
           onClick={onRemove}
           aria-label={removeLabel}
-          className="shrink-0 rounded-full p-0.5 hover:bg-background/60"
+          className="inline-flex size-6 shrink-0 items-center justify-center hover:bg-background/60"
         >
           <X className="size-3" />
         </button>

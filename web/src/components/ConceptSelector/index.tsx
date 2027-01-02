@@ -256,17 +256,20 @@ export function ConceptSelector({
       aria-modal="true"
       aria-label={title}
       onKeyDown={onKeyDown}
-      className="fixed inset-0 z-50 flex flex-col bg-background animate-fade-in"
+      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background animate-fade-in"
     >
-      <header className="shrink-0 border-b border-border bg-card/95 px-4 py-3 backdrop-blur sm:px-6">
-        <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-3">
+      <header className="shrink-0 border-b border-border bg-card px-3 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-2 sm:gap-3">
+          <Button variant="ghost" size="icon" onClick={onClose} aria-label={t("common.close")}>
+            <X />
+          </Button>
           <h2 className="mr-auto min-w-0 truncate text-body font-semibold">{title}</h2>
 
           {/* Only the board is searchable. A graph whose nodes vanish as you type is not
               a graph any more, and this is a selector, not a search tool. */}
           {view === "board" ? (
             <SearchInput
-              className="min-w-56 flex-1 sm:max-w-md"
+              className="min-w-0 flex-1 basis-56 sm:max-w-md"
               aria-label={t("concept.search")}
               autoFocus
               value={query}
@@ -282,7 +285,7 @@ export function ConceptSelector({
             <div
               role="group"
               aria-label={t("concept.scope.label")}
-              className="flex items-center gap-1 rounded-md border border-border bg-background p-0.5"
+              className="flex max-w-full items-center gap-1 bg-background p-0.5"
             >
               {(
                 [
@@ -307,9 +310,9 @@ export function ConceptSelector({
                   aria-pressed={scope === option.value}
                   onClick={() => setScope(option.value)}
                   className={cn(
-                    "flex items-center gap-1.5 rounded px-2.5 py-1 text-small font-medium transition-colors",
+                    "flex min-h-9 min-w-0 items-center gap-1.5 px-2 py-1 text-small font-medium transition-colors",
                     scope === option.value
-                      ? "bg-ink text-ink-foreground"
+                      ? "bg-sunk text-attention underline underline-offset-4"
                       : "text-muted-foreground hover:bg-accent hover:text-foreground",
                   )}
                 >
@@ -320,7 +323,7 @@ export function ConceptSelector({
             </div>
           ) : null}
 
-          <div className="flex items-center gap-1 rounded-md border border-border bg-background p-0.5">
+          <div className="flex max-w-full items-center gap-1 bg-background p-0.5">
             {(
               [
                 {
@@ -345,12 +348,13 @@ export function ConceptSelector({
                     ? t("concept.noGraph")
                     : option.hint
                 }
+                aria-pressed={view === option.value}
                 disabled={option.value === "graph" && !graph}
                 onClick={() => setView(option.value)}
                 className={cn(
-                  "flex items-center gap-1.5 rounded px-2.5 py-1 text-small font-medium transition-colors disabled:opacity-40",
+                  "flex min-h-9 min-w-0 items-center gap-1.5 px-2 py-1 text-small font-medium transition-colors disabled:opacity-40",
                   view === option.value
-                    ? "bg-ink text-ink-foreground"
+                    ? "bg-sunk text-attention underline underline-offset-4"
                     : "text-muted-foreground hover:bg-accent hover:text-foreground",
                 )}
               >
@@ -360,15 +364,12 @@ export function ConceptSelector({
             ))}
           </div>
 
-          <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label={t("common.close")}>
-            <X />
-          </Button>
         </div>
       </header>
 
       <div
         className={cn(
-          "min-h-0 flex-1",
+          "min-h-56 flex-1",
           view === "board" ? "thin-scroll overflow-y-auto" : "overflow-hidden",
         )}
       >

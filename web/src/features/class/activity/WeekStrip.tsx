@@ -81,17 +81,15 @@ export function WeekStrip({
                 onClick={() => onChange(week.week)}
                 onKeyDown={(event) => move(event, index)}
                 className={cn(
-                  // The tile of a row of `Sections`, line for line, so the two strips of the
-                  // page — the sections, the weeks — are one height (64 px).
-                  "flex w-36 flex-col items-start rounded-inner px-3 py-2.5 text-left transition-colors",
+                  "relative flex w-36 flex-col items-start border-b-2 px-3 py-2.5 text-left transition-colors",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-                  chosen ? "bg-sunk" : "hover:bg-accent",
+                  chosen ? "border-attention bg-sunk" : "border-transparent hover:bg-accent",
                 )}
               >
                 <span
                   className={cn(
                     "flex w-full items-center gap-1.5 text-body font-medium",
-                    chosen ? "text-foreground" : empty ? "text-muted-foreground" : "text-foreground/85",
+                    chosen ? "text-attention" : empty ? "text-muted-foreground" : "text-foreground",
                   )}
                 >
                   <span className="truncate">{weekLabel(week, present, t)}</span>
@@ -101,17 +99,10 @@ export function WeekStrip({
                     </span>
                   ) : null}
                 </span>
-                <span
-                  className={cn(
-                    "nums flex items-center gap-2 text-small",
-                    empty ? "text-muted-foreground/70" : "text-muted-foreground",
-                  )}
-                  aria-hidden
-                >
-                  <span className="flex items-center gap-0.5">
-                    <Icon className="size-3" />
-                    {count}
-                  </span>
+                <span className="nums flex items-center gap-1 text-small text-muted-foreground">
+                  <Icon className="size-3" aria-hidden />
+                  <span aria-hidden>{count}</span>
+                  <span className="sr-only">{plural(countKey, count)}</span>
                 </span>
               </button>
             </li>

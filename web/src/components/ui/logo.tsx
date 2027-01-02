@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 /**
  * The mark: the knowledge frontier, in three squares.
  *
- * What is behind you, solid in `--settled`; where you act, solid in the one coral the
+ * What is behind you, solid in `--settled`; where you act, solid in the one blue the
  * palette spends on "act here"; what lies ahead, an outline. It draws the calculation the
  * generator performs on every prompt, so the mark introduces no colour of its own.
  *
@@ -62,15 +62,15 @@ export function Lockup({ className, compact = false }: { className?: string; com
   return (
     <span className={cn("flex justify-center flex-col items-center gap-1 leading-none", className)}>
       <Logo tight className="h-[0.67rem] w-[2.9rem] text-primary" />
-      {/* The tracking of `text-micro` (0.12em) is added after the LAST letter too, so the
+      {/* The tracking of `text-micro` (0.075em) is added after the LAST letter too, so the
           word paints left of its own box and the two halves of the lockup do not line up:
           measured at 8x on the login screen, the mark's ink sat 0.875 px right of the
           word's. Taking the trailing space back off the box is what `items-center` then
           centres. */}
       <span
         className={cn(
-          "text-micro font-condensed uppercase [margin-inline-end:-0.12em]",
-          compact && "hidden lg:inline",
+          "text-micro font-condensed [margin-inline-end:-0.075em]",
+          compact ? "max-lg:sr-only lg:uppercase" : "uppercase",
         )}
       >
         Variatio

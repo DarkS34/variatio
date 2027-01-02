@@ -692,9 +692,9 @@ export function WayOn({
   children: ReactNode;
 }) {
   return (
-    <div className="flex shrink-0 flex-col items-start gap-2 lg:max-w-[50%] lg:items-end">
+    <div className="flex max-w-full shrink-0 flex-col items-start gap-2 lg:max-w-[50%] lg:items-end">
       <p className="text-small text-muted-foreground">{caption}</p>
-      <div className="flex flex-wrap-reverse items-center gap-3 lg:justify-end">{children}</div>
+      <div className="flex max-w-full flex-wrap-reverse items-center gap-3 lg:justify-end">{children}</div>
       {error ? (
         <p className="max-w-[44ch] text-small text-destructive lg:text-right">{error}</p>
       ) : null}
@@ -793,7 +793,7 @@ export function StageHeader({
             {part ? ` · ${t("bank.part", part)}` : null}
           </p>
         ) : null}
-        <h1 className="font-display font-expanded text-title">{title}</h1>
+        <h1 className="font-display font-expanded text-display">{title}</h1>
         {lead}
       </header>
       {wayOn}

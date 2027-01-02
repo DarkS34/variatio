@@ -1,4 +1,4 @@
-import { Check, Copy, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Check, ShieldAlert, ShieldCheck } from "lucide-react";
 import { FUNCTION_ICONS } from "@/components/ui/function-mark";
 import type { ReactNode } from "react";
 
@@ -6,6 +6,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { Diagram } from "@/components/Diagram";
 import { Markdown } from "@/components/Markdown";
 import { Badge } from "@/components/ui/badge";
+import { CopyButton } from "@/components/CopyLink";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/input";
@@ -27,7 +28,7 @@ function isFenced(value: string): boolean {
 
 /** The one size step the app allows above `body`: a reading surface rather than dense
  *  chrome, which is what the evaluation's expanded proposal is. */
-const READING = "text-[16px] leading-[1.7]";
+const READING = "text-body leading-[1.7] wrap-anywhere";
 
 function FieldValue({
   field,
@@ -198,14 +199,7 @@ export function ResultCard({
                 {t("chat.fromExercise")}
               </Button>
             ) : null}
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={t("generations.copyJson")}
-              onClick={() => navigator.clipboard.writeText(JSON.stringify(item, null, 2))}
-            >
-              <Copy />
-            </Button>
+            <CopyButton compact label={t("generations.copyJson")} text={JSON.stringify(item, null, 2)} />
           </div>
         </div>
       </CardHeader>

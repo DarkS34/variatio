@@ -71,19 +71,22 @@ describe("the landing", () => {
   it("shows the example of the first subject, and lets the visitor turn to the others", () => {
     const html = markup();
     expect(html).toContain('role="tablist" aria-label="Asignatura del ejemplo"');
-    for (const subject of ["Programación", "Enfermería", "Lengua"]) {
+    for (const subject of ["Python", "Física", "Biología", "Lengua"]) {
       expect(html).toMatch(new RegExp(`role="tab"[^>]*>${subject}<`));
     }
-    const shown = /<div role="tabpanel"[^>]*>(.*)$/.exec(html)?.[1] ?? "";
+    const shown = /<div role="tabpanel"[^>]*>([\s\S]*?)<\/article>/.exec(html)?.[1] ?? "";
     expect(shown).toContain(es["landing.example.programming.statement"]);
-    expect(html).toContain('id="landing-example-panel-programming" aria-labelledby="landing-example-tab-programming"');
+    for (const id of ["programming", "physics", "biology", "language"]) {
+      expect(html).toContain(`id="landing-example-tab-${id}" aria-controls="landing-example-panel-${id}"`);
+      expect(html).toContain(`id="landing-example-panel-${id}" aria-labelledby="landing-example-tab-${id}"`);
+    }
   });
 
   it("keeps every example mounted, the others hidden, so a tab fades instead of redrawing", () => {
     const html = markup();
     const panels = [...html.matchAll(/<div role="tabpanel" id="landing-example-panel-(\w+)"[^>]*class="([^"]*)"/g)];
-    expect(panels.map((match) => match[1])).toEqual(["programming", "pharmacology", "language"]);
-    expect(panels.map((match) => match[2].includes(" visible "))).toEqual([true, false, false]);
+    expect(panels.map((match) => match[1])).toEqual(["programming", "physics", "biology", "language"]);
+    expect(panels.map((match) => match[2].includes(" visible "))).toEqual([true, false, false, false]);
     expect(panels.slice(1).every((match) => match[2].includes("invisible"))).toBe(true);
   });
 
@@ -118,6 +121,9 @@ describe("the landing", () => {
       expect(html).toContain(en["landing.join.title"]);
       expect(html).toContain(en["landing.hero.title"]);
       expect(html).toContain(en["landing.example.programming.statement"]);
+      for (const subject of ["Python", "Physics", "Biology", "Language"]) {
+        expect(html).toMatch(new RegExp(`role="tab"[^>]*>${subject}<`));
+      }
     } finally {
       localeStore.set("es");
     }

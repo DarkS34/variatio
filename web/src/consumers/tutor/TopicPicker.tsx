@@ -147,7 +147,7 @@ export function TopicPicker({
               title={isCurrent ? t("tutor.topic.current") : undefined}
               onClick={() => onPick(name)}
               className={cn(
-                "max-w-full rounded-full text-left",
+                "min-h-9 max-w-full text-left",
                 index === active && "outline outline-2 outline-offset-2 outline-ring",
               )}
             >
@@ -171,7 +171,7 @@ export function TopicPicker({
       role="dialog"
       aria-label={t("tutor.topic.picker")}
       onKeyDown={onKey}
-      className="absolute inset-x-0 bottom-full z-20 mb-2 flex max-h-[min(26rem,62dvh)] flex-col overflow-hidden rounded-inner bg-popover text-popover-foreground shadow-overlay animate-fade-in"
+      className="absolute inset-x-0 bottom-full z-20 mb-2 flex max-h-[min(26rem,50dvh)] flex-col overflow-hidden rounded-inner bg-popover text-popover-foreground shadow-overlay animate-fade-in"
     >
       <div className="flex items-center gap-2 border-b border-border px-3">
         <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden />
@@ -189,7 +189,7 @@ export function TopicPicker({
           style={{ outline: "none" }}
           className="h-10 min-w-0 flex-1 bg-transparent text-body placeholder:text-muted-foreground"
         />
-        <Button variant="ghost" size="icon-sm" aria-label={t("common.close")} onClick={onClose}>
+        <Button variant="ghost" size="icon" aria-label={t("common.close")} onClick={onClose}>
           <X />
         </Button>
       </div>

@@ -466,7 +466,7 @@ function TermsFields({
             min={toLocalInput(new Date())}
             aria-invalid={!ahead && !dateNote}
             aria-describedby={`${idPrefix}-expires-hint`}
-            className="w-56"
+            className="w-full min-w-0 max-w-full sm:w-56"
             onChange={(event) => set({ expires: event.target.value })}
           />
         </div>
@@ -511,7 +511,7 @@ function TermsFields({
             const mode = access.data ? featureAccessOf(access.data, feature).mode : null;
             return (
               // A label around the box: the function's name ticks it too.
-              <label key={feature} className="flex cursor-pointer items-center gap-2 text-body">
+              <label key={feature} className="flex min-h-11 cursor-pointer items-center gap-2 text-body hover:bg-accent">
                 <Checkbox
                   checked={draft.features.includes(feature)}
                   onCheckedChange={(on) => onChange(withFeature(draft, feature, on))}
@@ -686,7 +686,7 @@ function InviteList({
             value={query}
             aria-label={t("acc.invite.search")}
             placeholder={t("acc.invite.search")}
-            className="ml-auto w-72"
+            className="w-full sm:ml-auto sm:w-72"
             onChange={(event) => setQuery(event.target.value)}
           />
         ) : null}
@@ -763,7 +763,7 @@ function InviteItem({
       {/* The text keeps a floor so that, on a phone, the three actions drop below it as one
           group instead of squeezing it into a column one word wide. */}
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <div className="min-w-64 flex-1">
+        <div className="min-w-0 basis-full sm:min-w-64 sm:flex-1">
           {/* Wraps, so on a phone the badges drop under the alias instead of squeezing it to
               nothing: the alias is what names the row. */}
           <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
@@ -847,12 +847,12 @@ function InviteItem({
       </div>
       {/* What unfolds under a row is held in a well, as «Gestionar» holds an account's. */}
       {panel === "link" ? (
-        <div className="well p-4">
+        <div className="well animate-fade-in p-4">
           <LinkPanel row={row} expired={expired} onRecover={onRecover} />
         </div>
       ) : null}
       {panel === "edit" ? (
-        <div className="well p-4">
+        <div className="well animate-fade-in p-4">
           <EditPanel
             row={row}
             expired={expired}

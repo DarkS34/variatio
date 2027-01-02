@@ -45,10 +45,10 @@ export function ExercisesBlock({
             <ul className="space-y-2">
               {block.by_unit.map((row) => (
                 <li key={row.unit} className="flex items-center gap-2.5">
-                  <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: colours.get(row.unit) }} />
+                  <span aria-hidden className="size-2 shrink-0" style={{ background: colours.get(row.unit) }} />
                   <span
                     className={cn(
-                      "w-40 shrink-0 truncate text-small",
+                      "w-2/5 min-w-0 break-words text-small",
                       row.covered === false && "text-muted-foreground",
                     )}
                     title={row.covered === false ? `${row.unit} · ${t("activity.unit.uncovered")}` : row.unit}
@@ -57,7 +57,7 @@ export function ExercisesBlock({
                   </span>
                   <span
                     className={cn(
-                      "h-2.5 flex-1 overflow-hidden rounded-[2px]",
+                      "h-2.5 flex-1 overflow-hidden",
                       row.covered === false ? "border border-dashed border-border" : "bg-muted",
                     )}
                   >

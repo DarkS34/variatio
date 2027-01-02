@@ -25,7 +25,7 @@ export type QuestionMarkTone = "attention" | "settled" | "writing" | "queued";
  * moments. While the reply is on its way (`writing`) the mark is written square by square
  * and unwritten again, its dot the one coloured square: the thing to act on is about to
  * arrive. Queued, it is hollow and still. Once the reply is there, the same mark stands
- * beside the question it closes with — ink with the coral dot on the question to answer
+ * beside the question it closes with — ink with the accent dot on the question to answer
  * now (`attention`), and settled grey on every question already answered (`settled`), so
  * one dot on the screen says where the conversation is.
  *
@@ -65,7 +65,7 @@ export function QuestionMark({
               tone === "queued" && "border border-muted-foreground",
               tone === "settled" && "bg-settled",
               (tone === "attention" || writing) && (dot ? "bg-attention-fill" : "bg-foreground"),
-              writing && "animate-square-write",
+              writing && "animate-square-write motion-reduce:animate-none",
             )}
           />
         );

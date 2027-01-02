@@ -78,7 +78,7 @@ export function AdminConversations({
             <Label htmlFor="tutor-admin-author">{t("wsgen.author")}</Label>
             <Select
               id="tutor-admin-author"
-              className="w-64"
+              className="w-full min-w-0 sm:w-64"
               value={author}
               onChange={(event) => {
                 setAuthor(event.target.value);
@@ -112,8 +112,8 @@ export function AdminConversations({
                   <button
                     type="button"
                     className={cn(
-                      "-mx-3 block w-[calc(100%+1.5rem)] rounded-inner px-3 py-2.5 text-left transition-colors",
-                      isOpen ? "bg-sunk" : "hover:bg-accent",
+                      "-mx-3 block w-[calc(100%+1.5rem)] break-words border-l-2 px-3 py-3 text-left transition-colors",
+                      isOpen ? "border-attention bg-sunk" : "border-transparent hover:bg-accent",
                     )}
                     onClick={() => setOpen(isOpen ? null : { author: row.author.id, id: row.id })}
                     aria-expanded={isOpen}
@@ -126,7 +126,7 @@ export function AdminConversations({
                     </span>
                   </button>
                   {isOpen ? (
-                    <div className="well mb-2 mt-1">
+                    <div className="well mb-2 mt-1 min-w-0 animate-fade-in">
                       <Transcript slug={workspace.slug} author={row.author.id} id={row.id} />
                     </div>
                   ) : null}
@@ -138,7 +138,7 @@ export function AdminConversations({
       </section>
 
       {total > PAGE ? (
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE))}>
             {t("wsgen.previous")}
           </Button>

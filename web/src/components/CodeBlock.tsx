@@ -1,7 +1,6 @@
-import { Check, Copy } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
-import { Button } from "@/components/ui/button";
+import { CopyButton } from "@/components/CopyLink";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
 
@@ -81,31 +80,21 @@ export function CodeBlock({
   maxHeight?: string;
 }) {
   const { t } = useT();
-  const [copied, setCopied] = useState(false);
   const tokens = useMemo(
     () => (language === "python" ? tokenize(code) : [{ text: code, kind: "plain" }]),
     [code, language],
   );
 
-  const copy = async () => {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1400);
-  };
-
   return (
     <div className={cn("group relative rounded-lg border border-border bg-muted/40", className)}>
-      <Button
-        variant="ghost"
-        size="icon-sm"
-        onClick={copy}
-        aria-label={t("action.copy")}
-        className="absolute right-1.5 top-1.5 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
-      >
-        {copied ? <Check className="text-settled" /> : <Copy />}
-      </Button>
+      <CopyButton
+        compact
+        text={code}
+        label={t("action.copy")}
+        className="absolute right-1.5 top-1.5 bg-card transition-opacity pointer-fine:opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+      />
       <pre
-        className="thin-scroll overflow-auto p-3 font-mono text-small leading-relaxed"
+        className="thin-scroll overflow-auto p-3 pr-12 font-mono text-small leading-relaxed"
         style={{ maxHeight }}
       >
         <code>

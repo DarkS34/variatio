@@ -82,7 +82,7 @@ function OriginCard({
               {t("grid.youSaid")} <strong className="font-semibold text-foreground">{said}</strong>
             </span>
           ) : null}
-          <span className="ml-auto flex items-center gap-3 font-mono text-small text-muted-foreground">
+          <span className="ml-auto flex min-w-0 items-center gap-3 font-mono text-small text-muted-foreground">
             <span className="truncate">{position.model || "—"}</span>
             <span className="nums">{duration(position.elapsed_ms)}</span>
           </span>
@@ -149,7 +149,7 @@ function SystemCard({
       className="flex flex-col overflow-hidden rounded-inner border bg-card"
       style={{ borderColor: `color-mix(in oklch, ${meta.colour} 40%, transparent)` }}
     >
-      <header className="flex items-center gap-2.5 border-b border-border px-4 py-3">
+      <header className="flex flex-wrap items-center gap-2.5 border-b border-border px-4 py-3">
         <span
           className="flex size-7 shrink-0 items-center justify-center font-mono text-body font-semibold"
           style={{ backgroundColor: meta.colour, color: "var(--background)" }}
@@ -178,7 +178,7 @@ function SystemCard({
             <CircleSlash className="size-5 text-muted-foreground/60" />
             <p className="max-w-56 text-body text-muted-foreground">{t("grid.noValidItem")}</p>
             {position.error ? (
-              <p className="max-w-64 text-small text-muted-foreground/80">{position.error}</p>
+              <p className="max-w-64 text-small text-muted-foreground">{position.error}</p>
             ) : null}
           </div>
         )}
@@ -240,7 +240,7 @@ export function RevealPanel({
           own token, and this band is the one place on the screen about the evaluation rather
           than about an exercise. The provenance of the draw is stored on the row and read by
           the panel, and tells the evaluator nothing they can use. */}
-      <section className="surface bg-[radial-gradient(90%_160%_at_0%_50%,color-mix(in_oklab,var(--evaluation)_14%,transparent),transparent_62%)] px-5 py-4">
+      <section className="surface px-5 py-4">
         <h2 className="text-title">
           {session.choice === null ? (
             t("reveal.choseNone")

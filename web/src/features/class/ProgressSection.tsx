@@ -189,13 +189,13 @@ export function ProgressSection({ group = null, scope }: { group?: number | null
                 <li key={unit.name} className="flex items-center gap-3">
                   <span
                     aria-hidden
-                    className="size-2.5 shrink-0 rounded-full"
+                    className="size-2.5 shrink-0"
                     style={{ background: colours.get(unit.name) }}
                   />
                   <span className="min-w-0 flex-1 truncate font-medium">{unit.name}</span>
-                  <span className="hidden h-2 w-40 overflow-hidden rounded-full bg-muted sm:block">
+                  <span className="hidden h-2 w-40 overflow-hidden bg-muted sm:block">
                     <span
-                      className="block h-full rounded-full bg-ink"
+                      className="block h-full bg-ink"
                       style={{ width: `${unit.total ? (100 * unit.covered) / unit.total : 0}%` }}
                     />
                   </span>

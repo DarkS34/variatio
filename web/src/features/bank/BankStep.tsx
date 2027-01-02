@@ -512,15 +512,14 @@ interface PartCard {
 }
 
 /**
- * The two parts as two cards in a block at the top, the one on screen pressed in.
+ * The two parts are the only two controls in the tab list.
  *
  * The engine's choice drawn again (`features/admin/EngineChoice`, the user's request of
  * 2026-10-08): one `CARD_CHOICE` per part with the square of the choice, its name, its state
  * in the bar's words and one sentence of what it is — or, while it cannot be opened, why.
  * They work as TABS, each showing its panel, with the keys of a radio group: one stop in the
  * tab order, the arrows move between them and skip a part that cannot be opened. A tab of the
- * app is the sunk pill (`web/DESIGN.md` §7.3); these are cards because each says where its
- * part stands, which a pill has no room for.
+ * app is usually just a label; these two retain their status and explanation.
  *
  * The types take three tenths of the line and the bank seven (the user's request, the same
  * day). Below `xl` three tenths leave the types' name and state no room on one line, so
@@ -538,11 +537,10 @@ function PartPicker({
   const { t } = useT();
   const keys = useRadioGroup(PARTS, part, onChoose);
   return (
-    <Card className="p-5">
-      <div
+    <div
         role="tablist"
         aria-label={t("bank.parts.label")}
-        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[3fr_7fr]"
+        className="grid gap-2 sm:grid-cols-2 sm:gap-4 xl:grid-cols-[3fr_7fr]"
         {...keys.group}
       >
         {PARTS.map((key) => {
@@ -564,19 +562,19 @@ function PartPicker({
               aria-describedby={`${ids.tab}-state ${ids.tab}-note`}
               disabled={Boolean(card.locked)}
               onClick={() => onChoose(key)}
-              className={cn(CARD_CHOICE, "flex items-start gap-3 p-3", chosen && CARD_CHOSEN)}
+              className={cn(CARD_CHOICE, "flex min-w-0 items-start gap-2 bg-card p-3 sm:gap-3 sm:p-4", chosen && CARD_CHOSEN)}
             >
               <ChoiceMark chosen={chosen} className="mt-1.5" />
               <span className="min-w-0 flex-1 space-y-0.5">
                 <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                  <span id={`${ids.tab}-name`} className="font-expanded text-heading">
+                  <span id={`${ids.tab}-name`} className="text-body font-semibold sm:text-heading">
                     {card.title}
                   </span>
                   <Badge id={`${ids.tab}-state`} variant={badge.variant} mark={badge.mark}>
                     {t(badge.key)}
                   </Badge>
                 </span>
-                <span id={`${ids.tab}-note`} className="block text-small text-muted-foreground">
+                <span id={`${ids.tab}-note`} className={cn("block text-small text-muted-foreground", !card.locked && "max-sm:sr-only")}>
                   {card.locked ?? card.note}
                 </span>
               </span>
@@ -584,7 +582,6 @@ function PartPicker({
           );
         })}
       </div>
-    </Card>
   );
 }
 

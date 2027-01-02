@@ -3,6 +3,8 @@ import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from "
 import { useQueryClient } from "@tanstack/react-query";
 
 import { Badge } from "@/components/ui/badge";
+import { copyText } from "@/components/CopyLink";
+import { useToast } from "@/components/ui/toast";
 import { Button } from "@/components/ui/button";
 import { ChainGate } from "@/components/ChainGate";
 import { TabStrip, tabIds } from "@/components/TabStrip";
@@ -338,9 +340,9 @@ export function GenerateScreen() {
 
   return (
     <div className="space-y-5">
-      <header className="space-y-1.5">
+      <header className="mx-auto w-full max-w-4xl space-y-1.5">
         <div className="flex items-center gap-2">
-          <h1 className="font-display font-expanded text-display">{t("generate.title")}</h1>
+          <h1 className="min-w-0 font-display font-expanded text-display wrap-anywhere">{t("generate.title")}</h1>
           <InfoHint label={t("generate.howItWorks")}>
             {t("generate.howItWorks.body")}
           </InfoHint>
@@ -348,7 +350,7 @@ export function GenerateScreen() {
       </header>
 
       {/* Cleared of the sticky header, which takes a second row of navigation below `xl`. */}
-      <div ref={tabs} className="scroll-mt-44 xl:scroll-mt-24">
+      <div ref={tabs} className="mx-auto w-full max-w-4xl scroll-mt-44 xl:scroll-mt-24">
         <TabStrip
           id={strip}
           label={t("generate.title")}
@@ -519,6 +521,7 @@ function Results({
   const teacher = !useIsStudent();
   const requested = run?.job?.result?.requested;
   const produced = run?.job?.result?.produced;
+  const toast = useToast();
   const asJson = JSON.stringify(
     results.map((r) => r.item),
     null,
@@ -548,7 +551,10 @@ function Results({
             three of them are one question — how do I take this out of here — asked once. */}
         <ExportMenu
           className="ml-auto"
-          onCopy={() => navigator.clipboard.writeText(asJson)}
+          onCopy={async () => {
+            const copied = await copyText(asJson);
+            toast(copied ? { title: t("acc.copied") } : { title: t("action.copyFailed"), tone: "danger" });
+          }}
           onJson={() => download("items.json", asJson, "application/json")}
           onMarkdown={() => download("items.md", toMarkdown(results, profile, t), "text/markdown")}
         />

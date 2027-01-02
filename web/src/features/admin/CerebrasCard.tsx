@@ -83,7 +83,7 @@ function Flight({ cerebras }: { cerebras: CerebrasState }) {
     return (
       // A strip the block holds, so a well (it was a bordered box, the last of the tab).
       <div className="well flex items-center gap-3 px-3 py-2.5 text-small text-muted-foreground">
-        <span className="size-2 rounded-full bg-muted-foreground/40" />
+        <span className="size-2 bg-muted-foreground" />
         {t("cere.noCalls")}
       </div>
     );
@@ -104,8 +104,8 @@ function Flight({ cerebras }: { cerebras: CerebrasState }) {
       <span
         className={
           waiting
-            ? "size-2 shrink-0 animate-pulse rounded-full bg-attention-fill"
-            : "size-2 shrink-0 animate-pulse rounded-full bg-primary"
+            ? "size-2 shrink-0 motion-safe:animate-pulse bg-attention-fill"
+            : "size-2 shrink-0 motion-safe:animate-pulse bg-primary"
         }
       />
       <span className="font-mono text-small">{flying.model}</span>
@@ -158,7 +158,7 @@ function ModelBudget({ entry, single }: { entry: CerebrasModel; single: boolean 
         </Alert>
       ) : null}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
         <Meter
           label={t("cere.meter.requestsMinute")}
           used={entry.windows.minute.requests_used}

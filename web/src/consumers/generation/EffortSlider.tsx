@@ -101,7 +101,7 @@ export function EffortSlider({
       className={cn(
         // `touch-none` so a drag on a phone moves the handle instead of scrolling the page,
         // and the 2px gutter is what the handle overhangs at either end.
-        "w-full max-w-64 touch-none px-0.5 pt-1 select-none",
+        "min-h-11 w-full max-w-64 touch-none px-0.5 pt-1 select-none",
         dragging ? "cursor-grabbing" : "cursor-grab",
       )}
     >
@@ -110,7 +110,7 @@ export function EffortSlider({
         <div
           className={cn(
             "absolute top-1/2 left-0 h-0.5 -translate-y-1/2 bg-primary",
-            !dragging && "transition-[width]",
+            !dragging && "transition-[width] duration-100 motion-reduce:transition-none",
           )}
           style={{ width: at(index) }}
         />
@@ -123,8 +123,8 @@ export function EffortSlider({
         ))}
         <span
           className={cn(
-            "absolute top-1/2 w-1 -translate-x-1/2 -translate-y-1/2 bg-primary outline-2 outline-background",
-            dragging ? "h-5" : "h-4 transition-[left,height]",
+            "absolute top-1/2 w-1 -translate-x-1/2 -translate-y-1/2 bg-attention-fill outline-2 outline-background",
+            dragging ? "h-5" : "h-4 transition-[left,height] duration-100 motion-reduce:transition-none",
           )}
           style={{ left: at(index) }}
         />

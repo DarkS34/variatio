@@ -3,6 +3,17 @@
 Read the root `AGENTS.md` first.
 Read `web/AGENTS.md` and `web/DESIGN.md` first.
 
+## Cobalto
+
+- Keep five tabs and a single section visible. The active location is underlined, not a
+  raised tile. Keep a section's pending count visible until its draft is saved or discarded.
+- Reserve cobalt for action, focus and selection. Maintenance closure, course termination
+  and removal remain destructive. Use neutral styles for system readings and data.
+- In narrow windows, wrap controls, keep action areas reachable and scroll wide tables
+  locally. The save bar floats only with pending work. Focus must clear it.
+- Activity readers are read-only. Keep the administrator's personal access switch distinct
+  from the draft for all users. Never reveal private transcripts in statistics.
+
 ## «Administración»
 
 - «Administración» lives in the account menu (soft red), before «Tema», before «Salir».
@@ -40,7 +51,7 @@ Read `web/AGENTS.md` and `web/DESIGN.md` first.
   «Permisos de uso» is
   `features/admin/FeatureAccess.tsx` (a radio group «Nadie» / «Todas las cuentas» /
   «Cuentas elegidas», the accounts ticked under the last one with the viewer's own row
-  marked, a local draft and one «Guardar los cambios»; the ticks stay on screen, dimmed,
+  marked, a local draft and one «Guardar los cambios»; the ticks stay on screen, muted,
   under another mode because the server keeps the list; one sentence states the SAVED state,
   an administrator's row is locked, ticked while they use the function, with a badge that
   says which, and one line says why (D-245: an administrator uses every function but the ones

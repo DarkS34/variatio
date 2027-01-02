@@ -90,7 +90,7 @@ export function QueueTab({
               <Concepts names={next.concepts} />
             </h2>
             <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
-              <span className="rounded-md border border-border px-2 py-0.5 text-small">
+              <span className="bg-sunk px-2 py-0.5 text-small">
                 {typeLabel(next.item_type)}
               </span>
               <span className="text-small text-muted-foreground">
@@ -123,7 +123,7 @@ export function QueueTab({
               <span className="flex-1 truncate text-body font-medium">
                 <Concepts names={item.concepts} />
               </span>
-              <span className="shrink-0 rounded-md border border-border px-2 py-0.5 text-small">
+              <span className="shrink-0 bg-sunk px-2 py-0.5 text-small">
                 {typeLabel(item.item_type)}
               </span>
             </button>

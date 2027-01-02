@@ -5,6 +5,7 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { FormError } from "@/components/ui/form-error";
+import { InfoHint } from "@/components/ui/hint";
 import { SearchInput } from "@/components/ui/input";
 import { Alert } from "@/components/ui/alert";
 import { LoadError } from "@/components/ui/load-error";
@@ -164,8 +165,7 @@ export function ConfigTab({
       after={
         // What concerns every stage at once sits under their list: where a value comes
         // from, and reading the file again.
-        <div className="space-y-2 px-1">
-          <p className="text-small text-muted-foreground">{t("cfg.intro")}</p>
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -175,6 +175,7 @@ export function ConfigTab({
             {screen.reload.isPending ? <Spinner /> : <RefreshCw />}
             {t("cfg.reload")}
           </Button>
+          <InfoHint label={t("cfg.hintLabel", { label: t("admin.tab.config") })}>{t("cfg.intro")}</InfoHint>
           <FormError error={screen.reload.error} />
         </div>
       }
@@ -477,7 +478,12 @@ function SaveBar({ screen }: { screen: ConfigScreen }) {
   return (
     <>
       <FormError error={screen.save.error} />
-      <div className="sticky bottom-3 flex items-center gap-2 rounded-inner bg-popover p-3 shadow-overlay">
+      <div
+        className={cn(
+          "flex flex-wrap items-center gap-2",
+          screen.dirty && "sticky bottom-3 z-10 bg-popover p-3 shadow-overlay",
+        )}
+      >
         <Button disabled={!screen.dirty || screen.save.isPending} onClick={() => screen.save.mutate()}>
           {screen.save.isPending ? <Spinner /> : <Save />}
           {t("common.save")}
@@ -486,7 +492,7 @@ function SaveBar({ screen }: { screen: ConfigScreen }) {
           {t("common.discard")}
         </Button>
         {screen.dirty ? (
-          <span className="text-small text-muted-foreground">
+          <span role="status" className="text-small text-muted-foreground">
             {plural("cfg.unsaved", Object.keys(screen.draft).length)}
           </span>
         ) : null}
@@ -612,7 +618,7 @@ function SharedBlock({
 
   return (
     <details className="surface group">
-      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 px-5 py-4">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 px-5 py-4 hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring">
         <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" />
         <span className="font-expanded text-body">{t("cfg.shared", { n: shared.length })}</span>
         <span className="text-small text-muted-foreground">{t("cfg.sharedDesc")}</span>
@@ -686,7 +692,7 @@ function OwnerLink({ stageKey, onGo }: { stageKey: string; onGo: (stage: string)
     <button
       type="button"
       onClick={() => onGo(stage.key)}
-      className="inline-flex items-center gap-1.5 text-small text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+      className="inline-flex min-h-8 items-center gap-1.5 text-small text-attention underline-offset-2 hover:underline"
     >
       <StageMark stage={stage} />
       {t("cfg.ownedBy", { stage: t(stage.labelKey) })}

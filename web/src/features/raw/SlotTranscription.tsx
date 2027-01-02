@@ -62,7 +62,7 @@ export function TranscriptionBadge({ slot }: { slot: RawSlot }) {
   // not a channel for a screen reader.
   return (
     <span
-      className="flex size-7 shrink-0 items-center justify-center rounded-full bg-attention-fill text-attention-fill-foreground"
+      className="flex size-7 shrink-0 items-center justify-center text-attention"
       title={t("transcribe.upToDate")}
     >
       <Check aria-hidden className="size-4" strokeWidth={3} />

@@ -66,12 +66,12 @@ export function WorkspaceGenerations({
       </div>
 
       <div className="flex flex-wrap items-end gap-2">
-        <div className="space-y-1">
+        <div className="w-full min-w-0 space-y-1 sm:w-auto">
           <Label htmlFor="wsgen-author">{t("wsgen.author")}</Label>
           <Select
             id="wsgen-author"
             value={author}
-            className="w-56"
+            className="w-full sm:w-56"
             onChange={(event) => {
               setAuthor(event.target.value);
               setOffset(0);
@@ -86,7 +86,7 @@ export function WorkspaceGenerations({
           </Select>
         </div>
         <form
-          className="flex min-w-56 flex-1 items-center gap-2"
+          className="flex min-w-0 basis-full items-center gap-2 sm:min-w-56 sm:flex-1"
           onSubmit={(event) => {
             event.preventDefault();
             setSearch(query.trim());

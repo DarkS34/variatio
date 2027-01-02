@@ -52,7 +52,7 @@ function Scale({
             aria-label={t("rubric.scoreOf", { n: score })}
             aria-pressed={value === score}
             className={cn(
-              "rounded-md h-9 flex-1 border text-body nums transition-colors",
+              "min-h-11 min-w-0 flex-1 border text-body nums transition-colors",
               value === score
                 ? "border-ink bg-ink text-ink-foreground font-medium"
                 : "border-input hover:bg-accent/60",
@@ -66,7 +66,7 @@ function Scale({
           </button>
         ))}
       </div>
-      <div className="flex justify-between text-small text-muted-foreground">
+      <div className="flex justify-between gap-2 text-small text-muted-foreground wrap-anywhere">
         <span>{ends[0]}</span>
         {target ? <span className="text-attention">{t("rubric.target", { target })}</span> : null}
         <span>{ends[1]}</span>
@@ -96,11 +96,11 @@ export function RubricForm({
   const complete = instruments.rubric.every((scale) => draft[key(scale.key)] !== undefined);
 
   return (
-    <section className="surface space-y-4 p-5">
+    <section className="surface space-y-6 p-3 sm:p-5">
       <header className="space-y-1">
         <div className="flex flex-wrap items-center gap-2.5">
           <h2 className="text-heading font-semibold">{t("rubric.title")}</h2>
-          <span className="rounded-full bg-muted px-2 py-0.5 text-micro font-condensed text-muted-foreground uppercase">
+          <span className="bg-muted px-2 py-0.5 text-micro font-condensed text-muted-foreground uppercase">
             {t("common.optional")}
           </span>
           {saved ? (

@@ -108,7 +108,7 @@ export function WorkspacesTab({ overview }: { overview: AdminOverview }) {
       />
 
       <div className="surface p-5">
-        <Table minWidth="60rem">
+        <Table aria-label={t("admin.tab.workspaces")} minWidth="60rem">
           <THead>
             <TR>
               <TH>{t("ws.col.workspace")}</TH>
@@ -123,12 +123,12 @@ export function WorkspacesTab({ overview }: { overview: AdminOverview }) {
           <TBody>
             {overview.workspaces.map((workspace) => (
               <TR key={workspace.id} className="group">
-                <TD className="px-3 py-2">
-                  {workspace.name}
+                <TD className="min-w-48 px-3 py-3">
+                  <span className="block font-medium">{workspace.name}</span>
                   {/* The slug in the code face at the size of the text around it: as a
                       caption (`text-micro`) it took the caption's weight and spacing and
                       read as a bold label. */}
-                  <span className="ml-2 font-mono text-small text-muted-foreground">
+                  <span className="break-all font-mono text-small text-muted-foreground">
                     {workspace.slug}
                   </span>
                   {workspace.warm ? (
@@ -300,7 +300,7 @@ function OwnerCell({ workspace, onChoose }: { workspace: AdminWorkspace; onChoos
     );
   }
   return (
-    <span className="block max-w-[14rem] truncate" title={workspace.owners.map((o) => o.username).join(", ")}>
+    <span className="block max-w-[14rem] break-words" title={workspace.owners.map((o) => o.username).join(", ")}>
       {workspace.owners.map((owner) => owner.name).join(", ")}
     </span>
   );

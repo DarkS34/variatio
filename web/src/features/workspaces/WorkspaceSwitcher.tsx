@@ -66,7 +66,16 @@ export function WorkspaceSwitcher() {
       {/* The rule belongs to the switcher and not to the header: it separates the product's
           name from the subject's, so with no switcher there is nothing to separate. */}
       <span aria-hidden className="h-6 w-px shrink-0 bg-border" />
-      <div className="relative shrink-0" ref={holder}>
+      <div
+        className="relative shrink-0"
+        ref={holder}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape" || !open) return;
+          event.stopPropagation();
+          close();
+          holder.current?.querySelector("button")?.focus();
+        }}
+      >
         {/* The control says what it is, INSIDE itself. The axis the header has no room on is
             the horizontal one — the flanks hold at their own min-content and the nav sits on
             the centre line between them, so every character added to that row moves the
@@ -89,7 +98,7 @@ export function WorkspaceSwitcher() {
               : t("workspace.switcher.choose")
           }
           className={cn(
-            "flex max-w-38 items-center gap-1.5 rounded-lg border border-border bg-sunk px-2.5 py-1 text-body transition-colors hover:bg-accent",
+            "flex min-h-11 max-w-38 items-center gap-1.5 px-2.5 py-1 text-body transition-colors hover:bg-accent",
             open && "bg-accent",
           )}
         >
@@ -110,7 +119,7 @@ export function WorkspaceSwitcher() {
         {open ? (
           <div
             role="menu"
-            className="absolute left-0 top-full z-40 mt-2 w-72 overflow-hidden rounded-inner bg-popover text-popover-foreground shadow-overlay"
+            className="absolute -left-14 top-full z-40 mt-2 max-h-[70dvh] w-72 max-w-[calc(100vw-3rem)] overflow-y-auto border sm:left-0 rounded-inner bg-popover text-popover-foreground shadow-overlay"
           >
             <div className="max-h-72 overflow-y-auto p-1">
               {workspaces.map((workspace) => (
@@ -132,7 +141,7 @@ export function WorkspaceSwitcher() {
                   />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate">{workspace.name}</span>
-                    <span className="block truncate font-mono text-[12px] text-muted-foreground">
+                    <span className="block truncate font-mono text-small text-muted-foreground">
                       {workspace.slug}
                     </span>
                   </span>
@@ -222,7 +231,7 @@ function CreateForm({ onDone }: { onDone: () => void }) {
         onChange={(event) => setName(event.target.value)}
       />
       <div className="flex flex-col gap-1">
-        <span className="text-[12px] text-muted-foreground">{t("workspace.language.title")}</span>
+        <span className="text-small text-muted-foreground">{t("workspace.language.title")}</span>
         <div role="group" aria-label={t("workspace.language.title")} className="flex gap-1">
           {LANGUAGES.map((option) => (
             <button
@@ -241,7 +250,7 @@ function CreateForm({ onDone }: { onDone: () => void }) {
             </button>
           ))}
         </div>
-        <span className="text-[12px] text-muted-foreground">
+        <span className="text-small text-muted-foreground">
           {t("workspace.language.onlyAtCreation")}
         </span>
       </div>
@@ -251,7 +260,7 @@ function CreateForm({ onDone }: { onDone: () => void }) {
       ) : touched && !valid ? (
         <p className="text-small text-destructive">{t("workspace.nameRequired")}</p>
       ) : (
-        <p className="text-[12px] text-muted-foreground">{t("workspace.startsEmpty")}</p>
+        <p className="text-small text-muted-foreground">{t("workspace.startsEmpty")}</p>
       )}
       <div className="flex gap-2">
         <Button type="submit" size="sm" className="flex-1" disabled={create.isPending}>

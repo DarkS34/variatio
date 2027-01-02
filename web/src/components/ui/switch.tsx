@@ -43,14 +43,14 @@ export function Switch({
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        "inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
-        checked ? "bg-ink" : "bg-muted",
+        "inline-flex h-6 w-10 shrink-0 items-center border border-input transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50",
+        checked ? "border-attention-fill bg-attention-fill" : "bg-muted",
       )}
     >
       <span
         className={cn(
-          "block size-4 rounded-full bg-card ring-1 ring-border transition-transform",
-          checked ? "translate-x-4" : "translate-x-0.5",
+          "block size-4 transition-transform",
+          checked ? "translate-x-[19px] bg-attention-fill-foreground" : "translate-x-[3px] bg-muted-foreground",
         )}
       />
     </button>

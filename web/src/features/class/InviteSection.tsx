@@ -260,9 +260,9 @@ function LiveLink({ link, subject }: { link: ClassLinkView; subject: string }) {
               aria-valuemin={0}
               aria-valuemax={link.max_uses}
               aria-valuenow={link.uses}
-              className="h-2 overflow-hidden rounded-full bg-muted"
+              className="h-2 overflow-hidden bg-muted"
             >
-              <span className="block h-full rounded-full bg-ink" style={{ width: `${filled}%` }} />
+              <span className="block h-full bg-ink" style={{ width: `${filled}%` }} />
             </div>
             <p className="text-small text-muted-foreground">
               {t(link.expired ? "class.link.expiredOn" : "class.link.expiresOn", { date: dateTime(link.expires_at) })}
@@ -437,7 +437,7 @@ return (
         value={value}
         min={toLocalInput(new Date())}
         max={toLocalInput(inDays(TEACHER_LINK_MAX_DAYS))}
-        className="w-56"
+        className="w-full min-w-0 max-w-full sm:w-56"
         onChange={(event) => onChange(event.target.value)}
       />
     </div>
@@ -480,7 +480,7 @@ return (
   <Dialog open={open} onClose={onClose} title={t("class.link.qrTitle", { subject })} className="max-w-3xl">
     {drawing ? (
       <div className="flex flex-col items-center gap-4">
-        <div className="well w-full max-w-[min(64vh,34rem)] rounded-inner p-3">
+        <div className="w-full max-w-[min(64vh,34rem)] bg-qr p-3">
           <svg
             viewBox={`0 0 ${drawing.size} ${drawing.size}`}
             role="img"

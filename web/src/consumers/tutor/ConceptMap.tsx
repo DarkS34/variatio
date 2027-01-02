@@ -151,7 +151,7 @@ export function ConceptMap({ map }: { map: ConceptMapData | null | undefined }) 
 
           <span
             data-map="concept"
-            className="rounded-full bg-ink px-4 py-1.5 text-center text-body font-semibold text-ink-foreground"
+            className="bg-ink px-4 py-1.5 text-center text-body font-semibold text-ink-foreground"
           >
             {map.concept}
           </span>

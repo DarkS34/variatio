@@ -13,7 +13,7 @@ import { useT } from "@/lib/i18n";
 /**
  * The door of the installation, on the panel that runs it.
  *
- * It is deliberately NOT a seventh tab, nor a section of one. The six tabs are six subjects
+ * It is deliberately not a tab, nor a section of one. The five tabs are five subjects
  * an administrator works on; this is one switch that changes what everybody else sees, and
  * burying a switch of that reach one click deep is how it gets left on. It sits in the
  * header, silent while the door is open — one line beside the title, what it does behind an
@@ -55,11 +55,11 @@ export function MaintenanceSwitch() {
 
   if (!active) {
     return (
-      <div className="flex items-center gap-2 pb-1 text-small text-muted-foreground">
+      <div className="flex min-h-11 flex-wrap items-center gap-2 text-small text-muted-foreground">
         <Wrench className="size-4 shrink-0" />
         <span className="text-foreground">{t("maint.title")}</span>
         <InfoHint label={t("maint.hintLabel")}>{t("maint.body")}</InfoHint>
-        <span className="ml-2">{t("maint.stateOpen")}</span>
+        <span className="font-medium">{t("maint.stateOpen")}</span>
         {toggle}
       </div>
     );
@@ -69,7 +69,7 @@ export function MaintenanceSwitch() {
     <section className="surface w-full bg-[color-mix(in_oklab,var(--destructive)_10%,var(--card))] p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <Wrench className="mt-0.5 size-4 shrink-0 animate-pulse-soft text-destructive" />
+          <Wrench className="mt-0.5 size-4 shrink-0 motion-safe:animate-pulse-soft text-destructive" />
           <div className="min-w-0">
             <p className="font-medium">{t("maint.closed")}</p>
             <p className="text-small text-muted-foreground">

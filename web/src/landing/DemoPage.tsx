@@ -61,38 +61,40 @@ export function DemoPage() {
 
   return (
     <div className="flex h-dvh flex-col">
-      <div className="flex shrink-0 items-center justify-between gap-3 bg-sunk px-3 py-2 sm:px-5">
+      <div className="flex shrink-0 items-center justify-between gap-1 border-b border-border bg-sunk px-1 py-1 sm:gap-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
-          <Link to="/" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "shrink-0")}>
+          <Link to="/" className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-11 shrink-0 px-1 sm:px-3")}>
             <ArrowLeft />
             {t("landing.demoPage.back")}
           </Link>
           <span aria-hidden className="hidden h-5 w-px bg-border sm:block" />
           <span className="hidden truncate text-small font-medium sm:inline">{t("landing.demo.window")}</span>
-          <Badge variant="outline" className="hidden whitespace-nowrap md:inline-flex">
+          <Badge variant="outline" className="hidden whitespace-nowrap xl:inline-flex">
             {t("landing.demo.sample")}
           </Badge>
         </div>
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <div className="flex shrink-0 items-center sm:gap-2">
           {arriving ? (
             <span role="status" className="flex items-center gap-2 px-2 text-small text-muted-foreground">
               <Spinner className="size-4" />
-              <span className="hidden md:inline">{t("landing.demoPage.arriving")}</span>
+              <span className="sr-only xl:not-sr-only">{t("landing.demoPage.arriving")}</span>
             </span>
           ) : null}
           {missing ? (
             <Button
               size="sm"
+              className="h-11 min-w-11 px-2"
               aria-label={t("landing.demoPage.samples")}
               title={t("landing.demoPage.samplesHint")}
               onClick={() => world.addSamples()}
             >
               <FilePlus2 />
-              <span className="hidden md:inline">{t("landing.demoPage.samples")}</span>
+              <span className="hidden xl:inline">{t("landing.demoPage.samples")}</span>
             </Button>
           ) : null}
           <Button
             size="sm"
+            className="h-11 min-w-11 px-2"
             variant="ghost"
             aria-label={t("landing.demo.reset")}
             title={t("landing.demo.reset")}
@@ -103,6 +105,7 @@ export function DemoPage() {
           </Button>
           <Button
             size="sm"
+            className="h-11 min-w-11 px-2"
             variant="outline"
             aria-label={t("landing.demo.skip")}
             title={t("landing.demo.skip")}
@@ -111,7 +114,7 @@ export function DemoPage() {
             <SkipForward />
             <span className="hidden lg:inline">{t("landing.demo.skip")}</span>
           </Button>
-          <span aria-hidden className="mx-1 h-5 w-px bg-border" />
+          <span aria-hidden className="mx-1 hidden h-5 w-px bg-border sm:block" />
           <LanguageSwitch />
         </div>
       </div>

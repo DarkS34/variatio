@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
 export function LanguageSwitch() {
   const { t, language } = useT();
   return (
-    <div role="group" aria-label={t("landing.language")} className="flex items-center gap-0.5">
-      <Globe aria-hidden className="mr-1 size-4 text-muted-foreground" />
+    <div role="group" aria-label={t("landing.language")} className="flex items-center">
+      <Globe aria-hidden className="mr-1 hidden size-4 text-muted-foreground sm:block" />
       {LANGUAGES.map((option) => (
         <button
           key={option}
@@ -22,10 +22,10 @@ export function LanguageSwitch() {
           aria-pressed={language === option}
           onClick={() => localeStore.set(option)}
           className={cn(
-            "h-7 rounded-md px-2 font-condensed text-small font-semibold uppercase transition-colors",
+            "size-11 font-condensed text-small font-semibold uppercase transition-colors",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             language === option
-              ? "bg-sunk text-foreground"
+              ? "text-attention underline underline-offset-4"
               : "text-muted-foreground hover:text-foreground",
           )}
         >

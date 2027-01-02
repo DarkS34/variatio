@@ -68,9 +68,9 @@ export function EngineChoice({ config }: { config: EngineSettings }) {
                 onClick={() => config.change(setting.key, choice)}
                 className={cn(
                   CARD_CHOICE,
-                  "flex items-start gap-3 p-3",
+                  "flex min-w-0 items-start gap-3 p-4",
                   chosen && CARD_CHOSEN,
-                  chosen && pending && "ring-1 ring-attention",
+                  chosen && pending && "border-attention",
                 )}
               >
                 {/* The square the mark is made of: filled is the one in force. */}

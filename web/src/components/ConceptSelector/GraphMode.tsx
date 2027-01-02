@@ -49,15 +49,15 @@ export function GraphMode({
   // Where a concept sits in the prerequisite order is what the bands above already say.
   return (
     <div className="flex h-full flex-col">
-      <div className="shrink-0 border-b border-border px-4 py-2 sm:px-6">
-        <div className="mx-auto flex max-w-[110rem] flex-wrap items-center gap-2">
+      <div className="thin-scroll shrink-0 overflow-x-auto border-b border-border px-3 py-2 sm:px-6">
+        <div className="mx-auto flex w-max min-w-full items-center gap-2">
           <span className="text-micro font-condensed uppercase text-muted-foreground">
             {t("concept.prerequisiteLevels")}
           </span>
           {bands.map((band) => (
             <div
               key={band.level}
-              className="flex items-center gap-1.5 rounded-md border border-border bg-card px-2 py-1 text-small"
+              className="flex items-center gap-1.5 border-l border-border px-3 text-small"
             >
               <span className="font-semibold">N{band.level}</span>
               <span
@@ -73,7 +73,7 @@ export function GraphMode({
                 disabled={band.upTo.length === 0}
                 onClick={() => onAdd(band.upTo)}
                 title={t("concept.chooseUpToLevel", { level: band.level })}
-                className="rounded px-1.5 py-0.5 text-small text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40 disabled:hover:bg-transparent"
+                className="min-h-9 px-1.5 py-0.5 text-small text-attention transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40 disabled:hover:bg-transparent"
               >
                 {t("concept.upToHere")}
               </button>
@@ -82,7 +82,7 @@ export function GraphMode({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 p-4 sm:px-6">
+      <div className="min-h-0 flex-1 p-2 sm:p-4 sm:px-6">
         <GraphCanvas
           graph={graph}
           selected={null}

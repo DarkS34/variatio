@@ -169,7 +169,7 @@ export function UsesSection({ group = null, scope }: { group?: number | null; sc
             const still = use.key === "tutor" && !uses.data.tutor_offered;
             const on = still ? false : Boolean(uses.data[use.key]);
             return (
-              <li key={use.key} className="flex items-start justify-between gap-4">
+              <li key={use.key} className="flex min-h-11 items-center justify-between gap-4">
                 <div className="min-w-0 space-y-0.5">
                   <p className="font-medium">{t(use.label)}</p>
                   <p className="text-small text-muted-foreground">
@@ -214,14 +214,14 @@ function GroupToolRow({
   const word = (option: GroupTool) =>
     t(option === null ? "class.uses.asSubject" : option ? "class.uses.yes" : "class.uses.no");
   return (
-    <li className="flex flex-wrap items-start justify-between gap-4">
+    <li className="flex flex-wrap items-center justify-between gap-3">
       <div className="min-w-0 space-y-0.5">
         <p className="font-medium">{label}</p>
         <p className="text-small text-muted-foreground">
           {t(still ? "class.uses.tutor.notOffered" : subjectOpen ? "class.uses.subjectOpen" : "class.uses.subjectClosed")}
         </p>
       </div>
-      <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2" {...radios.group}>
+      <div role="radiogroup" aria-label={label} className="flex w-full flex-wrap gap-2 sm:w-auto" {...radios.group}>
         {values.map((option) => (
           <ChoicePill
             key={String(option)}

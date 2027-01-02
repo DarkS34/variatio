@@ -60,7 +60,7 @@ export function TechnicalDetails({ run }: { run: RunView }) {
                   <span className="w-14 shrink-0 nums text-muted-foreground">
                     {score.toFixed(3)}
                   </span>
-                  <div className="h-1.5 w-24 shrink-0 overflow-hidden rounded-full bg-muted">
+                  <div className="h-1.5 w-24 shrink-0 overflow-hidden bg-muted">
                     <div className="h-full bg-primary" style={{ width: `${Math.min(100, score * 100)}%` }} />
                   </div>
                   <span className="min-w-0 truncate">{name}</span>

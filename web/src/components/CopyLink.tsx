@@ -1,8 +1,9 @@
-import { Check, Copy, X } from "lucide-react";
-import { useState } from "react";
+import { Check, CircleAlert, Copy, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { useT } from "@/lib/i18n";
 
@@ -46,6 +47,16 @@ export function CopyLink({
   );
 }
 
+/** Only acknowledge a completed write. Clipboard access may be missing or denied. */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Put some text on the clipboard and say so for a moment.
  *
@@ -56,30 +67,63 @@ export function CopyButton({
   text,
   label,
   compact = false,
+  className,
 }: {
   text: string;
   label?: string;
   compact?: boolean;
+  className?: string;
 }) {
   const { t } = useT();
-  const [copied, setCopied] = useState(false);
-  const name = copied ? t("acc.copied") : (label ?? t("acc.copy"));
+  const [status, setStatus] = useState<"idle" | "pending" | "copied" | "failed">("idle");
+  const writing = useRef(false);
+  const pending = status === "pending";
+  const name = label ?? t("acc.copy");
+  const feedback = {
+    idle: "",
+    pending: t("stream.inProgress"),
+    copied: t("acc.copied"),
+    failed: t("action.copyFailed"),
+  }[status];
+
+  useEffect(() => {
+    if (status !== "copied" && status !== "failed") return;
+    const timer = window.setTimeout(() => setStatus("idle"), status === "copied" ? 1500 : 4000);
+    return () => window.clearTimeout(timer);
+  }, [status]);
+
+  async function copy() {
+    if (writing.current) return;
+    writing.current = true;
+    setStatus("pending");
+    const success = await copyText(text);
+    writing.current = false;
+    setStatus(success ? "copied" : "failed");
+  }
+
   return (
-    <Button
-      type="button"
-      size={compact ? "icon-sm" : "sm"}
-      variant={compact ? "ghost" : "outline"}
-      title={compact ? name : undefined}
-      aria-label={compact ? name : undefined}
-      onClick={() => {
-        navigator.clipboard.writeText(text);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 1500);
-      }}
-    >
-      {copied ? <Check /> : <Copy />}
-      {compact ? null : name}
-    </Button>
+    <>
+      <Button
+        type="button"
+        size={compact ? "icon-sm" : "sm"}
+        variant={compact ? "ghost" : "outline"}
+        className={className}
+        title={compact ? feedback || name : undefined}
+        aria-label={compact ? name : undefined}
+        aria-busy={pending}
+        aria-disabled={pending}
+        onClick={copy}
+      >
+        <span aria-hidden className="grid [&>svg]:col-start-1 [&>svg]:row-start-1 [&>svg]:transition-[opacity,filter]">
+          <Check className={status === "copied" ? "" : "opacity-0 blur-[2px]"} />
+          <Copy className={status === "idle" ? "" : "opacity-0 blur-[2px]"} />
+          {pending && <Spinner />}
+          {status === "failed" && <CircleAlert className="text-destructive" />}
+        </span>
+        {compact ? null : pending ? name : feedback || name}
+      </Button>
+      <span role="status" className="sr-only">{feedback}</span>
+    </>
   );
 }
 

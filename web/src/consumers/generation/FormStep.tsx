@@ -6,27 +6,8 @@ import { InfoHint } from "@/components/ui/hint";
 import { cn } from "@/lib/utils";
 import { useT } from "@/lib/i18n";
 
-/**
- * The shell of every card the form offers as a choice: a modality in «¿Qué tipo de
- * ejercicio?», a rung in «¿De qué nivel?».
- *
- * The height is FIXED and it is one number for both, so a rung sits in the same box as a
- * modality does. 8.3125rem (133 px) is not chosen: it is what a modality card measured
- * when its description was clamped at three lines — border, `p-2.5`, a `text-body`
- * title, the mono key line and three `text-small` lines — and the rung is now held to it
- * rather than to its own clause, whose length is the criterion writer's. `overflow-hidden`
- * is what keeps a clause longer than the box from spilling past the border.
- *
- * It fixes the height and the material, and NOTHING ELSE: each list keeps its own layout —
- * the modalities in two columns, the rungs one under the next, because the rungs are a
- * ladder and a ladder is read down.
- *
- * The material is `.raised`: a card stands out of its step's block because it can be
- * pressed, and the chosen one is pressed in (`CHOICE_CHOSEN`). The border stays, transparent:
- * it is one of the pixels the height above was measured with.
- */
-export const CHOICE_CARD = cn(CARD_CHOICE, "h-[8.3125rem] overflow-hidden p-2.5");
-/** The chosen card: carved into the block it stood out of. */
+/** Share a minimum size but allow long labels and enlarged text to reflow. */
+export const CHOICE_CARD = cn(CARD_CHOICE, "min-h-24 min-w-0 p-3 wrap-anywhere");
 export const CHOICE_CHOSEN = CARD_CHOSEN;
 
 /**
@@ -69,8 +50,8 @@ export function FormStep({
     <section
       className={cn(
         // The open step is the block; a step ahead or behind has no frame at all.
-        "animate-slide-up p-2 transition-shadow",
-        open && "surface",
+        "min-w-0 p-1 transition-colors duration-100 sm:p-2",
+        open ? "surface" : "border-b border-border",
       )}
     >
       {/* THE WHOLE ROW OPENS THE STEP, AND THE (i) IS NOT PART OF IT. It used to be — an
@@ -89,39 +70,35 @@ export function FormStep({
           aria-expanded={open}
           aria-labelledby={names.join(" ")}
           className={cn(
-            "absolute inset-0 rounded-xl transition-colors",
+            "absolute inset-0 transition-colors duration-100",
             !open && "hover:bg-accent/40",
           )}
         />
 
-        <div className="pointer-events-none relative flex w-full items-center gap-2.5 px-3 py-2.5 text-left">
+        <div className="pointer-events-none relative flex min-h-12 w-full items-center gap-2.5 px-2 py-2.5 text-left sm:px-3">
           {/* The ordinal stays and the check goes BESIDE it: a mark replacing the number
               leaves a half-filled form reading "✓ · 2 · ✓ · 4 · 5", where the steps that
               keep a number no longer describe a sequence. A number that disappears is not an
               ordinal, so "answered" is additive — the tint plus a check on the corner. */}
           <span
             className={cn(
-              "relative flex size-6 shrink-0 items-center justify-center rounded-full text-small font-semibold nums transition-colors",
-              answered
-                ? "bg-primary/12 text-primary"
-                : open
-                  ? "bg-ink text-ink-foreground"
-                  : "bg-muted text-muted-foreground",
+              "relative flex size-7 shrink-0 items-center justify-center text-small font-semibold nums transition-colors",
+              open ? "bg-attention-fill text-attention-fill-foreground" : "bg-sunk text-muted-foreground",
             )}
           >
             {index}
             {answered && !open ? (
-              <span className="absolute -bottom-0.5 -right-0.5 flex size-3 items-center justify-center rounded-full bg-ink text-ink-foreground">
+              <span className="absolute -bottom-0.5 -right-0.5 flex size-3 items-center justify-center bg-ink text-ink-foreground">
                 <Check className="size-2 stroke-[4]" />
               </span>
             ) : null}
           </span>
 
           <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-1.5">
+            <span className="flex flex-wrap items-center gap-1.5">
               <span
                 id={`${id}-title`}
-                className={cn("text-body font-medium", !open && !answered && "text-muted-foreground")}
+                className={cn("text-body font-semibold wrap-anywhere", !open && !answered && "text-muted-foreground")}
               >
                 {title}
               </span>
@@ -145,16 +122,13 @@ export function FormStep({
             ) : null}
           </span>
 
-          {/* `focus-within` as well as `hover`: the repo already settled this for the bank's
-              row actions and the raw document rows — a control that exists only under a
-              pointer does not exist for a keyboard, and on a touch screen never at all. */}
           {!open ? (
-            <Pencil className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100" />
+            <Pencil className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-attention" />
           ) : null}
         </div>
       </div>
 
-      {open ? <div className="animate-fade-in space-y-3 px-3 pb-3">{children}</div> : null}
+      {open ? <div className="animate-fade-in space-y-4 px-2 pb-3 sm:px-3">{children}</div> : null}
     </section>
   );
 }

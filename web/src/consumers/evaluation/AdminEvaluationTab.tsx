@@ -279,7 +279,7 @@ function FilterBar({
           onChange={(event) =>
             onFilters({ ...filters, account: event.target.value ? Number(event.target.value) : null })
           }
-          className="w-56"
+          className="w-full sm:w-56"
         >
           <option value="">{t("adminEvaluation.allAccounts")}</option>
           {filters.account != null && !current ? (
@@ -299,7 +299,7 @@ function FilterBar({
           aria-label={t("adminEvaluation.filterByWorkspace")}
           value={filters.workspace ?? ""}
           onChange={(event) => onFilters({ ...filters, workspace: event.target.value || null })}
-          className="w-52"
+          className="w-full sm:w-52"
         >
           <option value="">{t("adminEvaluation.allWorkspaces")}</option>
           {data.filters.workspaces.map((slug) => (
@@ -323,7 +323,7 @@ function FilterBar({
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="flex flex-col gap-1">
+    <label className="flex min-w-0 w-full flex-col gap-1 sm:w-auto">
       <span className="text-micro font-condensed uppercase text-muted-foreground">{label}</span>
       {children}
     </label>
@@ -400,7 +400,7 @@ function Section({
 }) {
   return (
     <section className="space-y-4">
-      <header className="flex items-start justify-between gap-4">
+      <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0 space-y-1">
           {eyebrow ? (
             <p className="text-micro font-condensed uppercase text-muted-foreground">{eyebrow}</p>
@@ -793,7 +793,7 @@ function Reliability({ aggregates }: { aggregates: EvaluationAggregates }) {
       <h3 className="text-small font-medium text-muted-foreground">
         {t("adminEvaluation.noValidItem")}
       </h3>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid gap-3 sm:grid-cols-3">
         {ARMS.map((arm) => {
           const counts = aggregates.arm_status[arm] ?? {};
           const bad = (counts.failed ?? 0) + (counts.unavailable ?? 0);
@@ -843,7 +843,7 @@ function Rubric({ aggregates }: { aggregates: EvaluationAggregates }) {
           if (!entry) return null;
           return (
             <div key={key} className="flex items-center gap-2">
-              <span className="w-40 shrink-0 truncate text-small text-muted-foreground">
+              <span className="w-2/5 shrink-0 break-words text-small text-muted-foreground sm:w-40">
                 {t(RUBRIC_LABELS[key])}
               </span>
               <div className="relative h-2.5 flex-1 overflow-hidden rounded-[2px] bg-muted">
@@ -976,7 +976,7 @@ function EvaluatorsTable({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span className="text-small text-muted-foreground">
           {selected.size > 0
             ? plural("adminEvaluation.records.selected", selected.size)
@@ -1142,7 +1142,7 @@ function SessionsTable({ rows }: { rows: SessionRow[] }) {
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span className="text-small text-muted-foreground">
           {selected.size > 0
             ? plural("sessions.selected", selected.size)
@@ -1160,7 +1160,7 @@ function SessionsTable({ rows }: { rows: SessionRow[] }) {
         </Button>
       </div>
       {/* A list that scrolls inside its block is held in a well: the cut needs an edge. */}
-    <div className="well thin-scroll max-h-[28rem] overflow-y-auto px-3 py-1">
+    <div className="thin-scroll max-h-[28rem] overflow-y-auto px-3 py-1">
       <Table minWidth="48rem">
         <THead>
           <TR>

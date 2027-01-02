@@ -46,14 +46,11 @@ export function MaintenanceScreen({
         <Lockup className="mb-6" />
 
         <Card className="p-6 sm:p-8">
-          <div className="flex items-center gap-3">
-            {/* The pulse is the one motion `prefers-reduced-motion` keeps, and for the
-                same reason it keeps it on a build: it is what says this is a state
-                somebody is holding, not a page that failed to load. */}
-            <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_oklch,var(--attention)_14%,transparent)] text-attention">
-              <Wrench className="size-4 animate-pulse-soft" />
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+            <span className="inline-flex size-9 shrink-0 items-center justify-center bg-sunk text-attention">
+              <Wrench className="size-4 motion-safe:animate-pulse-soft" />
             </span>
-            <h1 className="font-display font-expanded text-title sm:text-display">
+            <h1 className="min-w-0 break-words font-display font-expanded text-title sm:text-display">
               {t("maintenance.title")}
             </h1>
           </div>
@@ -61,7 +58,7 @@ export function MaintenanceScreen({
           {/* Whoever closed the door writes the notice; with none written the sentence is
               the catalogue's, because the interface language belongs to the account and a
               default sent by the API could only ever be right for half the readers. */}
-          <p className="mt-5 text-body text-foreground">
+          <p className="mt-5 whitespace-pre-wrap break-words text-body text-foreground">
             {state.message || t("maintenance.defaultMessage")}
           </p>
 
@@ -72,12 +69,12 @@ export function MaintenanceScreen({
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-2">
-            <Button variant="outline" onClick={onRetry}>
+            <Button variant="attention" className="min-h-11" onClick={onRetry}>
               <RefreshCw />
               {t("maintenance.checkAgain")}
             </Button>
             {canLogIn ? (
-              <Button variant="ghost" onClick={() => setLogin(true)}>
+              <Button variant="ghost" className="h-auto min-h-11 whitespace-normal" onClick={() => setLogin(true)}>
                 {t("maintenance.loginAsAdmin")}
               </Button>
             ) : null}

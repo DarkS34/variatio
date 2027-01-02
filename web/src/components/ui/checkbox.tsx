@@ -42,11 +42,11 @@ export function Checkbox({
         onCheckedChange(!checked);
       }}
       className={cn(
-        "relative inline-flex size-4 shrink-0 items-center justify-center rounded-[5px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40",
+        "relative inline-flex size-4 shrink-0 items-center justify-center pressable border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40",
         // The same 24 px target the (i) gets, and for the same reason: the bank draws 41
         // of these in a column sized to the box, so growing the box would re-space every
         // row of a forty-row table. The pseudo-element is only hit testing.
-        "before:absolute before:-inset-1 before:content-['']",
+        "before:absolute before:-inset-[5px] before:content-['']",
         marked
           ? "border-ink bg-ink text-ink-foreground"
           : "border-input bg-transparent hover:border-primary/70 hover:bg-accent",

@@ -78,11 +78,11 @@ export function GroupsSection({
                 <Users className="size-4 shrink-0 text-muted-foreground" aria-hidden />
                 <button
                   type="button"
-                  className="min-w-0 flex-1 text-left"
+                  className="min-h-11 min-w-0 flex-1 text-left hover:text-attention focus-visible:outline-2 focus-visible:outline-ring"
                   onClick={() => onOpen(group.id)}
                   title={t("class.groups.open", { name: group.name })}
                 >
-                  <span className="block truncate font-medium hover:underline">{group.name}</span>
+                  <span className="block break-words font-medium hover:underline">{group.name}</span>
                   <span className="block text-small text-muted-foreground">
                     {plural("class.studentCount", group.students)}
                   </span>

@@ -110,15 +110,6 @@ const darkSrc = block(/:root\[data-theme="dark"\]\s*\{([\s\S]*?)\n\}/);
 const light = tokensIn(lightSrc);
 const dark = { ...light, ...tokensIn(darkSrc) };
 
-// The OKLCH lightness each token is written at, per mode, for the rule below.
-function lightnessIn(text) {
-  const out = {};
-  for (const [, name, L] of text.matchAll(/(--[\w-]+)\s*:\s*oklch\(\s*([\d.]+)\s/g)) out[name] = Number(L);
-  return out;
-}
-const lightL = lightnessIn(lightSrc);
-const darkL = { ...lightL, ...lightnessIn(darkSrc) };
-
 // ---------------------------------------------------------------- the claims
 
 const TEXT = [
@@ -135,7 +126,7 @@ const TEXT = [
 ];
 const SURFACES = ["--background", "--card"];
 // A separator carries no information, so WCAG asks nothing of it; a control outline does.
-const OUTLINE = { "--input": 3, "--border": 1.3 };
+const OUTLINE = { "--ring": 3, "--input": 3, "--border": 1.3 };
 const SEMANTIC = ["--primary", "--attention", "--settled", "--destructive", "--evaluation", "--function"];
 const ARMS = ["--arm-naive", "--arm-rag", "--arm-system"];
 // The colours of a DESTINATION — a function with a door of its own — rather than of a state.
@@ -173,11 +164,18 @@ const TINTED = [
 // Derived from the token names rather than listed, so a new pair is covered by existing.
 const TEXT_MIN = 4.5;
 const DE_MIN = 15;
-// NO WHITE ANYWHERE (user's rule, 2026-10-04): no token, the light half of a shadow included,
-// is lighter than this, in either mode. 0.93 is the lightest the Atlas material spends — its
-// popover and its pale sea-glass — and above it a tint stops reading as a colour and starts
-// reading as white.
-const WHITE_MAX = 0.93;
+// Keep the theme identity distinct from functional contrast checks.
+const PALETTE = {
+  "--background": ["#F6F9FF", "#0E162A"],
+  "--card": ["#FFFFFF", "#172440"],
+  "--foreground": ["#101D39", "#EDF4FF"],
+  "--muted-foreground": ["#435578", "#B6C8E8"],
+  "--sunk": ["#E6EEFF", "#1C2B49"],
+  "--border": ["#B8C9EA", "#354D78"],
+  "--attention": ["#1447CC", "#98BCFF"],
+  "--attention-fill": ["#134BEA", "#82AEFF"],
+  "--attention-fill-foreground": ["#FFFFFF", "#08152E"],
+};
 
 let failures = 0;
 const fail = (line) => { failures++; console.log(`  FALLA  ${line}`); };
@@ -186,11 +184,10 @@ const ok = (line) => console.log(`  ok     ${line}`);
 for (const [mode, tokens] of [["claro", light], ["oscuro", dark]]) {
   console.log(`\n== ${mode} ==`);
 
-  const lightness = mode === "claro" ? lightL : darkL;
-  const whites = Object.entries(lightness).filter(([, L]) => L > WHITE_MAX);
-  whites.length
-    ? whites.forEach(([name, L]) => fail(`${name} L ${L} > ${WHITE_MAX}: blanco`))
-    : ok(`ningún token por encima de L ${WHITE_MAX} (${Object.keys(lightness).length} medidos)`);
+  for (const [name, pair] of Object.entries(PALETTE)) {
+    const expected = pair[mode === "claro" ? 0 : 1];
+    if (!tokens[name] || hex(tokens[name]) !== expected) fail(name + " debe ser " + expected);
+  }
 
   for (const name of TEXT) {
     if (!tokens[name]) { fail(`${name} no existe`); continue; }
@@ -218,7 +215,7 @@ for (const [mode, tokens] of [["claro", light], ["oscuro", dark]]) {
 
   for (const [name, min] of Object.entries(OUTLINE)) {
     if (!tokens[name]) { fail(`${name} no existe`); continue; }
-    const ratio = contrast(tokens[name], tokens["--background"]);
+    const ratio = Math.min(...SURFACES.map((s) => contrast(tokens[name], tokens[s])));
     const line = `${name.padEnd(20)} ${hex(tokens[name])}  ${ratio.toFixed(2)} (mín ${min})`;
     ratio >= min ? ok(line) : fail(`${line}`);
   }

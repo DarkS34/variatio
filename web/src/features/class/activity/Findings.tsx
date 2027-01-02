@@ -54,14 +54,14 @@ export function Findings({ findings, figures }: { findings: ActivityFinding[]; f
             <li key={index} className="flex items-baseline gap-4">
               <span
                 className={cn(
-                  "nums w-14 shrink-0 text-right font-display font-expanded text-title",
+                  "nums min-w-12 shrink-0 text-right font-display font-expanded text-title",
                   view.act ? "text-attention" : "text-foreground",
                 )}
                 aria-hidden
               >
                 {view.figure}
               </span>
-              <span className="text-body">{view.text}</span>
+              <span className="min-w-0 break-words text-body">{view.text}</span>
             </li>
           ))}
         </ul>

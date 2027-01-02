@@ -10,12 +10,12 @@ Read `web/AGENTS.md` and `web/DESIGN.md` first. The server's side is `server/ban
   user's decision of 2026-10-08, which merged the steps «Tipos de ejercicio» and «Banco de
   ejercicios»; `/prepare/profile` redirects here): TWO parts, ONE on screen — the types of
   exercise (`ProfilePart`, the profile editor under a headless `StageGate`), then the bank
-  (`BankPart`). A block at the top, under the bar, chooses the part (`PartPicker`, the user's
+  (`BankPart`). Two choices at the top, below the bar, select the part (`PartPicker`, the user's
   request of the same day, drawn as the engine's choice): two `CARD_CHOICE` cards, the types
   three tenths of the line and the bank seven from `xl` (halves below it, stacked on a
   phone), each with the square of the choice, its name, its state as a `Badge` in the bar's
-  words and tones («Hecho», «Te toca ahora» in coral, «Después», «Construyendo», plus
-  «Modificando» and «Con cambios») and one sentence of what it is. They are tabs
+  words and tones («Hecho», «Te toca ahora» in the attention colour, «Después», «Construyendo», plus
+  «Modificando» and «Con cambios») and one sentence of what it is. On phones keep the description accessible without repeating it visually; a lock reason is always visible. They are tabs
   (`role="tab"`, the keys of `useRadioGroup`); the panel not on screen stays mounted and
   hidden, so a draft survives the switch. Where each part stands, which may be opened and
   which a visit opens on is `features/bank/parts.readParts`, tested: the bank's card is
@@ -25,7 +25,7 @@ Read `web/AGENTS.md` and `web/DESIGN.md` first. The server's side is `server/ban
   opens on the bank once both parts are built (the user's request), or while its collection
   runs or where it stopped, else on the types. Under the block the part on screen is headed
   as a step is: «Fase de construcción · Paso 3 de 3 · Parte N de 2», its name as the title,
-  what it is, and its way out (`WayOn`) — «Modificar» and the coral: on the types
+  what it is, and its way out (`WayOn`) — «Modificar» and the main action: on the types
   «Continuar a la Parte 2», which saves their draft and shows the bank without closing them
   (the types are confirmed when the bank is collected or closed, so a bank collected with
   other types is still offered again); on the bank «Generar ejercicios», which closes both
@@ -35,7 +35,7 @@ Read `web/AGENTS.md` and `web/DESIGN.md` first. The server's side is `server/ban
   closed as it is, or «Ir al Paso 2 · Temario» while the syllabus is open. With no bank the
   bank's part is the call in the middle, as every unbuilt stage: «Recoger el banco» — which
   saves the types' draft, closes them and queues the review that heads the collection. ONE
-  coral control on the screen. Only one part is corrected at a time (one sticky bar). The
+  primary action on the screen. Only one part is corrected at a time (one sticky bar). The
   bank's part draws no «Bloqueado» for types still open, since its own moves close them;
   only an open syllabus blocks it, in the step's words.
   While a collection runs the bank's part shows its three links as ruled rows (each job named

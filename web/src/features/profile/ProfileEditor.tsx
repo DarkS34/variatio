@@ -133,32 +133,36 @@ function TypeStrip({
           bank's step, which names it. What a type is stays behind the (i) after the tabs. */}
       <div className="flex flex-wrap items-center gap-1.5">
         {keys.map((key) => (
-          <button
+          <div
             key={key}
-            type="button"
-            onClick={() => onSelect(key)}
             className={cn(
-              "group flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-left transition-colors",
-              key === active ? "bg-sunk" : "hover:bg-accent/60",
+              "flex min-w-0 items-center border-b-2 transition-colors",
+              key === active ? "border-attention bg-sunk" : "border-transparent hover:bg-accent",
             )}
           >
-            <span className="text-body font-medium">{labels[key] || key}</span>
+            <button
+              type="button"
+              aria-pressed={key === active}
+              onClick={() => onSelect(key)}
+              className="min-h-11 min-w-0 px-3 py-2 text-left text-body font-medium wrap-anywhere"
+            >
+              {labels[key] || key}
+            </button>
             {keys.length > 1 && editing ? (
-              <span
-                role="button"
-                tabIndex={-1}
+              <button
+                type="button"
+                aria-label={t("modality.remove", { key })}
                 title={t("modality.remove", { key })}
-                className="rounded p-0.5 text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100"
-                onClick={async (event) => {
-                  event.stopPropagation();
+                className="grid size-9 shrink-0 place-items-center text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                onClick={async () => {
                   if (await confirm({ title: t("modality.removeConfirm", { key }), tone: "danger" }))
                     onRemove(key);
                 }}
               >
                 <X className="size-3.5" />
-              </span>
+              </button>
             ) : null}
-          </button>
+          </div>
         ))}
         <InfoHint label={t("modality.whatAre")}>{t("modality.whatAre.body")}</InfoHint>
       </div>
@@ -208,7 +212,7 @@ function RuleNumber({ n, className }: { n: number; className?: string }) {
   return (
     <span
       className={cn(
-        "flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-micro nums text-muted-foreground",
+        "flex size-6 shrink-0 items-center justify-center bg-muted text-micro nums text-muted-foreground",
         className,
       )}
     >

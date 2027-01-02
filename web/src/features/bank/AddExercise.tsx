@@ -314,7 +314,7 @@ function Steps({ step }: { step: 1 | 2 }) {
           >
             <span
               className={cn(
-                "flex size-6 items-center justify-center rounded-full border text-small nums",
+                "flex size-6 items-center justify-center border text-small nums",
                 current ? "border-primary bg-sunk" : "border-input",
               )}
             >

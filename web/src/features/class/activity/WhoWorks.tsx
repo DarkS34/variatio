@@ -66,8 +66,8 @@ export function WhoWorks({
               className="group -mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-inner px-2 py-2.5 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-1.5">
-                  <span className={cn("truncate font-medium", row.disabled && "text-muted-foreground")}>
+                <span className="flex flex-wrap items-center gap-1.5">
+                  <span className={cn("break-words font-medium", row.disabled && "text-muted-foreground")}>
                     {row.name}
                   </span>
                   {row.disabled ? <Badge variant="outline">{t("activity.paused")}</Badge> : null}
@@ -80,17 +80,17 @@ export function WhoWorks({
                 {daysOf(row).map((count, index) => (
                   <span key={index} className="flex flex-col items-center gap-0.5">
                     <span
-                      className={cn("size-3.5 rounded-[3px]", count === 0 && "border border-border")}
+                      className={cn("size-3.5", count === 0 && "border border-border")}
                       style={count > 0 ? { background: "var(--ink)", opacity: intensity(count, top) } : undefined}
                     />
                     <span className="text-micro text-muted-foreground">{weekdayInitial(days[index])}</span>
                   </span>
                 ))}
               </span>
-              <span className="nums w-28 shrink-0 text-right text-small text-muted-foreground">
+              <span className="nums max-w-[42%] shrink-0 text-right text-small text-muted-foreground sm:w-28">
                 {plural(words.count, countOf(row, measure))}
               </span>
-              <ChevronRight className="size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100" />
+              <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-attention group-focus-visible:text-attention" />
             </button>
           </li>
         ))}
